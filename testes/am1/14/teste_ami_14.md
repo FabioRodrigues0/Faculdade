@@ -1,6 +1,9 @@
 ---
 tags:
-  - AMI
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_14]]"
+resolucao: "[[Teste_14.pdf]]"
 ---
 
 # Simulação de Teste — Análise Matemática I

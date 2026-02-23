@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "ALG"
+views:
+  - type: table
+    name: Conceitos ALG
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,3 +1,8 @@
+---
+tags:
+  - tipo/correcao
+disciplina: AM1
+---
 # Correção — Teste AMI 15
 
 > [!info] Informação

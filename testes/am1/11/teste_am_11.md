@@ -1,6 +1,9 @@
 ---
 tags:
-  - AMI
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_11]]"
+resolucao: "[[DocScanner 15-02-2026 11-01.pdf]]"
 ---
 
 # Teste 11 — Análise Matemática I

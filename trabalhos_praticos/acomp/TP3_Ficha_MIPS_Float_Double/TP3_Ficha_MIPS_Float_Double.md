@@ -1,11 +1,11 @@
 ---
 tags:
-  - ACOMP
-  - trabalho-pratico
-  - assembly
-  - mips
-  - ponto-flutuante
-tipo: ficha
+  - contexto/ACOMP
+  - tipo/trabalho_pratico
+  - area/arquitetura_computadores
+  - conceito/assembly
+  - conceito/mips
+  - conceito/ponto_flutuante
 data_entrega: 2025-11-16
 ---
 

@@ -1,9 +1,9 @@
 ---
 tags:
-  - ISD
-  - trabalho-pratico
-  - logisim
-tipo: trabalho-pratico
+  - contexto/ISD
+  - tipo/trabalho_pratico
+  - area/sistemas_digitais
+  - conceito/logisim
 ---
 
 # Trabalho Prático 8 - ISD

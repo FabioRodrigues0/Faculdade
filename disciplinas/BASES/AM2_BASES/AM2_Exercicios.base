@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.path.startsWith("exercicios/am2")
+views:
+  - type: table
+    name: Exercícios AM2
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

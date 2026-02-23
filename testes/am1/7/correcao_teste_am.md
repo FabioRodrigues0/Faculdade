@@ -1,6 +1,7 @@
 ---
 tags:
-  - AMI
+  - tipo/correcao
+disciplina: AM1
 ---
 
 # Correção — Simulação de Teste AMI

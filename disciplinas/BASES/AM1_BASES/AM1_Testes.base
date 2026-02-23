@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.path.startsWith("testes/am1")
+    - disciplina == "AM1"
+    - not:
+        - file.name.startsWith("correcao")
+    - not:
+        - file.name == "DISCIPLINA"
+    - not:
+        - file.name == "PROGRESSO_TESTES"
+views:
+  - type: table
+    name: Testes AM1
+    order:
+      - file.name
+      - correcao
+      - resolucao
+    sort:
+      - property: file.name
+        direction: DESC
+      - property: correcao
+        direction: ASC
+      - property: resolucao
+        direction: ASC
+    columnSize:
+      file.name: 199

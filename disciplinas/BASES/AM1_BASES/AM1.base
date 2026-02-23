@@ -1,0 +1,17 @@
+summaries:
+  summary: ""
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "AM1"
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+    sort:
+      - property: formula.Untitled
+        direction: ASC
+    summaries:
+      formula.Untitled: summary
+      file.name: summary

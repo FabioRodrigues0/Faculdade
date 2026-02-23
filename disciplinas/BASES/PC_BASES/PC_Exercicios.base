@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.path.startsWith("exercicios/pc")
+views:
+  - type: table
+    name: Exercícios PC
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,10 +1,10 @@
 ---
 tags:
-  - ACOMP
-  - trabalho-pratico
-  - assembly
-  - mips
-tipo: ficha
+  - contexto/ACOMP
+  - tipo/trabalho_pratico
+  - area/arquitetura_computadores
+  - conceito/assembly
+  - conceito/mips
 data_entrega: 2025-11-16
 ---
 

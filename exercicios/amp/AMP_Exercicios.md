@@ -1,7 +1,8 @@
 ---
 tags:
-  - AMP
-  - exercicios
+  - contexto/AMP
+  - tipo/exercicio
+  - area/programacao
 ---
 
 # Exercícios de Aula - AMP

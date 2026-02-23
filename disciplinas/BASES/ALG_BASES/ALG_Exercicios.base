@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.path.startsWith("exercicios/alg")
+views:
+  - type: table
+    name: Exercícios ALG
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

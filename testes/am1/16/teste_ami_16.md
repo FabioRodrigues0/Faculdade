@@ -1,3 +1,10 @@
+---
+tags:
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_16]]"
+resolucao: "[[Teste16.pdf]]"
+---
 # Teste de Análise Matemática I — Simulação 16
 
 > [!info] Informação

@@ -1,6 +1,7 @@
 ---
 tags:
-  - ISD
+  - tipo/correcao
+disciplina: ISD
 ---
 
 # Correcao do Sim Test — DroneRace (ISD)

@@ -1,3 +1,9 @@
+---
+tags:
+  - tipo/correcao
+disciplina: AM1
+tipo: correcao
+---
 # Correção — Teste AMI 19
 
 > [!info] Informação

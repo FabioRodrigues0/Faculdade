@@ -1,3 +1,10 @@
+---
+tags:
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_18]]"
+resolucao: "[[Teste18.pdf]]"
+---
 # Teste de Análise Matemática I — Simulação 18
 
 > [!info] Informação

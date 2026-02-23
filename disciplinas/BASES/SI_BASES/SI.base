@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "SI"
+views:
+  - type: table
+    name: Conceitos SI
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

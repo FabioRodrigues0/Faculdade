@@ -1,3 +1,10 @@
+---
+tags:
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_15]]"
+resolucao: "[[Teste15.pdf]]"
+---
 # Teste de Análise Matemática I — Simulação 15
 
 > [!info] Informação

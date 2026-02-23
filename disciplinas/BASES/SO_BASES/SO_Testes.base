@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.path.startsWith("testes/so")
+    - disciplina == "SO"
+    - not:
+      - file.name.startsWith("correcao")
+    - not:
+      - file.name == "DISCIPLINA"
+views:
+  - type: table
+    name: Testes SO
+    order:
+      - file.name
+      - correcao
+      - resolucao
+    sort:
+      - property: file.name
+        direction: DESC

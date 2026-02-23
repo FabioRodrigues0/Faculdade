@@ -1,9 +1,10 @@
 ---
 tags:
-  - ACOMP
-  - exercicios
-  - assembly
-  - mips
+  - contexto/ACOMP
+  - tipo/exercicio
+  - area/arquitetura_computadores
+  - conceito/assembly
+  - conceito/mips
 ---
 
 # Exercícios de Aula - ACOMP

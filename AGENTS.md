@@ -38,13 +38,25 @@ O projeto segue o método Zettelkasten para permitir conexões entre conceitos d
 
 ### Disciplinas Atuais
 
-| Sigla | Nome | Índice | Contexto Testes |
-|-------|------|--------|-----------------|
-| ISD | Introdução aos Sistemas Digitais | `disciplinas/ISD.md` | `testes/isd/DISCIPLINA.md` |
-| AM1 | Análise Matemática I | `disciplinas/AM1.md` | `testes/am1/DISCIPLINA.md` |
-| ALG | Álgebra Linear | `disciplinas/ALG.md` | `testes/alg/DISCIPLINA.md` |
-| AMP | Algoritmos e Modelação de Programas | `disciplinas/AMP.md` | `testes/amp/DISCIPLINA.md` |
-| ACOMP | Arquitetura e Organização de Computadores | `disciplinas/ACOMP.md` | `testes/acomp/DISCIPLINA.md` |
+#### 1º Semestre (2025-26)
+
+| Código | Sigla | Nome                                | Índice                 | Contexto Testes              |
+| ------ | ----- | ----------------------------------- | ---------------------- | ---------------------------- |
+| 88208  | ISD   | Instrumentação e Sistemas Digitais  | `disciplinas/ISD.md`   | `testes/isd/DISCIPLINA.md`   |
+| 88591  | AM1   | Análise Matemática I                | `disciplinas/AM1.md`   | `testes/am1/DISCIPLINA.md`   |
+| 88779  | ALG   | Álgebra                             | `disciplinas/ALG.md`   | `testes/alg/DISCIPLINA.md`   |
+| 88596  | AMP   | Algoritmos e Modelos de Programação | `disciplinas/AMP.md`   | `testes/amp/DISCIPLINA.md`   |
+| 88207  | ACOMP | Arquitetura de Computadores         | `disciplinas/ACOMP.md` | `testes/acomp/DISCIPLINA.md` |
+
+#### 2º Semestre (2025-26)
+
+| Código | Sigla | Nome | Índice | Contexto Testes |
+|--------|-------|------|--------|-----------------|
+| 88651 | AM2 | Análise Matemática II | `disciplinas/AM2.md` | `testes/am2/DISCIPLINA.md` |
+| 88652 | FIS | Física | `disciplinas/FIS.md` | `testes/fis/DISCIPLINA.md` |
+| 01100320 | PC | Programação e Computadores | `disciplinas/PC.md` | `testes/pc/DISCIPLINA.md` |
+| 01100397 | SI | Segurança da Informação | `disciplinas/SI.md` | `testes/si/DISCIPLINA.md` |
+| 88655 | SO | Sistemas Operativos | `disciplinas/SO.md` | `testes/so/DISCIPLINA.md` |
 
 ## Matéria (Zettelkasten)
 

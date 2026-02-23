@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "FIS"
+views:
+  - type: table
+    name: Conceitos FIS
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

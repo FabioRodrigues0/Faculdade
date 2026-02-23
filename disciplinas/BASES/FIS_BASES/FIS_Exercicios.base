@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.path.startsWith("exercicios/fis")
+views:
+  - type: table
+    name: Exercícios FIS
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

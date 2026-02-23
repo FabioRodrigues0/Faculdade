@@ -1,6 +1,7 @@
 ---
 tags:
-  - AMI
+  - tipo/correcao
+disciplina: AM1
 ---
 
 # Correção — Teste 10 de Análise Matemática I

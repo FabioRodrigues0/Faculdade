@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "AMP"
+views:
+  - type: table
+    name: Conceitos AMP
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

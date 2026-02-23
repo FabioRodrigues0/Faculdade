@@ -1,3 +1,10 @@
+---
+tags:
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_12]]"
+resolucao: "[[DocScanner 16-02-2026 12-29.pdf]]"
+---
 # Simulação de Teste — Análise Matemática I
 
 > [!info] Informação

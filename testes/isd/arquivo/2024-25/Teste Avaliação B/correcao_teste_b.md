@@ -1,6 +1,7 @@
 ---
 tags:
-  - ISD
+  - tipo/correcao
+disciplina: ISD
 ---
 
 # Correcao Teste B — Controlo de Trafego no Canal do Panama

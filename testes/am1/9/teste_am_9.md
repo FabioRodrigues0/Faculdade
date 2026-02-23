@@ -1,6 +1,9 @@
 ---
 tags:
-  - AMI
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_9]]"
+resolucao: "[[DocScanner 14-02-2026 10-27.pdf]]"
 ---
 
 # Teste 9 — Análise Matemática I

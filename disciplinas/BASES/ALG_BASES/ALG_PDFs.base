@@ -1,0 +1,6 @@
+filters:
+  and:
+    - file.path.startsWith("materiais_de_aula/alg")
+views:
+  - type: table
+    name: PDFs ALG

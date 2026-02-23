@@ -1,6 +1,7 @@
 ---
 tags:
-  - AMI
+  - tipo/correcao
+disciplina: AM1
 ---
 
 # CORREÇÃO COMPLETA DO TESTE AMI - Análise Detalhada REVISTA

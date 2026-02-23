@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "ACOMP"
+views:
+  - type: table
+    name: Conceitos ACOMP
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

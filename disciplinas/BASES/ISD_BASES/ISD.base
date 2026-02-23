@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "ISD"
+views:
+  - type: table
+    name: Conceitos ISD
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,12 +1,9 @@
 ---
 tags:
-  - ACOMP
-  - trabalho-pratico
-  - assembly
-  - artigo
-  - apresentacao
-  - trabalho-final
-tipo: trabalho-final
+  - contexto/ACOMP
+  - tipo/trabalho_pratico
+  - area/arquitetura_computadores
+  - conceito/assembly
 data_entrega: 2026-01-26
 ---
 

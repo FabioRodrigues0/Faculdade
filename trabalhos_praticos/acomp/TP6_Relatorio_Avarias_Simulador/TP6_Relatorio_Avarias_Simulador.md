@@ -1,11 +1,8 @@
 ---
 tags:
-  - ACOMP
-  - trabalho-pratico
-  - simulador
-  - intel
-  - relatorio
-tipo: relatorio
+  - contexto/ACOMP
+  - tipo/trabalho_pratico
+  - area/arquitetura_computadores
 data_entrega: 2025-12-11
 ---
 

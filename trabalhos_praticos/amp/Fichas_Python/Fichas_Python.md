@@ -1,10 +1,9 @@
 ---
 tags:
-  - AMP
-  - trabalho-pratico
-  - python
-  - fichas
-tipo: fichas
+  - contexto/AMP
+  - tipo/trabalho_pratico
+  - area/programacao
+  - conceito/python
 ---
 
 # Fichas de Exercícios - Python

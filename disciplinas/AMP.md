@@ -1,8 +1,8 @@
 ---
 tags:
-  - AMP
+  - tipo/moc
+disciplina: AMP
 cssclasses:
-  - two-column
 ---
 
 # Algoritmos e Modelação de Programas (AMP)
@@ -14,43 +14,37 @@ cssclasses:
 
 - [[testes/amp/DISCIPLINA|Contexto e Formato dos Testes]]
 
-## Material de Aula
+---
 
-### PDFs Teóricos
+## Conceitos
 
-| Ficheiro | Tema |
-|----------|------|
-| [[representacao_algoritmos_2.pdf\|representacao_algoritmos_2.pdf]] | Representação de algoritmos |
-| [[expressoes_3.pdf\|expressoes_3.pdf]] | Expressões |
-| [[linguagem_algoritmica_4.pdf\|linguagem_algoritmica_4.pdf]] | Linguagem algorítmica |
-| [[instrucoes_condicionais_5.pdf\|instrucoes_condicionais_5.pdf]] | Instruções condicionais |
-| [[instrucoes_ciclicas.pdf\|instrucoes_ciclicas.pdf]] | Instruções cíclicas (loops) |
-| [[fichas_de_exercicios.pdf\|fichas_de_exercicios.pdf]] | Fichas de exercícios |
+![[AMP.base]]
 
-### Python
+---
 
-| Ficheiro | Tema |
-|----------|------|
-| [[programacao_python.pdf\|programacao_python.pdf]] | Introdução à programação Python |
-| [[PythonEstruturasDeDados.pdf\|PythonEstruturasDeDados.pdf]] | Estruturas de dados em Python |
-| [[PythonFicheiros.pdf\|PythonFicheiros.pdf]] | Manipulação de ficheiros |
-| [[PythonStringsDocstrings.pdf\|PythonStringsDocstrings.pdf]] | Strings e docstrings |
+## Material de Aula (PDFs)
 
-### Materiais de Aula Específicos
+![[AMP_PDFs.base]]
 
-| Ficheiro | Data/Tema |
-|----------|-----------|
-| [[2025-10-14_linguagem_algoritmica.pdf\|2025-10-14_linguagem_algoritmica.pdf]] | 14 Out 2025 - Linguagem algorítmica |
-| [[2025-10-14_instrucoes_condicionais.pdf\|2025-10-14_instrucoes_condicionais.pdf]] | 14 Out 2025 - Instruções condicionais |
-| [[solucao_25_moedas.pdf\|solucao_25_moedas.pdf]] | Solução do problema das 25 moedas |
+---
+
+## Testes
+
+![[AMP_Testes.base]]
+
+---
+
+## Aulas
+
+![[AMP_Aulas.base]]
+
+---
 
 ## Exercícios
 
-| Tipo | Pasta |
-|------|-------|
-| Fluxogramas | [[exercicios/fluxogramas]] |
-| Portugol | [[exercicios/portugol]] |
-| Python | [[exercicios/python]] |
+![[AMP_Exercicios.base]]
+
+---
 
 ## Trabalhos Práticos
 
@@ -63,6 +57,8 @@ cssclasses:
 ### Projeto JOKER
 
 - [[trabalhos_praticos/python/programa_joker/README|README do Projeto]]
+
+---
 
 ## Configuração do Projeto
 

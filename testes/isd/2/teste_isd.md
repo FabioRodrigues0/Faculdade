@@ -1,6 +1,9 @@
 ---
 tags:
-  - ISD
+  - tipo/teste
+disciplina: ISD
+correcao: "[[correcao_test]]"
+resolucao:
 ---
 
 # Simulacao de Teste — Introducao a Sistemas Digitais (ISD)

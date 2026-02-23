@@ -1,6 +1,9 @@
 ---
 tags:
-  - AMI
+  - tipo/teste
+disciplina: AM1
+correcao: "[[correcao_teste_am]]"
+resolucao: "[[DocScanner 13-02-2026 14-46.pdf]]"
 ---
 
 # Simulação de Teste — Análise Matemática I

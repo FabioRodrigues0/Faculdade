@@ -1,10 +1,9 @@
 ---
 tags:
-  - AMP
-  - trabalho-pratico
-  - portugol
-  - fichas
-tipo: fichas
+  - contexto/AMP
+  - tipo/trabalho_pratico
+  - area/programacao
+  - conceito/portugol
 ---
 
 # Fichas de Exercícios - Portugol

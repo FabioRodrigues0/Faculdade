@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.folder == "materia"
+    - disciplina == "AM2"
+views:
+  - type: table
+    name: Conceitos AM2
+    order:
+      - file.name
+    sort:
+      - property: file.name
+        direction: ASC

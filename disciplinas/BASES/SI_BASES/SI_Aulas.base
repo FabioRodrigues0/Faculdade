@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.path.startsWith("aulas")
+    - or:
+      - file.name.includes("SI")
+      - file.name.includes("si")
+      - tags.includes("contexto/SI")
+views:
+  - type: table
+    name: Aulas SI
+    order:
+      - file.name
+    sort:
+      - property: date
+        direction: DESC

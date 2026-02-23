@@ -1,8 +1,8 @@
 ---
 tags:
-  - ISD
-  - trabalho-pratico
-tipo: trabalho-pratico
+  - contexto/ISD
+  - tipo/trabalho_pratico
+  - area/sistemas_digitais
 data: 2025-10-07
 ---
 

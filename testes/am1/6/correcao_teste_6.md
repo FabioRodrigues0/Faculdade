@@ -1,3 +1,8 @@
+---
+tags:
+  - tipo/correcao
+disciplina: AM1
+---
 # Correcao — Teste 6 de Analise Matematica I
 
 > [!info] Informacao

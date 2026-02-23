@@ -1,6 +1,7 @@
 ---
 tags:
-  - ISD
+  - tipo/correcao
+disciplina: ISD
 ---
 
 # Correcao Teste A — Referendo do Nome do Canal do Panama

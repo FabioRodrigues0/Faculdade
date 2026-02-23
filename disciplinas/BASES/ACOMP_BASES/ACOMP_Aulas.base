@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.path.startsWith("aulas")
+    - or:
+      - file.name.includes("ACOMP")
+      - file.name.includes("acomp")
+      - tags.includes("contexto/ACOMP")
+views:
+  - type: table
+    name: Aulas ACOMP
+    order:
+      - file.name
+    sort:
+      - property: date
+        direction: DESC

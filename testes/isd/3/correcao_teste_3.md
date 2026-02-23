@@ -1,6 +1,7 @@
 ---
 tags:
-  - ISD
+  - tipo/correcao
+disciplina: ISD
 ---
 
 # Correcao Simulacao 3 — EstufaVerde

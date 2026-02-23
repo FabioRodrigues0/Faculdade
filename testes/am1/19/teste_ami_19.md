@@ -1,3 +1,11 @@
+---
+tags:
+  - tipo/teste
+disciplina: AM1
+tipo: teste
+correcao: "[[correcao_teste_19]]"
+resolucao: "[[Teste19.pdf]]"
+---
 # Simulação de Teste — Análise Matemática I
 
 > [!info] Informação
