@@ -27,7 +27,7 @@ Em ($\mathbb{R}^2$):
 Em ($\mathbb{R}^3$):
 - $\vec{v} = (v_1, v_2, v_3)$
 
-### Estrutura / Funcionamento
+### Funcionamento
 
 #### Interpretação Geométrica em ($\mathbb{R}^2$)
 
@@ -35,31 +35,29 @@ Geometricamente, um vetor pode ser interpretado como um segmento orientado que l
 
 ```tikz
 \begin{document}
-\begin{tikzpicture}[scale=0.8]
-
-\draw[->] (-1,0) -- (5,0) node[right] {$x$};
-\draw[->] (0,-1) -- (0,6) node[above] {$y$};
-
-\coordinate (O) at (0,0);
-\coordinate (P) at (2,5);
-
-\draw[->, thick, blue] (O) -- (P);
-
-\draw[dashed, green] (2,0) -- (P);
-\draw[dashed, green] (0,0) -- (2,0);
-
-\fill (O) circle (2pt) node[below left] {$O$};
-\fill (P) circle (2pt) node[above right] {$P(2,5)$};
-\fill (2,0) circle (2pt);
-
-\end{tikzpicture}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[->] (-1,0) -- (5,0) node[right] {$x$};
+		\draw[->] (0,-1) -- (0,6) node[above] {$y$};
+		
+		\coordinate (O) at (0,0);
+		\coordinate (P) at (2,5);
+		
+		\draw[->, thick, blue] (O) -- (P);
+		
+		\draw[dashed, green] (2,0) -- (P);
+		\draw[dashed, green] (0,0) -- (2,0);
+		
+		\fill (O) circle (2pt) node[below left] {$O$};
+		\fill (P) circle (2pt) node[above right] {$P(2,5)$};
+		\fill (2,0) circle (2pt);
+	\end{tikzpicture}
 \end{document}
 ```
 
-### Propriedades / Características
+### Propriedades
 (Lista estruturada)
 
-### Exemplos / Casos de Uso
+### Exemplos
 (1 ou 2 exemplos concretos)
 
 ### Relações
