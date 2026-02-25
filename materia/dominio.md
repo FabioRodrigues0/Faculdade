@@ -5,7 +5,10 @@ tags:
   - area/matematica
   - conceito/dominio_funcao
   - contexto/AM1
-disciplina: AM1
+  - contexto/AM2
+disciplina:
+  - AM1
+  - AM2
 ---
 # Domínio
 

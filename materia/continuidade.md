@@ -18,16 +18,16 @@ Se for por continuidade alem de ter que ser igual a esquerda e a direita tem tam
 ### Contexto
 (Em que disciplina ou área surge)
 
-### Explicação / Intuição
+### Explicação
 (Explicação em linguagem própria)
 
-### Estrutura / Funcionamento
+### Estrutura
 (Se aplicável: fórmulas, algoritmo, modelo, arquitetura)
 
-### Propriedades / Características
+### Propriedades
 (Lista estruturada)
 
-### Exemplos / Casos de Uso
+### Exemplos
 (1 ou 2 exemplos concretos)
 
 ### Relações

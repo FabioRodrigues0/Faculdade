@@ -2,16 +2,24 @@
 tags:
   - contexto/ACOMP
   - tipo/exercicio
+  - tipo/exercicios-aula
   - area/arquitetura_computadores
   - conceito/assembly
   - conceito/mips
+  - ferramenta/MARS
 ---
 
-# Exercícios de Aula - ACOMP
+# Exercicios de Aula - ACOMP
 
-Exercícios feitos durante as aulas para acompanhar a explicação do professor.
+Conjunto de exercicios feitos durante as aulas praticas de Arquitetura de Computadores para acompanhar a explicacao do professor.
 
-## Exercícios por Tema
+## Ferramentas Utilizadas
+
+| Ferramenta | Descricao |
+|------------|-----------|
+| **MARS** | MIPS Assembler and Runtime Simulator - Simulador de Assembly MIPS |
+
+## Exercicios por Tema
 
 | Ficheiro | Tema | Descrição |
 |----------|------|-----------|

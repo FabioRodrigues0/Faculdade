@@ -3,7 +3,9 @@ date: 24-11-2025
 tags:
   - tipo/conceito
   - contexto/AM1
-disciplina: AM1
+disciplina:
+  - AM1
+  - AM2
 ---
 # Concavidade
 
@@ -13,7 +15,7 @@ A **concavidade** de uma [[funcao|função]] indica para que lado a curva "dobra
 ### Contexto
 (Em que disciplina ou área surge)
 
-### Explicação / Intuição
+### Explicação
 
 ```desmos-graph
 left=-3; right=5;
@@ -23,7 +25,7 @@ y=x^2|blue|label:côncava cima
 y=-x^2+8|red|label:côncava baixo
 ```
 
-### Estrutura / Funcionamento
+### Estrutura
 
 #### Tipos de Concavidade
 
@@ -63,10 +65,10 @@ A concavidade permite classificar pontos críticos (onde $f'(x) = 0$):
 1. Calcular $f''(x) = 0$
 2. Verificar se há **mudança de sinal** de $f''(x)$
 
-### Propriedades / Características
+### Propriedades
 (Lista estruturada)
 
-### Exemplos / Casos de Uso
+### Exemplos
 
 Seja $f(x) = x^3 - 3x^2 + 2$
 

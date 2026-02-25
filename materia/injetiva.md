@@ -16,7 +16,6 @@ Então
 $$
 x1 \neq x2  \to f(x1) \neq  f(x2)
 $$ 
-
 ### Contexto
 (Em que disciplina ou área surge)
 

@@ -4,12 +4,14 @@ tags:
   - tipo/conceito
   - contexto/AM1
   - area/matematica
-disciplina: AM1
+disciplina:
+  - AM1
+  - AM2
 ---
 # Bijetiva
 
 ### Definição
-Uma função $f : X \to Y$ e **bijetiva** se é simultaneamente [[injetiva|Injetiva]] e [[sobrejetiva|Sobrejetiva]]
+Uma função $f : X \to Y$ é **bijetiva** se é simultaneamente [[injetiva|Injetiva]] e [[sobrejetiva|Sobrejetiva]]
 
 ### Contexto
 (Em que disciplina ou área surge)

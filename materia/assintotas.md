@@ -5,7 +5,9 @@ tags:
   - contexto/AM1
   - area/matematica
   - conceito/assintota
-disciplina: AM1
+disciplina:
+  - AM1
+  - AM2
 ---
 # Assíntotas
 
@@ -15,10 +17,10 @@ São retas que o gráfico da [[funcao|função]] se aproxima mas nunca toca.
 ### Contexto
 (Em que disciplina ou área surge)
 
-### Explicação / Intuição
+### Explicação
 (Explicação em linguagem própria)
 
-### Estrutura / Funcionamento
+### Estrutura
 
 #### Assíntotas Verticais (AV)
 
@@ -80,10 +82,10 @@ $$b = \lim_{x \to \infty} [f(x) - mx]$$
    → y = mx + b
 ```
 
-### Propriedades / Características
+### Propriedades
 (Lista estruturada)
 
-### Exemplos / Casos de Uso
+### Exemplos
 (1 ou 2 exemplos concretos)
 
 ### Relações

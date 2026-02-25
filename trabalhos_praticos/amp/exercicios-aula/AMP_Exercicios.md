@@ -2,12 +2,27 @@
 tags:
   - contexto/AMP
   - tipo/exercicio
+  - tipo/exercicios-aula
   - area/programacao
+  - conceito/fluxogramas
+  - conceito/portugol
+  - conceito/python
+  - ferramenta/Flowgorithm
+  - ferramenta/Portugol-Studio
+  - ferramenta/Python
 ---
 
-# Exercícios de Aula - AMP
+# Exercicios de Aula - AMP
 
-Exercícios feitos durante as aulas para acompanhar a explicação do professor.
+Conjunto de exercicios feitos durante as aulas praticas de Algoritmos e Modelos de Programacao para acompanhar a explicacao do professor.
+
+## Ferramentas Utilizadas
+
+| Ferramenta | Descricao |
+|------------|-----------|
+| **Flowgorithm** | Editor de fluxogramas (.fprg) |
+| **Portugol Studio** | IDE para pseudocodigo em Portugol (.por) |
+| **Python** | Linguagem de programacao (.py) |
 
 ## Fluxogramas
 
