@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.path.startsWith("aulas")
+    - disciplina == ["PC"]
+views:
+  - type: table
+    name: Aulas PC
+    order:
+      - file.name
+    sort:
+      - property: date
+        direction: DESC
