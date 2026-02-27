@@ -9,19 +9,19 @@ disciplina: ISD
 ---
 # Flip-Flop
 
-### Definicao
-Circuito sequencial bistavel que armazena **1 bit** de informacao. Muda de estado nas transicoes do sinal de clock (edge-triggered).
+### Definição
+Circuito sequencial bistavel que armazena **1 bit** de informação. Muda de estado nas transições do sinal de clock (edge-triggered).
 
 ### Contexto
-Elemento basico de memoria em sistemas digitais. Usado em registos, contadores, e maquinas de estado.
+Elemento básico de memoria em sistemas digitais. Usado em registos, contadores, e maquinas de estado.
 
 ### Funcionamento
 
 #### Flip-Flop D
 
-Armazena o valor de D na transicao do clock.
+Armazena o valor de D na transição do clock.
 
-![[flip_flop_d]]
+![[flip_flop_d|200]]
 
 | CLK | D | Q | Q̄ |
 |-----|---|---|---|
@@ -34,7 +34,7 @@ Armazena o valor de D na transicao do clock.
 
 Mais versátil que o FF-D. Tem modo toggle.
 
-![[flip_flop_jk]]
+![[flip_flop_jk|200]]
 
 | J | K | Q (proximo) |
 |---|---|-------------|

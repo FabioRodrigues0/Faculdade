@@ -9,11 +9,11 @@ disciplina: ISD
 ---
 # Multiplexador
 
-### Definicao
-**MUX** (Multiplexador) e um circuito combinatorio que seleciona **uma de N entradas** e direciona para uma unica saida, baseado em sinais de controlo (selecao).
+### Definição
+**MUX** (Multiplexador) e um circuito combinatório que seleciona **uma de N entradas** e direciona para uma unica saída, baseado em sinais de controlo (seleção).
 
 ### Contexto
-Usado para selecao de dados, implementacao de funcoes logicas, e transmissao de sinais.
+Usado para seleção de dados, implementação de funções logicas, e transmissão de sinais.
 
 ### Funcionamento
 
@@ -22,7 +22,7 @@ $$n = 2^k$$
 
 Onde:
 - $n$ = numero de entradas
-- $k$ = numero de bits de selecao
+- $k$ = numero de bits de seleção
 
 #### Tipos de MUX
 
@@ -58,10 +58,10 @@ $$Y = \bar{S_1}\bar{S_0}I_0 + \bar{S_1}S_0I_1 + S_1\bar{S_0}I_2 + S_1S_0I_3$$
 
 ### Propriedades
 
-#### MUX como gerador de funcoes
-Um MUX pode implementar **qualquer funcao booleana**:
-1. Variaveis → linhas de selecao
-2. Valores da funcao (0/1) → entradas de dados
+#### MUX como gerador de funções
+Um MUX pode implementar **qualquer função booleana**:
+1. Variáveis → linhas de seleção
+2. Valores da função (0/1) → entradas de dados
 
 #### ENABLE (EN)
 - EN = 1 → circuito ativo
@@ -77,4 +77,4 @@ Um MUX pode implementar **qualquer funcao booleana**:
 ### Relacoes
 - [[demultiplexador]]
 - [[circuitos_ttl]]
-- [[mapa_karnaugh]]
+- [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]

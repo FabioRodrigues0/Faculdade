@@ -9,11 +9,11 @@ disciplina: ISD
 ---
 # Demultiplexador
 
-### Definicao
-**DEMUX** (Demultiplexador) e um circuito combinatorio que direciona **uma entrada para uma de N saidas**, baseado em sinais de controlo. E o inverso do [[multiplexador]].
+### Definição
+**DEMUX** (Demultiplexador) e um circuito combinatório que direciona **uma entrada para uma de N saídas**, baseado em sinais de controlo. E o inverso do [[multiplexador]].
 
 ### Contexto
-Usado para distribuicao de dados e decodificacao de enderecos.
+Usado para distribuição de dados e decodificação de endereços.
 
 ### Funcionamento
 
@@ -21,8 +21,8 @@ Usado para distribuicao de dados e decodificacao de enderecos.
 $$n = 2^k$$
 
 Onde:
-- $n$ = numero de saidas
-- $k$ = numero de bits de selecao
+- $n$ = numero de saídas
+- $k$ = numero de bits de seleção
 
 #### Diagrama DEMUX 1:4
 
@@ -44,7 +44,7 @@ IN ──► DEMUX ──► Y2
 | 1 | 0 | Y2 = IN |
 | 1 | 1 | Y3 = IN |
 
-> [!important] Apenas **uma saida ativa** de cada vez
+> [!important] Apenas **uma saída ativa** de cada vez
 > As restantes saidas = 0
 
 ### Propriedades

@@ -9,11 +9,11 @@ disciplina: ACOMP
 ---
 # Ponto Flutuante em MIPS
 
-### Definicao
-O [[mips]] suporta operacoes com numeros de ponto flutuante atraves do **Coprocessador 1** (CP1), que possui registos e instrucoes dedicadas.
+### Definição
+O [[mips]] suporta operações com números de ponto flutuante através do **Coprocessador 1** (CP1), que possui registos e instruções dedicadas.
 
 ### Contexto
-Necessario para operacoes com numeros decimais em Assembly MIPS.
+Necessário para operações com números decimais em Assembly MIPS.
 
 ### Funcionamento
 

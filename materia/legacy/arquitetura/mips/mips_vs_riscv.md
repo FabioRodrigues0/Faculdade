@@ -9,8 +9,8 @@ disciplina: ACOMP
 ---
 # MIPS vs RISC-V
 
-### Definicao
-Comparacao entre as arquiteturas [[mips]] e [[risc_v]], duas arquiteturas RISC com objetivos e historias diferentes.
+### Definição
+Comparação entre as arquiteturas [[mips]] e [[risc_v]], duas arquiteturas RISC com objetivos e historias diferentes.
 
 ### Contexto
 Analise comparativa util para compreender a evolucao das arquiteturas RISC.

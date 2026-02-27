@@ -7,13 +7,13 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Instrucoes MIPS
+# Instruções MIPS
 
-### Definicao
-Conjunto de instrucoes da arquitetura [[mips]], organizadas em categorias funcionais. Todas as instrucoes tem 32 bits de tamanho fixo.
+### Definição
+Conjunto de instruções da arquitetura [[mips]], organizadas em categorias funcionais. Todas as instruções tem 32 bits de tamanho fixo.
 
 ### Contexto
-Conhecer as instrucoes e fundamental para programar em Assembly MIPS.
+Conhecer as instruções e fundamental para programar em Assembly MIPS.
 
 ### Funcionamento
 
@@ -28,7 +28,7 @@ Conhecer as instrucoes e fundamental para programar em Assembly MIPS.
 | `la` | `la $t0, label` | Load address (pseudo) |
 | `li` | `li $t0, immed` | Load immediate (pseudo) |
 
-#### Aritmeticas
+#### Aritméticas
 
 | Instrucao | Sintaxe | Operacao |
 |-----------|---------|----------|
@@ -60,9 +60,9 @@ Conhecer as instrucoes e fundamental para programar em Assembly MIPS.
 
 ### Propriedades
 
-- Todas as instrucoes tem 32 bits
-- Arquitetura load/store (operacoes apenas em registos)
-- Pseudo-instrucoes expandidas pelo assembler
+- Todas as instruções tem 32 bits
+- Arquitetura load/store (operações apenas em registos)
+- Pseudo-instruções expandidas pelo assembler
 
 ### Exemplos
 

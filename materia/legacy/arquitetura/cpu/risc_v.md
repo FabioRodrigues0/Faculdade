@@ -9,32 +9,32 @@ disciplina: ACOMP
 ---
 # RISC-V
 
-### Definicao
+### Definição
 RISC-V (pronuncia-se "risk five") e uma [[isa|arquitetura de conjunto de instrucoes]] RISC moderna, **open-source** e **modular**, criada em 2010 na Universidade de Berkeley.
 
 ### Contexto
-Alternativa moderna ao [[mips]], ganhando adocao em IoT, embedded, e educacao.
+Alternativa moderna ao [[mips]], ganhando adoção em IoT, embedded, e educação.
 
 ### Funcionamento
 
-#### Caracteristicas
+#### Características
 
-| Aspecto | Descricao |
-|---------|-----------|
-| Tipo | RISC |
-| Licenca | Open-source (sem royalties) |
+| Aspecto      | Descrição                      |
+| ------------ | ------------------------------ |
+| Tipo         | RISC                           |
+| Licenca      | Open-source (sem royalties)    |
 | Modularidade | ISA base + extensoes opcionais |
-| Tamanhos | 32, 64 ou 128 bits |
+| Tamanhos     | 32, 64 ou 128 bits             |
 
 #### Modularidade
 
-| Base | Extensao | Descricao |
-|------|----------|-----------|
-| RV32I/RV64I | - | Base (inteiros) |
-| - | M | Multiplicacao/divisao |
-| - | F | Float 32-bit |
-| - | D | Double 64-bit |
-| - | C | Instrucoes comprimidas |
+| Base        | Extensão | Descricao              |
+| ----------- | -------- | ---------------------- |
+| RV32I/RV64I | -        | Base (inteiros)        |
+| -           | M        | Multiplicacao/divisao  |
+| -           | F        | Float 32-bit           |
+| -           | D        | Double 64-bit          |
+| -           | C        | Instrucoes comprimidas |
 
 Exemplo: **RV64IMFD** = 64 bits + Mult + Float + Double
 

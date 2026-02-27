@@ -30,5 +30,5 @@ Nas configurações de segurança e privacidade do seu computador ou do seu disp
 Quando visita um _website_, tem a opção de aceitar que o cookie fique instalado no seu computador, no entanto, saiba que está a permitir que a informação seja partilhada com terceiros, assim como os conteúdos e _websites_ por onde navega.
   
 ### Relações  
-- [[conceito_relacionado]]  
-- [[conceito_relacionado]]
+- [[]]  
+- [[]]

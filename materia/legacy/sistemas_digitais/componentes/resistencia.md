@@ -7,17 +7,17 @@ tags:
   - contexto/ISD
 disciplina: ISD
 ---
-# Resistencia
+# Resistência
 
-### Definicao
-Componente eletronico passivo que limita o fluxo de corrente eletrica. A energia e dissipada como calor.
+### Definição
+Componente eletrônico passivo que limita o fluxo de corrente elétrica. A energia e dissipada como calor.
 
 ### Contexto
-Usado em sistemas digitais para limitar corrente em [[led|LEDs]], criar pull-up/pull-down, e divisores de tensao.
+Usado em sistemas digitais para limitar corrente em [[led|LEDs]], criar pull-up/pull-down, e divisores de tensão.
 
 ### Funcionamento
 
-#### Codigo de cores (4 faixas)
+#### Código de cores (4 faixas)
 
 | Faixa | Significado |
 |-------|-------------|
@@ -55,10 +55,10 @@ Usado em sistemas digitais para limitar corrente em [[led|LEDs]], criar pull-up/
 ### Propriedades
 
 #### Tipos
-- **Carvao**: mais comum, barato
-- **Filme metalico**: mais preciso
+- **Carvão**: mais comum, barato
+- **Filme metálico**: mais preciso
 - **Bobinado**: para altas potencias
 
-### Relacoes
+### Relações
 - [[led]]
 - [[circuitos_ttl]]

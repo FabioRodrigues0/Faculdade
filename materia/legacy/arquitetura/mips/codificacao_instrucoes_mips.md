@@ -7,29 +7,29 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Codificacao de Instrucoes MIPS
+# Codificação de Instruções MIPS
 
-### Definicao
-Todas as instrucoes [[mips]] tem exatamente 32 bits. A [[isa]] define tres formatos de codificacao, cada um otimizado para diferentes tipos de operacoes.
+### Definição
+Todas as instruções [[mips]] tem exatamente 32 bits. A [[isa]] define três formatos de codificação, cada um otimizado para diferentes tipos de operações.
 
 ### Contexto
-Compreender a codificacao e essencial para entender como o hardware interpreta as instrucoes.
+Compreender a codificação e essencial para entender como o hardware interpreta as instruções.
 
 ### Funcionamento
 
 #### Formato R-Type (Register)
 
-Usado para operacoes entre [[registos_mips|registos]].
+Usado para operações entre [[registos_mips|registos]].
 
 | Campo | opcode | rs | rt | rd | shamt | func |
 |-------|--------|----|----|----| ------|------|
 | Bits | 6 | 5 | 5 | 5 | 5 | 6 |
 
-- **opcode**: Codigo da operacao (0 para R-type)
+- **opcode**: Código da operação (0 para R-type)
 - **rs, rt**: Registos fonte
 - **rd**: Registo destino
 - **shamt**: Shift amount
-- **func**: Especifica a operacao
+- **func**: Especifica a operação
 
 #### Formato I-Type (Immediate)
 
@@ -51,14 +51,14 @@ Usado para saltos incondicionais.
 
 ### Propriedades
 
-| Formato | Uso Principal | Exemplos |
-|---------|---------------|---------|
-| R-type | Operacoes entre registos | `add`, `sub`, `and`, `sll` |
-| I-type | Imediatos, load/store, branches | `addi`, `lw`, `beq` |
-| J-type | Jumps | `j`, `jal` |
+| Formato | Uso Principal                   | Exemplos                   |
+| ------- | ------------------------------- | -------------------------- |
+| R-type  | Operações entre registos        | `add`, `sub`, `and`, `sll` |
+| I-type  | Imediatos, load/store, branches | `addi`, `lw`, `beq`        |
+| J-type  | Jumps                           | `j`, `jal`                 |
 
 > [!note] Consistencia
-> O `opcode` ocupa sempre os bits 31-26 em todos os formatos, simplificando a descodificacao.
+> O `opcode` ocupa sempre os bits 31-26 em todos os formatos, simplificando a descodificação.
 
 ### Exemplos
 
@@ -68,7 +68,7 @@ Usado para saltos incondicionais.
 **`addi $t0, $s1, 100`** (I-type):
 - opcode=8, rs=17, rt=8, imm=100
 
-### Relacoes
+### Relações
 - [[mips]]
 - [[instrucoes_mips]]
 - [[isa]]

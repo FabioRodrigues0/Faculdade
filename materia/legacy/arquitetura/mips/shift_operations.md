@@ -7,13 +7,13 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Operacoes de Shift
+# Operações de Shift
 
-### Definicao
-Operacoes de deslocamento de bits em [[mips]], usadas para manipulacao binaria e como alternativa eficiente a multiplicacao/divisao por potencias de 2.
+### Definição
+Operações de deslocamento de bits em [[mips]], usadas para manipulação binaria e como alternativa eficiente a multiplicação/divisão por potencias de 2.
 
 ### Contexto
-Operacoes fundamentais para manipulacao de bits e otimizacao de codigo.
+Operações fundamentais para manipulação de bits e otimização de código.
 
 ### Funcionamento
 

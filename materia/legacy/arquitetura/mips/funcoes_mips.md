@@ -7,13 +7,13 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Funcoes MIPS
+# Funções MIPS
 
-### Definicao
-Mecanismo de chamada e retorno de funcoes (procedimentos) em [[mips]], usando convencoes especificas de registos e stack.
+### Definição
+Mecanismo de chamada e retorno de funções (procedimentos) em [[mips]], usando convenções especificas de registos e stack.
 
 ### Contexto
-Essencial para estruturar programas em Assembly e compreender a execucao de codigo compilado.
+Essencial para estruturar programas em Assembly e compreender a execução de código compilado.
 
 ### Funcionamento
 

@@ -8,11 +8,11 @@ disciplina: ACOMP
 ---
 # Historia dos Computadores
 
-### Definicao
-Evolucao dos computadores desde ferramentas de calculo mecanicas ate aos processadores modernos.
+### Definição
+Evolução dos computadores desde ferramentas de calculo mecânicas ate aos processadores modernos.
 
 ### Contexto
-Contexto historico para compreender a evolucao da arquitetura de computadores.
+Contexto histórico para compreender a evolução da arquitetura de computadores.
 
 ### Funcionamento
 

@@ -7,10 +7,10 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Multiplicacao e Divisao em MIPS
+# Multiplicação e Divisão em MIPS
 
-### Definicao
-Operacoes de multiplicacao e divisao em [[mips]] que utilizam registos especiais (`hi` e `lo`) devido ao tamanho potencial dos resultados.
+### Definição
+Operações de multiplicação e divisão em [[mips]] que utilizam registos especiais (`hi` e `lo`) devido ao tamanho potencial dos resultados.
 
 ### Contexto
 Operacoes aritmeticas fundamentais em Assembly MIPS.

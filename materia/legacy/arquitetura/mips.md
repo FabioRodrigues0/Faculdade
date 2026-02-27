@@ -9,7 +9,7 @@ disciplina: ACOMP
 ---
 # MIPS
 
-### Definicao
+### Definição
 MIPS (Microprocessor without Interlocked Pipeline Stages) e uma arquitetura de processador [[isa|RISC]] desenvolvida nos anos 80, amplamente usada no ensino de arquitetura de computadores.
 
 ### Contexto
@@ -58,9 +58,9 @@ main:
 
 ### Propriedades
 
-- Instrucoes de tamanho fixo (32 bits)
-- Arquitetura load/store (operacoes apenas em registos)
-- Pipeline de 5 estagios
+- Instruções de tamanho fixo (32 bits)
+- Arquitetura load/store (operações apenas em registos)
+- Pipeline de 5 estágios
 
 > [!info] MIPS e RISC-V
 > A MIPS Technologies anunciou transicao para designs baseados em [[risc_v]], reconhecendo as vantagens do modelo open-source.

@@ -6,10 +6,10 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Geracoes de Computadores
+# Gerações de Computadores
 
-### Definicao
-Classificacao da evolucao dos computadores em geracoes, cada uma marcada por avancos tecnologicos significativos.
+### Definição
+Classificação da evolução dos computadores em gerações, cada uma marcada por avanços tecnológicos significativos.
 
 ### Contexto
 Forma de organizar a [[historia_computadores|historia da computacao]] por tecnologia dominante.

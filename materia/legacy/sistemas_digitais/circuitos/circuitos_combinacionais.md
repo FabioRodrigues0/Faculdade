@@ -9,7 +9,7 @@ disciplina: ISD
 ---
 # Circuitos Combinacionais
 
-### Definicao
+### Definição
 Circuitos digitais onde a saída depende apenas das entradas atuais, sem memoria de estados anteriores.
 
 $$\text{Saida} = f(\text{Entradas})$$
@@ -67,7 +67,7 @@ $$\overline{A + B} = \overline{A} \cdot \overline{B}$$
 $$F = S_0 + S_1 + S_2 + S_3$$
 
 ### Relacoes
-- [[mapa_karnaugh]]
+- [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]
 - [[circuitos_ttl]]
 - [[multiplexador]]
 - [[demultiplexador]]

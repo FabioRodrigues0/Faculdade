@@ -9,7 +9,7 @@ disciplina: ACOMP
 ---
 # Arquitetura de von Neumann
 
-### Definicao
+### Definição
 Modelo de arquitetura de computador proposto por John von Neumann em 1945, onde o programa e os dados residem na mesma memoria (stored-program concept).
 
 ### Contexto
@@ -32,9 +32,9 @@ O conceito revolucionario e que tanto o programa como os dados partilham a mesma
 
 Os componentes sao interligados por um **System BUS**, composto por:
 
-- **Control bus** - Controla o fluxo de dados e instrucoes
-- **Address bus** - Identifica a localizacao dos dados e instrucoes na memoria
-- **Data bus** - Transporta os dados e instrucoes
+- **Control bus** - Controla o fluxo de dados e instruções
+- **Address bus** - Identifica a localização dos dados e instruções na memoria
+- **Data bus** - Transporta os dados e instruções
 
 #### Ciclo de Execucao
 
@@ -49,8 +49,8 @@ Fetch -> Decode -> Execute -> (repetir)
 ### Propriedades
 
 - Programa e dados na mesma memoria
-- Execucao sequencial de instrucoes
-- Unico barramento partilhado (gargalo de von Neumann)
+- Execução sequencial de instruções
+- Único barramento partilhado (gargalo de von Neumann)
 
 > [!info] Gargalo de von Neumann
 > A partilha do mesmo barramento para dados e instrucoes cria um bottleneck. Arquiteturas modernas usam caches separadas para mitigar este problema.

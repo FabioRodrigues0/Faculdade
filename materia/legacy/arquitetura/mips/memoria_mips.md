@@ -9,11 +9,11 @@ disciplina: ACOMP
 ---
 # Memoria MIPS
 
-### Definicao
-Organizacao da memoria na arquitetura [[mips]], dividida em segmentos com funcoes distintas.
+### Definição
+Organização da memoria na arquitetura [[mips]], dividida em segmentos com funções distintas.
 
 ### Contexto
-Compreender o layout de memoria e essencial para programacao em Assembly e debugging.
+Compreender o layout de memoria e essencial para programação em Assembly e debugging.
 
 ### Funcionamento
 
@@ -47,7 +47,7 @@ Enderecos Baixos
 | **Heap** | Apos .data | Memoria dinamica (cresce para cima) |
 | **Stack** | Topo da memoria | Dados locais (cresce para baixo) |
 
-#### Operacoes na Stack
+#### Operações na Stack
 
 ```mips
 # Push (guardar $t0 na stack)
@@ -72,7 +72,7 @@ addi $sp, $sp, 4     # Libertar 4 bytes
 | half | Endereco par |
 | byte | Qualquer endereco |
 
-### Relacoes
+### Relações
 - [[mips]]
 - [[registos_mips]]
 - [[funcoes_mips]]

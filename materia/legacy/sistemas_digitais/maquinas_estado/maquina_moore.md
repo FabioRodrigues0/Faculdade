@@ -21,13 +21,7 @@ Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa
 
 #### Diagrama de estados
 
-```
-     ╭───╮  x=0     ╭───╮
-    ╱  A  ╲ ──────►╱  B  ╲
-   │  /0   │       │  /1   │
-    ╲     ╱ ◄──────╲     ╱
-     ╰───╯   x=1    ╰───╯
-```
+![[tabela_de_estados_moore.excalidraw|150]]
 
 - Estado A: saida = 0
 - Estado B: saida = 1
@@ -48,7 +42,7 @@ Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa
 
 1. Codificar estados (ex: A=00, B=01)
 2. Criar tabela de transicao
-3. Simplificar com [[mapa_karnaugh]]
+3. Simplificar com [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]
 4. Implementar com FF-D ou FF-JK
 
 ### Propriedades
@@ -83,5 +77,5 @@ Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa
 ### Relacoes
 - [[maquina_mealy]]
 - [[flip_flop]]
-- [[mapa_karnaugh]]
+- [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]
 - [[circuitos_combinacionais]]

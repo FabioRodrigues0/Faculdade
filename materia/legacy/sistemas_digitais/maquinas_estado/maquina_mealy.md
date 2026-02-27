@@ -9,28 +9,22 @@ disciplina: ISD
 ---
 # Maquina de Mealy
 
-### Definicao
-Maquina de estados finitos onde a **saida depende do estado atual E da entrada**.
+### Definição
+Maquina de estados finitos onde a **saída depende do estado atual E da entrada**.
 
 $$\text{Saida} = f(\text{Estado}, \text{Entrada})$$
 
 ### Contexto
-Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa a [[maquina_moore]].
+Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa a [[maquina_moore|maquina de moore]].
 
 ### Funcionamento
 
 #### Diagrama de estados
 
-```
-     ╭───╮  0/0     ╭───╮
-    ╱  A  ╲ ──────►╱  B  ╲
-   │       │       │       │
-    ╲     ╱ ◄──────╲     ╱
-     ╰───╯   1/1    ╰───╯
-```
+![[tabela_de_estados_mealy.excalidraw|150]]
 
-- Notacao: **entrada/saida** nas transicoes
-- A saida e indicada na seta, nao no estado
+- Notação: **entrada/saída** nas transições
+- A saída e indicada na seta, não no estado
 
 #### Tabela de estados
 
@@ -47,7 +41,7 @@ Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa
 
 1. Codificar estados
 2. Criar tabela de transicao com saidas
-3. Simplificar com [[mapa_karnaugh]]
+3. Simplificar com [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]
 4. Circuito de saida depende de estado E entrada
 
 ### Propriedades
@@ -85,8 +79,8 @@ Modelo de maquina de estados usado em sistemas digitais sequenciais. Alternativa
 > ![[mealy_132.png]]
 > ![[mealy_133.png]]
 
-### Relacoes
+### Relações
 - [[maquina_moore]]
 - [[flip_flop]]
-- [[mapa_karnaugh]]
+- [[materia/legacy/sistemas_digitais/circuitos/mapa_karnaugh]]
 - [[circuitos_combinacionais]]

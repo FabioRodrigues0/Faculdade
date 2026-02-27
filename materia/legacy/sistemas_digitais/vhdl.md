@@ -8,8 +8,8 @@ disciplina: ISD
 ---
 # VHDL
 
-### Definicao
-**VHDL** (VHSIC Hardware Description Language) e uma linguagem de descricao de hardware usada para descrever o comportamento e estrutura de circuitos digitais.
+### Definição
+**VHDL** (VHSIC Hardware Description Language) e uma linguagem de descrição de hardware usada para descrever o comportamento e estrutura de circuitos digitais.
 
 ### Contexto
 Usada para sintese de circuitos em FPGA e ASIC. Permite simular antes de implementar.
@@ -93,7 +93,7 @@ END comportamento;
 > END rtl;
 > ```
 
-### Relacoes
+### Relações
 - [[multiplexador]]
 - [[flip_flop]]
 - [[circuitos_ttl]]

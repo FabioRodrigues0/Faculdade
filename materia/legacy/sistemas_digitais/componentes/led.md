@@ -9,18 +9,18 @@ disciplina: ISD
 ---
 # LED
 
-### Definicao
-**LED** (Light Emitting Diode) e um diodo semicondutor (PN) que emite luz quando sujeito a energia eletrica. O processo chama-se **eletroluminescencia**.
+### Definição
+**LED** (Light Emitting Diode) e um diodo semicondutor (PN) que emite luz quando sujeito a energia elétrica. O processo chama-se **eletroluminescencia**.
 
 ### Contexto
-Componente fundamental em sistemas digitais para indicacao visual de estados logicos.
+Componente fundamental em sistemas digitais para indicação visual de estados lógicos.
 
-### Explicacao
-A cor da luz e determinada pelo **material semicondutor**, nao pela cor da capsula plastica.
+### Explicação
+A cor da luz e determinada pelo **material semicondutor**, não pela cor da capsula plastica.
 
 ### Funcionamento
 
-#### Identificacao dos terminais
+#### Identificação dos terminais
 - **Anodo (+)**: perna mais longa, eletrodo maior no interior
 - **Catodo (-)**: perna mais curta, corte na capsula
 

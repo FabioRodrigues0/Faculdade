@@ -9,15 +9,15 @@ disciplina: ACOMP
 ---
 # Condicionais em Assembly
 
-### Definicao
-Comandos condicionais (branches) em [[mips]] que permitem alterar o fluxo de execucao com base em comparacoes entre valores.
+### Definição
+Comandos condicionais (branches) em [[mips]] que permitem alterar o fluxo de execução com base em comparações entre valores.
 
 ### Contexto
-Implementacao de estruturas if-else e condicoes em Assembly MIPS.
+Implementação de estruturas if-else e condições em Assembly MIPS.
 
 ### Funcionamento
 
-#### Instrucoes de Branch
+#### Instruções de Branch
 
 | Instrucao | Sintaxe | Condicao |
 |-----------|---------|----------|
@@ -39,7 +39,7 @@ else:
 fim:
 ```
 
-#### Instrucao slt
+#### Instrução slt
 
 ```mips
 slt  $t0, $s0, $s1    # $t0 = 1 se $s0 < $s1, senao $t0 = 0

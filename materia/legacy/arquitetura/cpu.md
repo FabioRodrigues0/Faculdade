@@ -9,8 +9,8 @@ disciplina: ACOMP
 ---
 # CPU (Central Processing Unit)
 
-### Definicao
-Unidade Central de Processamento - o "cerebro" do computador, responsavel por executar as instrucoes dos programas. E um dos componentes principais da [[arquitetura_von_neumann]].
+### Definição
+Unidade Central de Processamento - o "cérebro" do computador, responsável por executar as instruções dos programas. E um dos componentes principais da [[arquitetura_von_neumann]].
 
 ### Contexto
 Componente central de qualquer computador. Estudado em Arquitetura de Computadores.

@@ -9,11 +9,11 @@ disciplina: ACOMP
 ---
 # Registos MIPS
 
-### Definicao
-A arquitetura [[mips]] possui 32 registos de 32 bits para uso geral, cada um com um numero (`$0` a `$31`) e um nome simbolico que indica a sua convencao de uso.
+### Definição
+A arquitetura [[mips]] possui 32 registos de 32 bits para uso geral, cada um com um numero (`$0` a `$31`) e um nome simbólico que indica a sua convenção de uso.
 
 ### Contexto
-Conhecer os registos e suas convencoes e essencial para programar em Assembly MIPS.
+Conhecer os registos e suas convenções e essencial para programar em Assembly MIPS.
 
 ### Funcionamento
 
@@ -62,7 +62,7 @@ funcao:
     jr   $ra
 ```
 
-### Relacoes
+### Relações
 - [[mips]]
 - [[funcoes_mips]]
 - [[memoria_mips]]

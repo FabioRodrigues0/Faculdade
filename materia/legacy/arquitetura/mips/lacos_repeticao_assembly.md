@@ -7,13 +7,13 @@ tags:
   - contexto/ACOMP
 disciplina: ACOMP
 ---
-# Lacos de Repeticao em Assembly
+# Laços de Repetição em Assembly
 
-### Definicao
-Os lacos de repeticao (loops) em [[mips]] sao implementados atraves de combinacoes de [[condicionais_assembly|branches]] e jumps.
+### Definição
+Os laços de repetição (loops) em [[mips]] são implementados através de combinações de [[condicionais_assembly|branches]] e jumps.
 
 ### Contexto
-Implementacao de estruturas while, for e do-while em Assembly MIPS.
+Implementação de estruturas while, for e do-while em Assembly MIPS.
 
 ### Funcionamento
 
@@ -61,7 +61,7 @@ do_while:
 ### Propriedades
 
 > [!tip] Escolha do Branch
-> Use a condicao **oposta** ao que mantem o loop para decidir quando **sair**:
+> Use a condição **oposta** ao que mantem o loop para decidir quando **sair**:
 > - `while (i < 10)` -> `bge $t0, 10, fim`
 > - `while (i != 0)` -> `beq $t0, $zero, fim`
 

@@ -9,15 +9,15 @@ disciplina: ISD
 ---
 # Circuitos TTL
 
-### Definicao
-**TTL** (Transistor-Transistor Logic) e uma familia de circuitos integrados digitais que usa transistores bipolares. A serie **74LS** (Low-power Schottky) e a mais usada em laboratorio.
+### Definição
+**TTL** (Transistor-Transistor Logic) e uma família de circuitos integrados digitais que usa transistores bipolares. A serie **74LS** (Low-power Schottky) e a mais usada em laboratório.
 
 ### Contexto
-Familia padrao para circuitos digitais em laboratorio. Alimentacao: **VCC = 5V**.
+Família padrão para circuitos digitais em laboratório. Alimentação: **VCC = 5V**.
 
 ### Funcionamento
 
-#### Niveis logicos TTL
+#### Níveis lógicos TTL
 
 | Parametro | Valor |
 |-----------|-------|
