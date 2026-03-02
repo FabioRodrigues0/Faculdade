@@ -44,12 +44,6 @@ cssclasses:
 
 ---
 
-## Exercícios
-
-![[PC_Exercicios.base]]
-
----
-
 ## Trabalhos Práticos
 
-*(a adicionar)*
+![[PC_TP.base]]

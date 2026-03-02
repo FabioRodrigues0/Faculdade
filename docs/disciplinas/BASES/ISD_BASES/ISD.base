@@ -1,7 +1,8 @@
 filters:
   and:
-    - file.folder == "materia"
-    - disciplina == "ISD"
+    - file.folder.containsAny("materia/", "materia/legacy")
+    - and:
+        - disciplina == ["ISD"]
 views:
   - type: table
     name: Conceitos ISD

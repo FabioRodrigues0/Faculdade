@@ -46,7 +46,7 @@ cssclasses:
 
 ## Exercícios
 
-![[SI_Exercicios.base]]
+![[SI_TP.base]]
 
 ---
 

@@ -40,20 +40,6 @@ cssclasses:
 
 ---
 
-## Exercícios
-
-![[ISD_Exercicios.base]]
-
----
-
 ## Trabalhos Práticos
 
-| TP | Pasta |
-|----|-------|
-| TP 2 | [[trabalhos_praticos/TP_2]] |
-| TP 3 | [[trabalhos_praticos/TP_3]] |
-| TP 4 | [[trabalhos_praticos/TP_4]] |
-| TP 5 | [[trabalhos_praticos/TP_5]] |
-| TP 6 | [[trabalhos_praticos/TP_6]] |
-| TP 7 | [[trabalhos_praticos/TP_7]] |
-| Correções | [[trabalhos_praticos/correcoes]] |
+![[ISD_TP.base]]

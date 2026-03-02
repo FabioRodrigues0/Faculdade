@@ -1,7 +1,8 @@
 filters:
   and:
     - file.folder == "materia"
-    - disciplina == "FIS"
+    - and:
+        - disciplina == ["FIS"]
 views:
   - type: table
     name: Conceitos FIS

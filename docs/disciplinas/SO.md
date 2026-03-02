@@ -44,12 +44,6 @@ cssclasses:
 
 ---
 
-## Exercícios
-
-![[SO_Exercicios.base]]
-
----
-
 ## Trabalhos Práticos
 
-*(a adicionar)*
+![[SO_TP.base]]

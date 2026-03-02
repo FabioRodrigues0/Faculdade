@@ -46,7 +46,7 @@ cssclasses:
 
 ## Exercícios
 
-![[ACOMP_Exercicios.base]]
+![[ACOMP_TP.base]]
 
 ---
 

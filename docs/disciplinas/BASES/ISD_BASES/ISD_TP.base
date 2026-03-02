@@ -1,9 +1,9 @@
 filters:
   and:
-    - file.path.startsWith("exercicios/so")
+    - file.path.startsWith("trabalhos_praticos/isd")
 views:
   - type: table
-    name: Exercícios SO
+    name: Exercícios ISD
     order:
       - file.name
     sort:

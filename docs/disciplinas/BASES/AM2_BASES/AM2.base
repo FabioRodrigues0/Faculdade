@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.folder == "materia"
+    - file.folder.containsAny("materia/", "materia/legacy")
     - disciplina == "AM2"
 views:
   - type: table

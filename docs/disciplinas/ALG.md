@@ -46,4 +46,4 @@ cssclasses:
 
 ## Exercícios
 
-![[ALG_Exercicios.base]]
+![[ALG_TP.base]]

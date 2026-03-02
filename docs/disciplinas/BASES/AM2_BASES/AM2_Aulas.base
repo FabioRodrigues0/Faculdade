@@ -2,9 +2,7 @@ filters:
   and:
     - file.path.startsWith("aulas")
     - or:
-      - file.name.includes("AM2")
-      - file.name.includes("am2")
-      - tags.includes("contexto/AM2")
+        - disciplina == ["AM2"]
 views:
   - type: table
     name: Aulas AM2

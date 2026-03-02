@@ -45,7 +45,7 @@ cssclasses:
 
 ## Exercícios
 
-![[AM1_Exercicios.base]]
+![[AM1_TP.base]]
 
 ---
 

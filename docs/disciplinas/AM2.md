@@ -44,12 +44,7 @@ cssclasses:
 
 ---
 
-## Exercícios
-
-![[AM2_Exercicios.base]]
-
----
-
 ## Trabalhos Práticos
 
-*(a adicionar)*
+
+![[AM2_TP.base]]

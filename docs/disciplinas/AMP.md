@@ -42,7 +42,7 @@ cssclasses:
 
 ## Exercícios
 
-![[AMP_Exercicios.base]]
+![[AMP_TP.base]]
 
 ---
 

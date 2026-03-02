@@ -1,7 +1,7 @@
 filters:
   and:
-    - file.folder == "materia"
-    - disciplina == "PC"
+    - file.folder.containsAny("materia", "materia/legacy")
+    - disciplina == ["PC"]
 views:
   - type: table
     name: Conceitos PC

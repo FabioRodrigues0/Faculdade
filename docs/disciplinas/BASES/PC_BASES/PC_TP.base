@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.path.startsWith("exercicios/pc")
+    - file.path.startsWith("trabalhos_praticos/pc")
 views:
   - type: table
     name: Exercícios PC

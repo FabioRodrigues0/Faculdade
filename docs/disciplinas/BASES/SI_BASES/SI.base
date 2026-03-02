@@ -1,5 +1,5 @@
 filters:
-  and:
+  or:
     - file.folder == "materia"
     - disciplina == "SI"
 views:
