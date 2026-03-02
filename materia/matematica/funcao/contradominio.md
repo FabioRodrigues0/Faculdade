@@ -5,7 +5,9 @@ tags:
   - contexto/AM1
   - area/matematica
   - conceito/funcao
-disciplina: AM1
+disciplina:
+  - AM1
+  - AM2
 ---
 # Contradomínio
 

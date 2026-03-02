@@ -4,11 +4,24 @@ tags:
   - tipo/trabalho_pratico
   - area/programacao
   - conceito/python
+disciplina:
+  - AMP
 ---
 
 # Fichas de Exercícios - Python
 
 Fichas de exercícios de Python organizadas por data de aula.
+
+## Conceitos abordados
+
+- [[variavel|Variáveis]] e [[tipo_primitivo|tipos de dados]]
+- [[string|Strings]] e manipulação de texto
+- [[metodo|Funções]] (def)
+- [[parametro|Parâmetros]] e [[argumento|argumentos]]
+- Estruturas condicionais (if/elif/else)
+- Ciclos (for, while)
+- Listas e dicionários
+- Entrada/saída (input, print)
 
 ## Ficheiros
 
@@ -22,3 +35,12 @@ Fichas de exercícios de Python organizadas por data de aula.
 ## Menu
 
 O ficheiro `menu.py` permite executar e demonstrar os exercícios de forma interactiva.
+
+## Relações
+
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[string]]
+- [[metodo]]
+- [[parametro]]
+- [[argumento]]

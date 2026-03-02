@@ -6,7 +6,7 @@ correcao:
 resolucao:
 ---
 
-# Simulacao de Teste — Introducao a Sistemas Digitais (ISD)
+# Simulação de Teste — Introdução a Sistemas Digitais (ISD)
 
 > [!info] Informacao
 > **Disciplina:** Introducao a Sistemas Digitais (ISD)

@@ -10,11 +10,22 @@ tags:
   - ferramenta/Flowgorithm
   - ferramenta/Portugol-Studio
   - ferramenta/Python
+disciplina:
+  - AMP
 ---
 
 # Exercicios de Aula - AMP
 
 Conjunto de exercicios feitos durante as aulas praticas de Algoritmos e Modelos de Programacao para acompanhar a explicacao do professor.
+
+## Conceitos abordados
+
+- [[variavel|Variáveis]] e [[tipo_primitivo|tipos de dados]]
+- Estruturas condicionais (if/else, switch)
+- Ciclos (for, while, do-while)
+- [[metodo|Funções/subprogramas]]
+- [[parametro|Parâmetros]] e [[argumento|argumentos]]
+- Arrays/listas
 
 ## Ferramentas Utilizadas
 
@@ -46,3 +57,11 @@ Conjunto de exercicios feitos durante as aulas praticas de Algoritmos e Modelos 
 | Ficheiro | Descrição |
 |----------|-----------|
 | [[python/test_python.py\|test_python.py]] | Teste Python |
+
+## Relações
+
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[metodo]]
+- [[parametro]]
+- [[argumento]]

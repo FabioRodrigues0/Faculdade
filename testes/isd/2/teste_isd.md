@@ -3,7 +3,7 @@ tags:
   - tipo/teste
 disciplina: ISD
 correcao: "[[correcao_test]]"
-resolucao:
+resolucao: "[[Resolução Sim Test.pdf]]"
 ---
 
 # Simulacao de Teste — Introducao a Sistemas Digitais (ISD)

@@ -1,11 +1,13 @@
 ---
 tags:
-  - contexto/disciplina
+  - contexto/PC
   - tipo/trabalho_pratico
-  - "#java"
+  - conceito/java
+  - area/programacao
 data: 24-02-2026
+disciplina:
+  - PC
 ---
-
 # Exercícios semana 23/02
 
 ## Descrição
@@ -16,5 +18,20 @@ System.out.println();
 Scanner.readln();
 ````` 
 combinados com os vários tipos de dados e o gerenciamento deles.
+
+## Conceitos abordados
+
+- [[variavel|Variáveis]] e [[tipo_primitivo|tipos de dados]]
+- Entrada/saída (Scanner, System.out)
+- [[string|Strings]] em Java
+- Operações aritméticas
+
 ## Ficheiros
-- [[]]
+- [[Java_Exercicios_23_fevereiro_26.pdf]]
+- [[LinguagemJava (1) .pdf]]
+
+## Relações
+
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[string]]

@@ -21,16 +21,16 @@ Em alguns casos esses valores não são explícitos, então devemos considerar c
 ### Contexto
 (Em que disciplina ou área surge)
 
-### Explicação / Intuição
+### Explicação
 (Explicação em linguagem própria)
 
-### Estrutura / Funcionamento
+Funcionamento
 (Se aplicável: fórmulas, algoritmo, modelo, arquitetura)
 
-### Propriedades / Características
+### Propriedades
 (Lista estruturada)
 
-### Exemplos / Casos de Uso
+### Exemplos
 (1 ou 2 exemplos concretos)
 
 ### Relações

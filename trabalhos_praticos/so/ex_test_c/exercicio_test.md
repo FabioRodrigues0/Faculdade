@@ -1,16 +1,30 @@
 ---
 tags:
-  - contexto/disciplina
+  - contexto/SO
   - tipo/trabalho_pratico
-  - C
+  - conceito/c
+  - area/programacao
 data: 2026-02-26
-disciplina: SO
+disciplina:
+  - SO
 ---
 
-# Exercicio Teste, Sistemas Operativo
+# Exercício Teste - Sistemas Operativos
 
 ## Descrição
-Exercicio de teste para confirmar se gcc esta instalado e se esta tudo bem
+Exercício de teste para confirmar se gcc está instalado e se está tudo bem.
+
+## Conceitos abordados
+
+- Compilação com GCC
+- [[printf-scanf-c|Printf]] para output
+- Estrutura básica de um programa C
 
 ## Ficheiros
-- [[]]
+
+- `ex_test/test.c` - Código fonte
+- `ex_test/test` - Executável compilado
+
+## Relações
+
+- [[printf-scanf-c]]

@@ -7,6 +7,8 @@ tags:
   - conceito/assembly
   - conceito/mips
   - ferramenta/MARS
+disciplina:
+  - ACOMP
 ---
 
 # Exercicios de Aula - ACOMP
@@ -34,3 +36,14 @@ Conjunto de exercicios feitos durante as aulas praticas de Arquitetura de Comput
 | [[loops.asm]] | Controlo | Ciclos/loops |
 | [[ex_loop.asm]] | Controlo | Exercício de loops |
 | [[estudo_test.asm]] | Estudo | Preparação para teste |
+
+## Relações
+
+- [[mips]]
+- [[instrucoes_mips]]
+- [[registos_mips]]
+- [[syscalls_mips]]
+- [[ponto_flutuante_mips]]
+- [[multiplicacao_divisao_mips]]
+- [[condicionais_assembly]]
+- [[lacos_repeticao_assembly]]
