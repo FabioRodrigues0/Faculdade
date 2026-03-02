@@ -2,11 +2,10 @@
 tags:
   - contexto/disciplina
   - tipo/trabalho_pratico
-data:
-  "{ date }":
+date:
+  "{{date}}"
 disciplina:
 ---
-
 # Nome Trabalho pratico
 
 ## Descrição
