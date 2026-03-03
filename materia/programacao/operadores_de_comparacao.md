@@ -2,10 +2,10 @@
 date: 03-03-2026
 tags:
   - tipo/conceito
-  - PC
+  - contexto/PC
 disciplina:
-  - PC
-  - AMP
+  - contexto/PC
+  - contexto/AMP
 ---
 # Operadores de Comparação
 

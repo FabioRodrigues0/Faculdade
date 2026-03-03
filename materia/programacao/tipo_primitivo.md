@@ -6,8 +6,8 @@ tags:
   - fundamentos
   - tipos
 disciplina:
-  - PC
-  - AMP
+  - contexto/PC
+  - contexto/AMP
 ---
 # Tipo Primitivo
 

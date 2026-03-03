@@ -6,8 +6,8 @@ tags:
   - area/matematica
   - conceito/limites
 disciplina:
-  - AM1
-  - AM2
+  - contexto/AM1
+  - contexto/AM2
 ---
 # Assíntotas
 

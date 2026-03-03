@@ -1,6 +1,6 @@
 ---
 tags:
-  - ACOMP
+  - contexto/ACOMP
 ---
 
 # Arquitetura e Organização de Computadores (ACOMP)

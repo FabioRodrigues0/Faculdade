@@ -4,8 +4,8 @@ tags:
   - tipo/conceito
   - area/programacao
 disciplina:
-  - PC
-  - SO
+  - contexto/PC
+  - contexto/SO
 ---
 # printf e scanf em C
 

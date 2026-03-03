@@ -2,10 +2,10 @@
 date: 2026-02-03
 tags:
   - tipo/conceito
-  - PC
+  - contexto/PC
 disciplina:
-  - PC
-  - AMP
+  - contexto/PC
+  - contexto/AMP
 ---
 # Operadores Aritméticos
 

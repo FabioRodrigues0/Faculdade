@@ -1,10 +1,10 @@
 ---
-date: "25-02-2026"
+date: 2026-02-27
 tags:
   - tipo/conceito
   - area/seguranca
 disciplina:
-  - SI
+  - contexto/SI
 ---
 # Cookies
   

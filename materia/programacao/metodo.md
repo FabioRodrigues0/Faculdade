@@ -5,8 +5,8 @@ tags:
   - programacao
   - fundamentos
 disciplina:
-  - PC
-  - AMP
+  - contexto/PC
+  - contexto/AMP
 ---
 # Método
 

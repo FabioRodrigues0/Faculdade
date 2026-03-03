@@ -3,8 +3,8 @@ date: 01-03-2026
 tags:
   - tipo/conceito
 disciplina:
-  - PC
-  - AMP
+  - contexto/PC
+  - contexto/AMP
 ---
 # Argumento
 

@@ -7,8 +7,8 @@ tags:
   - contexto/AM1
   - contexto/AM2
 disciplina:
-  - AM1
-  - AM2
+  - contexto/AM1
+  - contexto/AM2
 ---
 # Domínio
 

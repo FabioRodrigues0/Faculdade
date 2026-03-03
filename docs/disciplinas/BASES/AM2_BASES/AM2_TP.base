@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.path.startsWith("exercicios/am2")
+    - file.path.startsWith("trabalhos_praticos/am2")
 views:
   - type: table
     name: Exercícios AM2

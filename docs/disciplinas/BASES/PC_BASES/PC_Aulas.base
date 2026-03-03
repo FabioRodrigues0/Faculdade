@@ -1,12 +1,18 @@
 filters:
   and:
-    - file.path.startsWith("aulas")
-    - disciplina == ["PC"]
+    - file.path.startsWith("jornal")
+    - disciplina.containsAny("PC")
+properties:
+  file.name:
+    displayName: Dia
 views:
   - type: table
     name: Aulas PC
     order:
+      - file.folder
       - file.name
     sort:
+      - property: file.folder
+        direction: ASC
       - property: date
         direction: DESC
