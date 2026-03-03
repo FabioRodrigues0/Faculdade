@@ -1,6 +1,6 @@
 ---
 tags:
-  - AMP
+  - contexto/AMP
 ---
 
 # JOKER - Jogo de Conhecimento

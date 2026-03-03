@@ -1,13 +1,13 @@
 ---
 tags:
-  - AMI
+  - contexto/AM1
 ---
 
-# Análise Matemática I (AMI)
+# Análise Matemática I (AM1)
 
 ## Informação Geral
 
-- **Sigla:** #AMI
+- **Sigla:** #contexto/AM1 
 - **Nome completo:** Análise Matemática I
 - **Curso:** Engenharia Informática - Licenciatura
 - **Instituição:** ISPGAYA
