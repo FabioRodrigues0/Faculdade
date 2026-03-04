@@ -17,7 +17,7 @@ $$\lim_{x \to a} f(x) = L$$
 ### Contexto
 (Em que disciplina ou área surge)
 
-### Explicação / Intuição
+### Explicação
 
 #### Limites Laterais
 
@@ -33,7 +33,7 @@ Valores de $x$ menores que $a$ a aproximar-se de $a$.
 > O limite existe se e só se os limites laterais são **iguais**:
 > $$\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L$$
 
-### Estrutura / Funcionamento
+### Funcionamento
 
 #### Propriedades (Álgebra de Limites)
 
@@ -89,7 +89,7 @@ $$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$$
 
 > [!warning] Só usar se der indeterminação!
 
-### Propriedades / Características
+### Propriedades
 
 #### Limites Notáveis
 
@@ -101,7 +101,7 @@ $$\lim_{x \to 0} \frac{e^x - 1}{x} = 1$$
 
 $$\lim_{x \to \infty} \frac{\ln(x)}{x} = 0$$
 
-### Exemplos / Casos de Uso
+### Exemplos
 
 #### Limites e [[assintotas|Assíntotas]]
 
