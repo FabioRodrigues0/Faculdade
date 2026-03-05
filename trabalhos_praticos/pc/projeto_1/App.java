@@ -91,11 +91,11 @@ public class App {
      */
     private static void resolverPorPrioridade(List<String> conta) {
         do {
-            // 1º - Potência (maior prioridade, direita para esquerda)
+            // 1º - Potência, dá direita para esquerda por isso o lastIndex
             if (conta.contains("^")) {
                 aplicarOperacao(conta, conta.lastIndexOf("^"));
             }
-            // 2º - Multiplicação e Divisão (esquerda para direita)
+            // 2º - Multiplicação e Divisão, dá esquerda para direita
             else if (conta.contains("*") || conta.contains("/")) {
                 int idxMult = conta.indexOf("*");
                 int idxDiv = conta.indexOf("/");
@@ -104,7 +104,7 @@ public class App {
                     : idxDiv;
                 aplicarOperacao(conta, idx);
             }
-            // 3º - Adição e Subtração (esquerda para direita)
+            // 3º - Adição e Subtração, dá esquerda para direita
             else if (conta.contains("+") || conta.contains("-")) {
                 int idxMais = conta.indexOf("+");
                 int idxMenos = conta.indexOf("-");
@@ -204,7 +204,7 @@ public class App {
         String opcao;
 
         do {
-            System.out.println("---Menu---");
+            System.out.println("-----Menu-----");
             System.out.println("I para Iniciar");
             System.out.println("S para Sair");
             System.out.println("Opcao?");
