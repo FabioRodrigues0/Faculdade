@@ -20,7 +20,7 @@ Este projeto tem como objetivo consolidar alguns conceitos fundamentais, nomeada
 - [x]  Tipos de dados e conversão de tipos de dados;
 - [x] Operadores e expressões;
 - [x] Estruturas de decisão e de controlo;
-- [ ] Tratamento básico de erros.
+- [x] Tratamento básico de erros.
   
 **Funcionalidades**  
   
@@ -33,9 +33,9 @@ Realização das seguintes operações:
   
 A Interface deve ser simples e intuitiva em modo texto (consola) com validação de dados introduzidos pelo utilizador e com tratamento de erros, incluindo:
 
-- [ ] Operações inválidas;
-- [ ] Divisão por zero;
-- [ ] Entrada de dados não numéricos.
+- [x] Operações inválidas;
+- [x] Divisão por zero;
+- [x] Entrada de dados não numéricos.
   
 **Ferramentas e Tecnologias**
 - Java Development Kit (JDK);

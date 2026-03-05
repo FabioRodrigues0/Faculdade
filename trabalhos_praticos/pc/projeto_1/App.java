@@ -13,7 +13,7 @@ public class App {
      * Aplica uma operação aritmética entre dois números na lista.
      * O operador está na posição i, o primeiro número em i-1 e o segundo em i+1.
      * Após o cálculo, substitui os três elementos (número1, operador, número2) pelo resultado.
-     * 
+     *
      * @param conta Lista com os números e operadores da expressão
      * @param i Posição do operador na lista
      * @throws IllegalArgumentException se houver divisão por zero
@@ -27,7 +27,9 @@ public class App {
         switch (operador) {
             case "*" -> resultado = a * b;
             case "/" -> {
-                if (b == 0) throw new IllegalArgumentException("Divisão por zero");
+                if (b == 0) throw new IllegalArgumentException(
+                    "Divisão por zero"
+                );
                 resultado = a / b;
             }
             case "+" -> resultado = a + b;
@@ -48,7 +50,7 @@ public class App {
      * - Se não há operadores consecutivos
      * - Se não começa ou termina com operador
      * - Se não há divisão por zero explícita
-     * 
+     *
      * @param calculo String com a expressão a validar
      * @throws IllegalArgumentException se a validação falhar
      */
@@ -74,26 +76,36 @@ public class App {
     }
 
     /**
-     * Resolve uma expressão aritmética seguindo a prioridade dos operadores:
+     * Resolve uma expressão aritmética respeitando a precedência dos operadores:
+     * 
      * 1º - Potência (^)
      * 2º - Multiplicação (*) e Divisão (/)
      * 3º - Adição (+) e Subtração (-)
      * 
-     * Quando há operadores do mesmo nível, resolve da esquerda para a direita.
-     * O resultado final fica no primeiro elemento da lista.
+     * Operadores do mesmo nível são resolvidos da esquerda para a direita,
+     * com exceção da potência (^), que é avaliada da direita para a esquerda.
      * 
-     * @param conta Lista com os números e operadores da expressão
+     * O resultado final fica no primeiro elemento da lista.
+     *
+     * @param conta Lista contendo números e operadores da expressão
      */
     private static void resolverPorPrioridade(List<String> conta) {
         do {
-            if (conta.contains("*") || conta.contains("/")) {
+            // 1º - Potência (maior prioridade, direita para esquerda)
+            if (conta.contains("^")) {
+                aplicarOperacao(conta, conta.lastIndexOf("^"));
+            }
+            // 2º - Multiplicação e Divisão (esquerda para direita)
+            else if (conta.contains("*") || conta.contains("/")) {
                 int idxMult = conta.indexOf("*");
                 int idxDiv = conta.indexOf("/");
                 int idx = (idxMult != -1 && (idxDiv == -1 || idxMult < idxDiv))
                     ? idxMult
                     : idxDiv;
                 aplicarOperacao(conta, idx);
-            } else if (conta.contains("+") || conta.contains("-")) {
+            }
+            // 3º - Adição e Subtração (esquerda para direita)
+            else if (conta.contains("+") || conta.contains("-")) {
                 int idxMais = conta.indexOf("+");
                 int idxMenos = conta.indexOf("-");
                 int idx = (idxMais != -1 &&
@@ -101,8 +113,6 @@ public class App {
                     ? idxMais
                     : idxMenos;
                 aplicarOperacao(conta, idx);
-            } else if (conta.contains("^")) {
-                aplicarOperacao(conta, conta.indexOf("^"));
             }
         } while (
             conta.contains("*") ||
@@ -119,10 +129,10 @@ public class App {
      * - Operações básicas: +, -, *, /
      * - Potências: ^
      * - Parênteses: ()
-     * 
+     *
      * O cálculo respeita a ordem de prioridade dos operadores e resolve
      * primeiro o conteúdo dos parênteses (de dentro para fora).
-     * 
+     *
      * @param leia Scanner para ler o input do utilizador
      * @throws IllegalArgumentException se a expressão for inválida
      */
@@ -133,7 +143,7 @@ public class App {
         String calculo = leia.next();
 
         validarCalculo(calculo);
-        
+
         // Separa os numeros e operadores em elementos de lista de strings
         List<String> conta = new ArrayList<>(
             Arrays.asList(calculo.split("(?<=\\D)|(?=\\D)"))
@@ -147,7 +157,7 @@ public class App {
                 // Encontrar o par de parênteses mais interno
                 int abreParen = -1;
                 int fechaParen = -1;
-                
+
                 for (int i = 0; i < conta.size(); i++) {
                     if (conta.get(i).equals("(")) {
                         abreParen = i;
@@ -156,26 +166,30 @@ public class App {
                         break;
                     }
                 }
-                
+
                 if (fechaParen == -1) {
-                    throw new IllegalArgumentException("Parênteses mal formados");
+                    throw new IllegalArgumentException(
+                        "Parênteses mal formados"
+                    );
                 }
-                
+
                 // Extrair o que está dentro dos parênteses
-                List<String> dentroParenteses = new ArrayList<>(conta.subList(abreParen + 1, fechaParen));
-                
+                List<String> dentroParenteses = new ArrayList<>(
+                    conta.subList(abreParen + 1, fechaParen)
+                );
+
                 // Resolver a expressão dentro dos parênteses
                 resolverPorPrioridade(dentroParenteses);
-                
+
                 // Substituir os parênteses e o conteúdo pelo resultado
                 conta.set(abreParen, dentroParenteses.get(0));
                 for (int i = fechaParen; i > abreParen; i--) {
                     conta.remove(i);
                 }
-                
+
                 System.out.println(conta.toString());
             }
-            
+
             // Depois resolver a expressão completa
             resolverPorPrioridade(conta);
         } else {
