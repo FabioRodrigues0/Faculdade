@@ -9,105 +9,180 @@ import java.util.Scanner;
 
 public class App {
 
-    public static void readNum(Scanner leia) {
+    /**
+     * Aplica uma operação aritmética entre dois números na lista.
+     * O operador está na posição i, o primeiro número em i-1 e o segundo em i+1.
+     * Após o cálculo, substitui os três elementos (número1, operador, número2) pelo resultado.
+     * 
+     * @param conta Lista com os números e operadores da expressão
+     * @param i Posição do operador na lista
+     * @throws IllegalArgumentException se houver divisão por zero
+     */
+    private static void aplicarOperacao(List<String> conta, int i) {
+        String operador = conta.get(i);
+        int a = Integer.parseInt(conta.get(i - 1));
+        int b = Integer.parseInt(conta.get(i + 1));
+        int resultado = 0;
+
+        switch (operador) {
+            case "*" -> resultado = a * b;
+            case "/" -> {
+                if (b == 0) throw new IllegalArgumentException("Divisão por zero");
+                resultado = a / b;
+            }
+            case "+" -> resultado = a + b;
+            case "-" -> resultado = a - b;
+            case "^" -> resultado = (int) Math.pow(a, b);
+        }
+
+        conta.set(i - 1, String.valueOf(resultado));
+        conta.remove(i + 1);
+        conta.remove(i);
+        System.out.println(conta.toString());
+    }
+
+    /**
+     * Valida a expressão de cálculo antes de processar.
+     * Verifica:
+     * - Se contém apenas caracteres válidos (números, operadores, parênteses)
+     * - Se não há operadores consecutivos
+     * - Se não começa ou termina com operador
+     * - Se não há divisão por zero explícita
+     * 
+     * @param calculo String com a expressão a validar
+     * @throws IllegalArgumentException se a validação falhar
+     */
+    private static void validarCalculo(String calculo) {
+        if (!calculo.matches("^[0-9+\\-*/()^]+$")) {
+            throw new IllegalArgumentException("Caracteres inválidos");
+        }
+
+        if (calculo.matches(".*[+\\-*/]{2,}.*")) {
+            throw new IllegalArgumentException("Operadores consecutivos");
+        }
+
+        if (
+            "+-*/".indexOf(calculo.charAt(0)) != -1 ||
+            "+-*/".indexOf(calculo.charAt(calculo.length() - 1)) != -1
+        ) {
+            throw new IllegalArgumentException("Expressão mal formada");
+        }
+
+        if (calculo.matches(".*/0(?!\\d).*")) {
+            throw new IllegalArgumentException("Divisão por zero");
+        }
+    }
+
+    /**
+     * Resolve uma expressão aritmética seguindo a prioridade dos operadores:
+     * 1º - Potência (^)
+     * 2º - Multiplicação (*) e Divisão (/)
+     * 3º - Adição (+) e Subtração (-)
+     * 
+     * Quando há operadores do mesmo nível, resolve da esquerda para a direita.
+     * O resultado final fica no primeiro elemento da lista.
+     * 
+     * @param conta Lista com os números e operadores da expressão
+     */
+    private static void resolverPorPrioridade(List<String> conta) {
+        do {
+            if (conta.contains("*") || conta.contains("/")) {
+                int idxMult = conta.indexOf("*");
+                int idxDiv = conta.indexOf("/");
+                int idx = (idxMult != -1 && (idxDiv == -1 || idxMult < idxDiv))
+                    ? idxMult
+                    : idxDiv;
+                aplicarOperacao(conta, idx);
+            } else if (conta.contains("+") || conta.contains("-")) {
+                int idxMais = conta.indexOf("+");
+                int idxMenos = conta.indexOf("-");
+                int idx = (idxMais != -1 &&
+                    (idxMenos == -1 || idxMais < idxMenos))
+                    ? idxMais
+                    : idxMenos;
+                aplicarOperacao(conta, idx);
+            } else if (conta.contains("^")) {
+                aplicarOperacao(conta, conta.indexOf("^"));
+            }
+        } while (
+            conta.contains("*") ||
+            conta.contains("/") ||
+            conta.contains("+") ||
+            conta.contains("-") ||
+            conta.contains("^")
+        );
+    }
+
+    /**
+     * Lê uma expressão aritmética do utilizador e calcula o resultado.
+     * Suporta:
+     * - Operações básicas: +, -, *, /
+     * - Potências: ^
+     * - Parênteses: ()
+     * 
+     * O cálculo respeita a ordem de prioridade dos operadores e resolve
+     * primeiro o conteúdo dos parênteses (de dentro para fora).
+     * 
+     * @param leia Scanner para ler o input do utilizador
+     * @throws IllegalArgumentException se a expressão for inválida
+     */
+    private static void lerInput(Scanner leia) {
         System.out.println(
             "Digita o calculo pretendido, como se tivesses a escrever no caderno\napenas somas, subtrações, multiplicações e divisões e potências sao permitidas"
         );
         String calculo = leia.next();
 
-        List<String> temp = new ArrayList<>(
+        validarCalculo(calculo);
+        
+        // Separa os numeros e operadores em elementos de lista de strings
+        List<String> conta = new ArrayList<>(
             Arrays.asList(calculo.split("(?<=\\D)|(?=\\D)"))
         );
 
-        System.out.println(temp.toString());
+        System.out.println(conta.toString());
 
-        do {
-            if (temp.contains("*") || temp.contains("/")) {
-                if (
-                    temp.indexOf("*") != -1 &&
-                    temp.indexOf("*") < temp.indexOf("/")
-                ) {
-                    int i = temp.indexOf("*");
-
-                    temp.set(
-                        i - 1,
-                        String.valueOf(
-                            Integer.parseInt(temp.get(i - 1)) *
-                                Integer.parseInt(temp.get(i + 1))
-                        )
-                    );
-                    temp.remove(i + 1);
-                    temp.remove(i);
-
-                    System.out.println(temp.toString());
-                } else {
-                    int i = temp.indexOf("/");
-                    temp.set(
-                        i - 1,
-                        String.valueOf(
-                            Integer.parseInt(temp.get(i - 1)) /
-                                Integer.parseInt(temp.get(i + 1))
-                        )
-                    );
-                    temp.remove(i + 1);
-                    temp.remove(i);
-                    System.out.println(temp.toString());
-                }
-            } else {
-                if (temp.contains("+") || temp.contains("-")) {
-                    if (
-                        temp.indexOf("+") != -1 &&
-                        temp.indexOf("+") < temp.indexOf("-")
-                    ) {
-                        int i = temp.indexOf("+");
-                        temp.set(
-                            i - 1,
-                            String.valueOf(
-                                Integer.parseInt(temp.get(i - 1)) +
-                                    Integer.parseInt(temp.get(i + 1))
-                            )
-                        );
-                        temp.remove(i + 1);
-                        temp.remove(i);
-                        System.out.println(temp.toString());
-                    } else {
-                        int i = temp.indexOf("-");
-                        temp.set(
-                            i - 1,
-                            String.valueOf(
-                                Integer.parseInt(temp.get(i - 1)) -
-                                    Integer.parseInt(temp.get(i + 1))
-                            )
-                        );
-                        temp.remove(i + 1);
-                        temp.remove(i);
-                        System.out.println(temp.toString());
-                    }
-                } else {
-                    if (temp.contains("^")) {
-                        int i = temp.indexOf("^");
-                        temp.set(
-                            i - 1,
-                            String.valueOf(
-                                Integer.parseInt(temp.get(i - 1)) ^
-                                    Integer.parseInt(temp.get(i + 1))
-                            )
-                        );
-                        temp.remove(i + 1);
-                        temp.remove(i);
-                        System.out.println(temp.toString());
+        if (conta.contains("(")) {
+            // Resolver parênteses primeiro
+            while (conta.contains("(")) {
+                // Encontrar o par de parênteses mais interno
+                int abreParen = -1;
+                int fechaParen = -1;
+                
+                for (int i = 0; i < conta.size(); i++) {
+                    if (conta.get(i).equals("(")) {
+                        abreParen = i;
+                    } else if (conta.get(i).equals(")")) {
+                        fechaParen = i;
+                        break;
                     }
                 }
+                
+                if (fechaParen == -1) {
+                    throw new IllegalArgumentException("Parênteses mal formados");
+                }
+                
+                // Extrair o que está dentro dos parênteses
+                List<String> dentroParenteses = new ArrayList<>(conta.subList(abreParen + 1, fechaParen));
+                
+                // Resolver a expressão dentro dos parênteses
+                resolverPorPrioridade(dentroParenteses);
+                
+                // Substituir os parênteses e o conteúdo pelo resultado
+                conta.set(abreParen, dentroParenteses.get(0));
+                for (int i = fechaParen; i > abreParen; i--) {
+                    conta.remove(i);
+                }
+                
+                System.out.println(conta.toString());
             }
-        } while (
-            temp.contains("*") ||
-            temp.contains("/") ||
-            temp.contains("+") ||
-            temp.contains("-") ||
-            temp.contains("^")
-        );
+            
+            // Depois resolver a expressão completa
+            resolverPorPrioridade(conta);
+        } else {
+            resolverPorPrioridade(conta);
+        }
 
-        System.out.println(temp.get(0));
+        System.out.println(conta.get(0));
     }
 
     public static void main(String[] args) {
@@ -122,10 +197,15 @@ public class App {
             opcao = leia.next().toLowerCase();
 
             switch (opcao) {
-                case "i" -> readNum(leia);
-                //Explicar o que faz
+                case "i" -> {
+                    try {
+                        lerInput(leia);
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Erro: " + e.getMessage());
+                        System.out.println("Tenta novamente.\n");
+                    }
+                }
                 case "s" -> System.out.println("A Sair...");
-                //comentario
                 default -> System.out.println(
                     "Opção Incorreta, tens de escolher uma das opções 'I' ou 'S'"
                 );
