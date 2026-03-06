@@ -40,7 +40,9 @@ public class App {
         conta.set(i - 1, String.valueOf(resultado));
         conta.remove(i + 1);
         conta.remove(i);
-        System.out.println(conta.toString());
+        System.out.println(
+            " <=> " + conta.toString().replaceAll("[\\[\\]\",]", "")
+        );
     }
 
     /**
@@ -77,14 +79,14 @@ public class App {
 
     /**
      * Resolve uma expressão aritmética respeitando a precedência dos operadores:
-     * 
+     *
      * 1º - Potência (^)
      * 2º - Multiplicação (*) e Divisão (/)
      * 3º - Adição (+) e Subtração (-)
-     * 
+     *
      * Operadores do mesmo nível são resolvidos da esquerda para a direita,
      * com exceção da potência (^), que é avaliada da direita para a esquerda.
-     * 
+     *
      * O resultado final fica no primeiro elemento da lista.
      *
      * @param conta Lista contendo números e operadores da expressão
@@ -138,7 +140,7 @@ public class App {
      */
     private static void lerInput(Scanner leia) {
         System.out.println(
-            "Digita o calculo pretendido, como se tivesses a escrever no caderno\napenas somas, subtrações, multiplicações e divisões e potências sao permitidas"
+            "Digita o calculo pretendido, como se tivesses a escrever no caderno\napenas somas, subtrações, multiplicações e divisões e potências sao permitidas(tem que apresentar o ^)"
         );
         String calculo = leia.next();
 
@@ -149,7 +151,9 @@ public class App {
             Arrays.asList(calculo.split("(?<=\\D)|(?=\\D)"))
         );
 
-        System.out.println(conta.toString());
+        System.out.println(
+            "     " + conta.toString().replaceAll("[\\[\\]\",]", "")
+        );
 
         if (conta.contains("(")) {
             // Resolver parênteses primeiro
@@ -196,7 +200,7 @@ public class App {
             resolverPorPrioridade(conta);
         }
 
-        System.out.println(conta.get(0));
+        System.out.println("Resultado: " + conta.get(0));
     }
 
     public static void main(String[] args) {
