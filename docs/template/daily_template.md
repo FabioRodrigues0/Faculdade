@@ -10,7 +10,7 @@ disciplina:
 # Tasks
 - [ ]
 
-# Eventos
+# Notas
 - 
 
 # Aulas
