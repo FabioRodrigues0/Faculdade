@@ -19,7 +19,6 @@ Projeto consolidado com todos os exercícios de aula de Programação e Computad
 O projeto está organizado da seguinte forma:
 
 - `Main.java` - Classe principal com menus interativos
-- `IO.java` - Classe utilitária para entrada/saída simplificada
 - `Exercicio_0.java` - Exercício 0: Introdução Java
 - `Exercicio_1.java` - Exercício 1: Maior de Três Números
 - `Exercicio_2_Alinea_1.java` - Ex 2.1: Ordenação de 3 Números
@@ -50,7 +49,7 @@ Ao selecionar o Exercício 2, abre um submenu para escolher a alínea específic
 ## Conceitos abordados
 
 - [[variavel|Variáveis]] e [[tipo_primitivo|tipos de dados]]
-- Entrada/saída (Scanner, System.out)
+- Entrada/saída (classe IO, Scanner, System.out)
 - [[string|Strings]] em Java
 - Operações aritméticas
 - Estruturas condicionais (if/else, operador ternário)
