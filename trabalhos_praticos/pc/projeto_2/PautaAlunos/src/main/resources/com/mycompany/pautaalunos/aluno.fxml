@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="286.0" prefWidth="446.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.pautaalunos.AlunoController">
+    <children>
+      <TilePane alignment="CENTER">
+         <children>
+              <Label alignment="CENTER" contentDisplay="CENTER" text="Adicionar Aluno" />
+         </children>
+      </TilePane>
+      <Label text="Nome" />
+      <TextField id="aluno_nome" promptText="José Manuel" />
+      <Label text="Classificação " />
+      <TextField id="aluno_nome" promptText="18" />
+        <Button id="aluno_adicionar" fx:id="secondaryButton" onAction="#switchToPrimary" text="Adicionar " />
+      <Button id="voltar_menu" fx:id="secondaryButton1" onAction="#switchToPrimary" text="Regressar Menu Inicial" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>
