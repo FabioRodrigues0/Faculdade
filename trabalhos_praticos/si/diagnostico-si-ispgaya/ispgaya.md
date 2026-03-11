@@ -8,29 +8,29 @@
 
 ### Cursos/Licenciaturas
 
-| Curso | Área | Implicações para Ativos de SI |
-|-------|------|-------------------------------|
-| Contabilidade | Gestão/Finanças | Software contabilístico (Primavera, PHC, SAP?), dados financeiros sensíveis |
-| Engenharia Eletrónica e de Automação | Engenharia | PLCs, SCADA, microcontroladores, FPGAs, software de automação |
-| Engenharia Informática | TI | Servidores, VMs, ambientes de teste, dados de projetos |
-| Engenharia Mecânica | Engenharia | Software CAD/CAM (Autodesk), CNCs ligados à rede, ficheiros de projeto |
-| Gestão | Gestão/Negócios | Software ERP, simuladores de negócios, bases de dados |
-| Turismo e Negócios Sustentáveis | Turismo | Sistemas de reservas, bases de dados de contactos, plataformas online |
+| Curso                                | Área            | Implicações para Ativos de SI                                               |
+| ------------------------------------ | --------------- | --------------------------------------------------------------------------- |
+| Contabilidade                        | Gestão/Finanças | Software contabilístico (Primavera, PHC, SAP?), dados financeiros sensíveis |
+| Engenharia Eletrónica e de Automação | Engenharia      | PLCs, SCADA, microcontroladores, FPGAs, software de automação               |
+| Engenharia Informática               | TI              | Servidores, VMs, ambientes de teste, dados de projetos                      |
+| Engenharia Mecânica                  | Engenharia      | Software CAD/CAM (Autodesk), CNCs ligados à rede, ficheiros de projeto      |
+| Gestão                               | Gestão/Negócios | Software ERP, simuladores de negócios, bases de dados                       |
+| Turismo e Negócios Sustentáveis      | Turismo         | Sistemas de reservas, bases de dados de contactos, plataformas online       |
 
 ### Resumo da Infraestrutura vindo do site
 
-| Recurso | Quantidade | Confirmado |
-|---------|------------|------------|
-| Andares | 6 | Sim |
-| Salas de Aula (classrooms) | 15 | Sim |
-| Auditórios | 1 | Sim |
-| Laboratórios (total) | 15 | Sim |
-| Laboratórios de Informática | 7 | Sim |
-| Computadores nos Labs | +70 | Sim |
-| Bar/Snack | 1 | Sim |
-| Biblioteca | 1 | Sim |
-| Centro de Informática | 1 | Sim |
-| Centro de Eletrónica e Metalomecânica | 1 | Sim |
+| Recurso                               | Quantidade | Confirmado |
+| ------------------------------------- | ---------- | ---------- |
+| Andares                               | 6          | Sim        |
+| Salas de Aula (classrooms)            | 15         | Sim        |
+| Auditórios                            | 1          | Sim        |
+| Laboratórios (total)                  | 15         | Sim        |
+| Laboratórios de Informática           | 7          | Sim        |
+| Computadores nos Labs                 | +70        | Sim        |
+| Bar/Snack                             | 1          | Sim        |
+| Biblioteca                            | 1          | Sim        |
+| Centro de Informática                 | 1          | Sim        |
+| Centro de Eletrónica e Metalomecânica | 1          | Sim        |
 
 ### Ambiente de Software Confirmado
 
@@ -39,6 +39,7 @@
 | Sistema Operativo | Windows | Todos os PCs observados                   |
 |                   | Linux   | Possivelmente nas salas de aulas de redes |
 | Software Autodesk | Sim     | Licenças académicas (AutoCAD)             |
+Nonio
 
 
 ### Distribuição Detalhada por Andares
@@ -54,16 +55,16 @@
 
 ### Laboratórios Especializados (Andar 1)
 
-| Laboratório | Equipamentos Relevantes | Curso |
-|-------------|------------------------|-------|
-| Eletrónica Digital e Analógica | Osciloscópios, microcontroladores, FPGA | Eng. Eletrónica |
-| Máquinas Elétricas e Instalações | ITED/ITUR, domótica, variadores | Eng. Eletrónica |
-| Automação e Eletropneumática | PLCs, cartas IO, células de teste | Eng. Eletrónica |
-| Fluidos e Calor | AVAC, UTA, termodinâmica | Eng. Mecânica |
-| Fabrico Aditivo | Impressoras 3D, LASER, PCB | Eng. Mecânica |
-| Ensaios Mecânicos | Microscópio 1000x, forno | Eng. Mecânica |
-| Processos de Produção | CNC, tornos, soldadura, oxicorte | Eng. Mecânica |
-| Energias Renováveis | Solar, EV, monitorização | Eng. Eletrónica |
+| Laboratório                      | Equipamentos Relevantes                 | Curso           |
+| -------------------------------- | --------------------------------------- | --------------- |
+| Eletrónica Digital e Analógica   | Osciloscópios, microcontroladores, FPGA | Eng. Eletrónica |
+| Máquinas Elétricas e Instalações | ITED/ITUR, domótica, variadores         | Eng. Eletrónica |
+| Automação e Eletropneumática     | PLCs, cartas IO, células de teste       | Eng. Eletrónica |
+| Fluidos e Calor                  | AVAC, UTA, termodinâmica                | Eng. Mecânica   |
+| Fabrico Aditivo                  | Impressoras 3D, LASER, PCB              | Eng. Mecânica   |
+| Ensaios Mecânicos                | Microscópio 1000x, forno                | Eng. Mecânica   |
+| Processos de Produção            | CNC, tornos, soldadura, oxicorte        | Eng. Mecânica   |
+| Energias Renováveis              | Solar, EV, monitorização                | Eng. Eletrónica |
 
 ---
 
@@ -76,93 +77,93 @@
 
 #### Engenharia Informática
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| Git / GitHub | Controlo versões | Cloud (GitHub) ou servidor local? |
-| Docker | Containers | Nos labs ou servidor? |
-| VirtualBox / VMware | VMs | Licenças VMware? |
-| MySQL / PostgreSQL / SQL Server | Bases de dados | Onde estão alojadas? |
-| Wireshark | Análise de rede | Open source |
-| Cisco Packet Tracer | Simulação de rede | Cisco Academy? |
+| Software                        | Tipo              | Notas                             |
+| ------------------------------- | ----------------- | --------------------------------- |
+| Git / GitHub                    | Controlo versões  | Cloud (GitHub) ou servidor local? |
+| Docker                          | Containers        | Nos labs ou servidor?             |
+| VirtualBox / VMware             | VMs               | Licenças VMware?                  |
+| MySQL / PostgreSQL / SQL Server | Bases de dados    | Onde estão alojadas?              |
+| Wireshark                       | Análise de rede   | Open source                       |
+| Cisco Packet Tracer             | Simulação de rede | Cisco Academy?                    |
 
 #### Engenharia Eletrónica e Automação
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| MATLAB / Simulink | Simulação | Licenças académicas? |
-| LabVIEW | Instrumentação | National Instruments |
-| Arduino IDE | Microcontroladores | Open source |
-| Quartus / Vivado | FPGA | Intel/Xilinx |
-| TIA Portal / Unity Pro | PLCs | Siemens/Schneider |
-| AutoCAD Electrical | Desenho elétrico | Autodesk (confirmado) |
-| Proteus / Multisim | Simulação circuitos | Licenças? |
+| Software               | Tipo                | Notas                 |
+| ---------------------- | ------------------- | --------------------- |
+| MATLAB / Simulink      | Simulação           | Licenças académicas?  |
+| LabVIEW                | Instrumentação      | National Instruments  |
+| Arduino IDE            | Microcontroladores  | Open source           |
+| Quartus / Vivado       | FPGA                | Intel/Xilinx          |
+| TIA Portal / Unity Pro | PLCs                | Siemens/Schneider     |
+| AutoCAD Electrical     | Desenho elétrico    | Autodesk (confirmado) |
+| Proteus / Multisim     | Simulação circuitos | Licenças?             |
 
 #### Engenharia Mecânica
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| AutoCAD | CAD 2D/3D | Autodesk (confirmado) |
-| Inventor | CAD 3D | Autodesk (confirmado) |
-| Fusion 360 | CAD/CAM | Autodesk (confirmado) |
-| SolidWorks | CAD 3D | Licenças académicas? |
-| Ansys / Abaqus | Simulação FEA | Licenças? |
-| Software CNC | Maquinação | Qual marca? |
-| Cura / PrusaSlicer | Impressão 3D | Open source |
+| Software           | Tipo          | Notas                 |
+| ------------------ | ------------- | --------------------- |
+| AutoCAD            | CAD 2D/3D     | Autodesk (confirmado) |
+| Inventor           | CAD 3D        | Autodesk (confirmado) |
+| Fusion 360         | CAD/CAM       | Autodesk (confirmado) |
+| SolidWorks         | CAD 3D        | Licenças académicas?  |
+| Ansys / Abaqus     | Simulação FEA | Licenças?             |
+| Software CNC       | Maquinação    | Qual marca?           |
+| Cura / PrusaSlicer | Impressão 3D  | Open source           |
 
 #### Contabilidade
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| Primavera | ERP/Contabilidade | Muito usado em PT |
-| PHC | ERP/Contabilidade | Comum em PMEs |
-| SAP | ERP | Módulo académico? |
-| Excel avançado | Folhas de cálculo | Office/Microsoft 365 |
-| SPSS / Power BI | Análise dados | Licenças? |
+| Software        | Tipo              | Notas                |
+| --------------- | ----------------- | -------------------- |
+| Primavera       | ERP/Contabilidade | Muito usado em PT    |
+| PHC             | ERP/Contabilidade | Comum em PMEs        |
+| SAP             | ERP               | Módulo académico?    |
+| Excel avançado  | Folhas de cálculo | Office/Microsoft 365 |
+| SPSS / Power BI | Análise dados     | Licenças?            |
 
 #### Gestão
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| ERP (Primavera, SAP) | Gestão empresarial | Partilhado com Contabilidade? |
-| Microsoft Project | Gestão projetos | Office? |
-| Power BI / Tableau | BI/Analytics | Licenças? |
-| Simuladores de negócios | Ensino | Quais? |
+| Software                | Tipo               | Notas                         |
+| ----------------------- | ------------------ | ----------------------------- |
+| ERP (Primavera, SAP)    | Gestão empresarial | Partilhado com Contabilidade? |
+| Microsoft Project       | Gestão projetos    | Office?                       |
+| Power BI / Tableau      | BI/Analytics       | Licenças?                     |
+| Simuladores de negócios | Ensino             | Quais?                        |
 
 #### Turismo e Negócios Sustentáveis
 
-| Software | Tipo | Notas |
-|----------|------|-------|
-| Amadeus / Galileo | GDS reservas | Licenças académicas? |
-| Opera / Protel | Hotelaria | Para ensino? |
-| GIS / Google Earth Pro | Mapeamento | Licenças? |
+| Software               | Tipo         | Notas                |
+| ---------------------- | ------------ | -------------------- |
+| Amadeus / Galileo      | GDS reservas | Licenças académicas? |
+| Opera / Protel         | Hotelaria    | Para ensino?         |
+| GIS / Google Earth Pro | Mapeamento   | Licenças?            |
 
 ### Hardware Especializado (inferido)
 
-| Equipamento | Localização | Qtd Estimada |
-|-------------|-------------|--------------|
-| PLCs (Siemens, Schneider) | Lab Automação | 5-10 |
-| Kits Arduino/Raspberry Pi | Lab Eletrónica | 15-30 |
-| FPGAs (Intel/Xilinx) | Lab Eletrónica | 5-15 |
-| Osciloscópios digitais | Lab Eletrónica | 10-15 |
-| Impressoras 3D | Lab Fabrico Aditivo | 3+ |
-| Máquinas CNC | Lab Processos Produção | 2-5 |
-| Carregador EV | Lab Energias Renováveis | 1-2 |
+| Equipamento               | Localização             | Qtd Estimada |
+| ------------------------- | ----------------------- | ------------ |
+| PLCs (Siemens, Schneider) | Lab Automação           | 5-10         |
+| Kits Arduino/Raspberry Pi | Lab Eletrónica          | 15-30        |
+| FPGAs (Intel/Xilinx)      | Lab Eletrónica          | 5-15         |
+| Osciloscópios digitais    | Lab Eletrónica          | 10-15        |
+| Impressoras 3D            | Lab Fabrico Aditivo     | 3+           |
+| Máquinas CNC              | Lab Processos Produção  | 2-5          |
+| Carregador EV             | Lab Energias Renováveis | 1-2          |
 
 ### Servidores/Serviços Prováveis
 
-| Serviço | Finalidade | Criticidade |
-|---------|-----------|-------------|
-| Active Directory | Autenticação centralizada | Alta |
-| File Server | Armazenamento de ficheiros | Alta |
-| Print Server | Gestão de impressão | Média |
-| Servidor de Licenças | Autodesk, MATLAB, etc. | Alta |
-| Servidor Web | Website institucional | Média |
-| Moodle / LMS | E-learning | Alta |
-| Servidor de Email | Comunicação | Alta |
-| Servidor DNS/DHCP | Rede interna | Alta |
-| Servidor de Backups | Cópias de segurança | Alta |
-| Base de Dados | Dados académicos | Alta |
-| Proxy/Firewall | Segurança de rede | Alta |
+| Serviço              | Finalidade                 | Criticidade |
+| -------------------- | -------------------------- | ----------- |
+| Active Directory     | Autenticação centralizada  | Alta        |
+| File Server          | Armazenamento de ficheiros | Alta        |
+| Print Server         | Gestão de impressão        | Média       |
+| Servidor de Licenças | Autodesk, MATLAB, etc.     | Alta        |
+| Servidor Web         | Website institucional      | Média       |
+| Moodle / LMS         | E-learning                 | Alta        |
+| Servidor de Email    | Comunicação                | Alta        |
+| Servidor DNS/DHCP    | Rede interna               | Alta        |
+| Servidor de Backups  | Cópias de segurança        | Alta        |
+| Base de Dados        | Dados académicos           | Alta        |
+| Proxy/Firewall       | Segurança de rede          | Alta        |
 
 ---
 
@@ -179,28 +180,28 @@
 
 **Auditório**
 
-| Ativo | Qtd |
-|-------|-----|
-| Projetor | |
-| Sistema de som | |
-| Computador | |
-| Microfones | |
-| Capacidade (lugares) | |
+| Ativo                | Qtd |
+| -------------------- | --- |
+| Projetor             |     |
+| Sistema de som       |     |
+| Computador           |     |
+| Microfones           |     |
+| Capacidade (lugares) |     |
 
 **Lab Eletrónica Digital e Analógica**
 
-| Ativo | Qtd | Marca/Modelo | Rede? |
-|-------|-----|--------------|-------|
-| Computadores | | | S/N |
-| Osciloscópios | | | S/N |
-| Geradores de sinais | | | S/N |
-| Fontes de alimentação | | | S/N |
-| Kits microcontroladores | | | S/N |
-| Kits FPGA | | | S/N |
-| Multímetros | | | N |
-| Projetor | | | - |
-| Switch de rede | | | - |
-| Access Point WiFi | | | - |
+| Ativo                   | Qtd | Marca/Modelo | Rede? |
+| ----------------------- | --- | ------------ | ----- |
+| Computadores            |     |              | S/N   |
+| Osciloscópios           |     |              | S/N   |
+| Geradores de sinais     |     |              | S/N   |
+| Fontes de alimentação   |     |              | S/N   |
+| Kits microcontroladores |     |              | S/N   |
+| Kits FPGA               |     |              | S/N   |
+| Multímetros             |     |              | N     |
+| Projetor                |     |              | -     |
+| Switch de rede          |     |              | -     |
+| Access Point WiFi       |     |              | -     |
 
 **Lab Automação e Eletropneumática**
 
@@ -350,18 +351,18 @@
 
 #### Andar 4 (2 salas normais + 2 labs informática + 2 mini-salas)
 
-| Ativo | Qtd | Notas |
-|-------|-----|-------|
-| Computadores - Lab 1 | 13 | Confirmar |
-| Computadores - Lab 2 | 13 | Confirmar |
-| Computadores - Salas normais | | |
-| Computadores - Mini-salas | | |
-| Projetores | 4 | Confirmar |
-| Impressoras | | |
-| Switches de rede | | |
-| Access Points WiFi | | |
-| Câmaras CCTV | | |
-| Extintores | | |
+| Ativo                        | Qtd | Notas     |
+| ---------------------------- | --- | --------- |
+| Computadores - Lab 1         | 13  | Confirmar |
+| Computadores - Lab 2         | 13  | Confirmar |
+| Computadores - Salas normais |     |           |
+| Computadores - Mini-salas    |     |           |
+| Projetores                   | 4   | Confirmar |
+| Impressoras                  | 0   |           |
+| Switches de rede             |     |           |
+| Access Points WiFi           |     |           |
+| Câmaras CCTV                 |     |           |
+| Extintores                   |     |           |
 
 ---
 
