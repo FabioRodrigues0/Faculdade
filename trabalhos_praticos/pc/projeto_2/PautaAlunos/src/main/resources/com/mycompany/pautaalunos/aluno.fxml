@@ -2,24 +2,68 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="286.0" prefWidth="446.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.pautaalunos.AlunoController">
+<VBox prefHeight="480.0" prefWidth="640.0" spacing="5.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.pautaalunos.Controllers.AlunoController">
     <children>
       <TilePane alignment="CENTER">
          <children>
-              <Label alignment="CENTER" contentDisplay="CENTER" text="Adicionar Aluno" />
+              <Label alignment="CENTER" contentDisplay="CENTER" text="Adicionar Aluno">
+               <font>
+                  <Font name="Bitstream Vera Sans Bold" size="20.0" />
+               </font></Label>
          </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
       </TilePane>
-      <Label text="Nome" />
-      <TextField id="aluno_nome" promptText="José Manuel" />
-      <Label text="Classificação " />
-      <TextField id="aluno_nome" promptText="18" />
-        <Button id="aluno_adicionar" fx:id="secondaryButton" onAction="#switchToPrimary" text="Adicionar " />
-      <Button id="voltar_menu" fx:id="secondaryButton1" onAction="#switchToPrimary" text="Regressar Menu Inicial" />
+      <Label text="Nome:">
+         <font>
+            <Font name="Adwaita Sans" size="15.0" />
+         </font></Label>
+      <TextField fx:id="aluno_nome" promptText="José Manuel" />
+      <Label text="Disciplina:">
+         <font>
+            <Font name="Adwaita Sans" size="15.0" />
+         </font></Label>      
+      <ChoiceBox fx:id="aluno_disciplina" maxWidth="1.7976931348623157E308">
+         <VBox.margin>
+            <Insets />
+         </VBox.margin></ChoiceBox>
+      <Label text="Classificação:">
+         <font>
+            <Font name="Adwaita Sans" size="15.0" />
+         </font></Label>
+      <TextField fx:id="aluno_classificacao" promptText="18" />
+      <HBox alignment="BOTTOM_RIGHT" cache="true" spacing="10.0">
+         <children>
+            <Button fx:id="aluno_adicionar" onAction="#addAluno" text="Adicionar">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Adwaita Sans" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="voltar_menu" onAction="#goToEntrada" text="Regressar Menu Inicial">
+               <font>
+                  <Font name="Adwaita Sans" size="13.0" />
+               </font>
+            </Button>
+         </children>
+         <VBox.margin>
+            <Insets top="10.0" />
+         </VBox.margin>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </HBox>
     </children>
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
