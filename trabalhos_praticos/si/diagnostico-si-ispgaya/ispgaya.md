@@ -4,18 +4,6 @@
 
 ---
 
-## Visão Geral do Projeto
-
-**Objetivo:** Elaborar um diagnóstico e plano de ação em Segurança da Informação para o ISPGAYA, seguindo a metodologia baseada na ISO 27002.
-
-**Fases do Projeto:**
-1. Planeamento do Projeto (atual)
-2. Avaliação da Situação Atual
-3. Elaboração do Plano de Ação
-4. Elaboração da Política de Segurança da Informação
-
----
-
 ## Informação Conhecida do ISPGAYA
 
 ### Cursos/Licenciaturas
@@ -29,7 +17,7 @@
 | Gestão | Gestão/Negócios | Software ERP, simuladores de negócios, bases de dados |
 | Turismo e Negócios Sustentáveis | Turismo | Sistemas de reservas, bases de dados de contactos, plataformas online |
 
-### Resumo da Infraestrutura
+### Resumo da Infraestrutura vindo do site
 
 | Recurso | Quantidade | Confirmado |
 |---------|------------|------------|
@@ -46,22 +34,23 @@
 
 ### Ambiente de Software Confirmado
 
-| Item              | Valor              | Notas                                           |
-| ----------------- | ------------------ | ----------------------------------------------- |
-| Sistema Operativo | Windows            | Todos os PCs observados                         |
-| Software Autodesk | Sim                | Licenças académicas (AutoCAD, Inventor, etc.)   |
+| Item              | Valor   | Notas                                     |
+| ----------------- | ------- | ----------------------------------------- |
+| Sistema Operativo | Windows | Todos os PCs observados                   |
+|                   | Linux   | Possivelmente nas salas de aulas de redes |
+| Software Autodesk | Sim     | Licenças académicas (AutoCAD)             |
 
 
 ### Distribuição Detalhada por Andares
 
-| Andar | Espaços | Computadores | Projetores | Notas |
-|-------|---------|--------------|------------|-------|
-| 1º | Labs especializados (8) + Auditório | ? | ? | Labs Engenharia |
-| 2º | Bar, Centro Informático, 1 sala | ? | ? | Técnico de suporte |
-| 3º | Entrada principal, Secretaria | ? | ? | Acesso ao edifício |
-| 4º | 2 salas + 2 labs informática + 2 mini-salas | 26 | 4 | 12+1 PCs por lab |
-| 5º | 2 salas + 2 labs informática + 2 mini-salas | 26 | 4 | 12+1 PCs por lab |
-| 6º | 1 sala + 2 labs informática + 2 mini-salas + Biblioteca | 26 | 3 | 12+1 PCs por lab |
+| Andar | Espaços                                                 | Computadores | Projetores | Notas              |                                                                                                     |
+| ----- | ------------------------------------------------------- | ------------ | ---------- | ------------------ | --------------------------------------------------------------------------------------------------- |
+| 1º    | Labs especializados (8) + Auditório                     | ?            | ?          | Labs Engenharia    |                                                                                                     |
+| 2º    | Bar, Centro Informático, 1 sala                         | 8            | 1          | Técnico de suporte | cada computador com um bastidor pequeno com, modem e outro equipamento, sala com 1 bastidor grande. |
+| 3º    | Entrada principal, Secretaria                           | 3            | ?          | Acesso ao edifício | 1 quadro interativo                                                                                 |
+| 4º    | 2 salas + 2 labs informática + 2 mini-salas             | 26           | 4          | 12+1 PCs por lab   | 1 extintor, camera segurança                                                                        |
+| 5º    | 2 salas + 2 labs informática + 2 mini-salas             | 26           | 4          | 12+1 PCs por lab   | 1 extintor, camera segurança                                                                        |
+| 6º    | 1 sala + 2 labs informática + 2 mini-salas + Biblioteca | 26           | 3          | 12+1 PCs por lab   | 1 extintor, camera segurança                                                                        |
 
 ### Laboratórios Especializados (Andar 1)
 
