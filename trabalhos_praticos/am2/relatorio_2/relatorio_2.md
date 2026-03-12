@@ -158,7 +158,7 @@ programa
 
 ### 6.1 Representação Gráfica da Superfície
 ![[Pasted image 20260309221946.png|600]]
-
+![[Pasted image 20260312103543.png|600]]
 ### 6.2 Comportamento na Fronteira do Domínio
 
 **O que acontece aos valores da função quando o input se aproxima da fronteira?**
