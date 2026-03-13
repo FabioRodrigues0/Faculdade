@@ -29,7 +29,18 @@ public class Aluno {
     }
 
     public void setNotas(NotaDisciplina nota) {
-        this.notas.add(nota);
+        // verifica se já existe uma nota para a disciplina
+        NotaDisciplina existente = this.notas.stream()
+                .filter(n -> n.getNomeDisciplina().equals(nota.getNomeDisciplina()))
+                .findFirst()
+                .orElse(null);
+        //se sim atualiza a nota, senão adiciona uma nova nota
+        if (existente != null) {
+            existente.setNota(nota.getNota());
+        } else {
+            this.notas.add(nota);
+        }
+
         this.media = calcularMedia();
     }
 

@@ -55,7 +55,7 @@ public class AlunoController implements Initializable {
         );
         // filtra a lista de alunos para confirmar se o aluno já existe
         ObservableList<Aluno> alunos = Lista.getAlunos().filtered(a ->
-            a.getNome().equals(nome)
+            a.getNome().equalsIgnoreCase(nome)
         );
         // se não existir cria um novo aluno senão adiciona a nota à lista de notas do aluno que já existe
         if (alunos.isEmpty()) {
