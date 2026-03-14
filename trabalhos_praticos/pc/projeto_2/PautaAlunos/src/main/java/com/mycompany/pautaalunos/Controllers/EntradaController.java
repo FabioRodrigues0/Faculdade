@@ -1,7 +1,9 @@
 package com.mycompany.pautaalunos.Controllers;
 
-import com.mycompany.pautaalunos.App;
 import java.io.IOException;
+
+import com.mycompany.pautaalunos.App;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

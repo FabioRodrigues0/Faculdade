@@ -1,6 +1,7 @@
 package com.mycompany.pautaalunos;
 
 import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * JavaFX App
+ * promtp: "adiciona docstrings aos metodos apenas isso nao comments outras coisas alem disso"
  */
 public class App extends Application {
 

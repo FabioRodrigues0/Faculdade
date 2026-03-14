@@ -1,21 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TreeTableColumn?>
 <?import javafx.scene.control.TreeTableView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<VBox
-    prefHeight="480.0"
-    prefWidth="620.0"
-    spacing="10.0"
-    xmlns="http://javafx.com/javafx/23.0.1"
-    xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="com.mycompany.pautaalunos.Controllers.ListaController"
->
+
+<VBox prefHeight="480.0" prefWidth="620.0" spacing="10.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.pautaalunos.Controllers.ListaController">
     <children>
       <TilePane alignment="CENTER" maxWidth="1.7976931348623157E308">
          <children>
@@ -26,63 +22,39 @@
             </Label>
          </children>
       </TilePane>
-      <TreeTableView
-            fx:id="lista_alunos"
-            maxHeight="1.7976931348623157E308"
-            prefWidth="200.0"
-            VBox.vgrow="ALWAYS"
-        >
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+         <children>
+            <TextField fx:id="search_text" promptText="Pesquisa" HBox.hgrow="ALWAYS" />
+            <Button fx:id="search_button" mnemonicParsing="false" onAction="#pesquisar" text="Pesquisar" />
+         </children>
+      </HBox>
+      <TreeTableView fx:id="lista_alunos" maxHeight="1.7976931348623157E308" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <columns>
-          <TreeTableColumn
-                    fx:id="coluna_aluno_nome"
-                    maxWidth="1.7976931348623157E308"
-                    minWidth="200.0"
-                    prefWidth="200.0"
-                    text="Nome"
-                />
-          <TreeTableColumn
-                    fx:id="coluna_aluno_disciplina"
-                    maxWidth="1.7976931348623157E308"
-                    minWidth="150.0"
-                    prefWidth="150.0"
-                    text="Disciplina"
-                />
-            <TreeTableColumn
-                    fx:id="coluna_aluno_classificacao"
-                    maxWidth="1.7976931348623157E308"
-                    minWidth="100.0"
-                    prefWidth="100.0"
-                    text="Classificação"
-                />
-            <TreeTableColumn
-                    fx:id="coluna_aluno_media"
-                    maxWidth="1.7976931348623157E308"
-                    minWidth="100.0"
-                    prefWidth="100.0"
-                    text="Média"
-                />
+          <TreeTableColumn fx:id="coluna_aluno_nome" maxWidth="1.7976931348623157E308" minWidth="200.0" prefWidth="200.0" text="Nome" />
+          <TreeTableColumn fx:id="coluna_aluno_disciplina" maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="150.0" text="Disciplina" />
+            <TreeTableColumn fx:id="coluna_aluno_classificacao" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="100.0" text="Classificação" />
+            <TreeTableColumn fx:id="coluna_aluno_media" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="100.0" text="Média" />
         </columns>
       </TreeTableView>
+      <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="5.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Media da Turma:">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="turma_media" text="0">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
       <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="10.0">
          <children>
-            <Button
-                    fx:id="add_aluno"
-                    mnemonicParsing="false"
-                    onAction="#goToAluno"
-                    text="Adicionar Aluno"
-                />
-            <Button
-                    id="alunos_media"
-                    fx:id="filter_por_media"
-                    onAction="#filtrar_por_media"
-                    text="Ver Alunos Acima da Média"
-                />
-              <Button
-                    id="regressar_menu_principal"
-                    fx:id="voltar_entrada"
-                    onAction="#goToEntrada"
-                    text="Aceder Menu Principal"
-                />
+            <Button fx:id="add_aluno" mnemonicParsing="false" onAction="#goToAluno" text="Adicionar Aluno" />
+            <Button id="alunos_media" fx:id="filter_por_media" onAction="#filtrar_por_media" text="Ver Alunos Acima da Média" />
+              <Button id="regressar_menu_principal" fx:id="voltar_entrada" onAction="#goToEntrada" text="Aceder Menu Principal" />
          </children>
       </HBox>
     </children>

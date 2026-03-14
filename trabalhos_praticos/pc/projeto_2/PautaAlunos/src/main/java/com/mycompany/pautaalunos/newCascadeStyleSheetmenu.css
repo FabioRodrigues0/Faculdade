@@ -2,14 +2,14 @@
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
 */
-/* 
+/*
     Created on : 10/03/2026, 17:01:33
     Author     : Tiago
 */
-.parent{
-    -fx-background-color:#4bc0dc
+.parent {
+    -fx-background-color: #4bc0dc;
 }
 
-.sidebar{
-    -fx-background-color:#fbc52b
+.sidebar {
+    -fx-background-color: #fbc52b;
 }

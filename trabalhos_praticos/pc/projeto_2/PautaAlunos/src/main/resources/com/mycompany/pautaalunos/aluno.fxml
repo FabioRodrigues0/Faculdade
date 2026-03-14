@@ -41,6 +41,7 @@
             <Font name="Adwaita Sans" size="15.0" />
          </font></Label>
       <TextField fx:id="aluno_classificacao" promptText="18" />
+      <Label fx:id="erro_classificacao" style="-fx-text-fill: red;" text="" />
       <HBox alignment="BOTTOM_RIGHT" cache="true" spacing="10.0">
          <children>
             <Button fx:id="aluno_adicionar" onAction="#addAluno" text="Adicionar">
