@@ -66,6 +66,7 @@ public class AlunoController implements Initializable {
         String disciplina = aluno_disciplina.getValue();
 
         double classificacao;
+        // Sinaliza o user a colocar um numero 
         try {
             classificacao = Double.parseDouble(aluno_classificacao.getText());
         } catch (NumberFormatException e) {
@@ -74,7 +75,7 @@ public class AlunoController implements Initializable {
             );
             return;
         }
-
+// Limita o input do user entre 0 e 20. 
         if (classificacao < 0 || classificacao > 20) {
             erro_classificacao.setText(
                 "A classificação deve estar entre 0 e 20."
@@ -92,7 +93,7 @@ public class AlunoController implements Initializable {
         ObservableList<Aluno> alunos = Lista.getAlunos().filtered(a ->
             normalizar(a.getNome()).equals(normalizar(nome))
         );
-
+// Verifica se já existe um aluno com o mesmo nome, se existir adiciona a nota a esse aluno. Se não cria um aluno.
         if (alunos.isEmpty()) {
             Lista.setAlunos(new Aluno(nome, notaDisciplina));
         } else {
