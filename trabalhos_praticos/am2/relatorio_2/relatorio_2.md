@@ -1,3 +1,11 @@
+---
+tags:
+  - area/matematica
+  - conceito/limites
+  - conceito/funcao
+disciplina:
+  - AM2
+---
 # Relatório 2 - Limites e Continuidade de Funções de Duas Variáveis
 
 **Disciplina:** Análise Matemática II  

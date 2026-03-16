@@ -2,6 +2,10 @@
 tags:
   - contexto/disciplina
   - tipo/trabalho_pratico
+  - linguagem/java
+  - javafx
+  - area/programacao
+  - tipo/projeto
 date: 14-03-2026
 disciplina:
   - PC
@@ -48,7 +52,7 @@ O programa deverá ter as funcionalidades seguintes:
   
 - [x] código do programa deve estar dividido em métodos;
 - [ ] O código deve estar devidamente comentado, explicando:
-	- [ ] A finalidade dos métodos usados;
+	- [x] A finalidade dos métodos usados;
 	- [ ] O funcionamento das estruturas de controlo;
 	- [ ] A lógica implementada.
   
@@ -59,4 +63,5 @@ O programa deverá ter as funcionalidades seguintes:
 	- O estudante compreenda e consiga explicar todo o código apresentado e efetuar alterações sobre esse código.
 
 ## Ficheiros
-- [[]]
+- [[java_fx]]
+- [[tipos_de_metodos]]
