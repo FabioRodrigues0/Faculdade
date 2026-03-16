@@ -2,9 +2,11 @@
 date: 01-03-2026
 tags:
   - tipo/conceito
-disciplina:
   - contexto/PC
   - contexto/AMP
+disciplina:
+  - AMP
+  - PC
 ---
 # Argumento
 
@@ -45,4 +47,6 @@ void func3(boolean x, boolean y) {
 
 ### Relações
 
-- [[parametro]]
+- [[parametro]] - A variável que recebe o argumento
+- [[metodo]] - Onde os argumentos são passados na chamada
+- [[passagem_de_parametros]] - Como os argumentos são transferidos (valor vs referência)

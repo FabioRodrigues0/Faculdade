@@ -49,4 +49,7 @@ void func2(int... lista) {
 
 ### Relações
 
-- [[argumento]]
+- [[argumento]] - O valor concreto passado ao parâmetro na chamada
+- [[metodo]] - Onde os parâmetros são declarados
+- [[passagem_de_parametros]] - Como os valores são transferidos (valor vs referência)
+- [[variavel]] - Parâmetros são variáveis locais do método
