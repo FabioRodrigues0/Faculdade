@@ -17,6 +17,7 @@ public class Main {
         IO.println("  [0] Exercício 0 - Introdução Java");
         IO.println("  [1] Exercício 1 - Maior de Três Números");
         IO.println("  [2] Exercício 2 - Semana 23/02");
+        IO.println("  [3] Exercicio 3 - Exercicio Palindromo");
         IO.println("");
         IO.println("  [9] Sair");
         IO.println("");
@@ -35,6 +36,8 @@ public class Main {
             case 2:
                 exibirMenuExercicio2();
                 break;
+            case 3:
+                Exercicio_3.executar();
             case 9:
                 limparEcra();
                 IO.println("\n  Até breve!\n");
