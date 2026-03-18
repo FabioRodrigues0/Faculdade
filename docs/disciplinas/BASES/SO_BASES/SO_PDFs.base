@@ -1,6 +1,0 @@
-filters:
-  and:
-    - file.path.startsWith("materiais_de_aula/so")
-views:
-  - type: table
-    name: PDFs SO
