@@ -1,3 +1,14 @@
+---
+tags:
+  - tipo/trabalho_pratico
+  - contexto/SO
+date: 19/03/2026
+disciplina:
+  - SO
+---
+# Nome Trabalho pratico
+
+## Descrição
 1. 
   -  ```
 	NAME="Manjaro Linux"

@@ -226,22 +226,99 @@ create_project_structure() {
     mkdir -p "$NOME_PROJETO"
     cd "$NOME_PROJETO"
 
-    print_info "Inicializando projeto Gradle..."
-    gradle init \
-        --type java-application \
-        --dsl groovy \
-        --test-framework junit-jupiter \
-        --project-name "$NOME_PROJETO" \
-        --package "" \
-        --java-version "$JAVA_VERSION" \
-        --no-split-project \
-        --no-incubating \
-        > /dev/null 2>&1 || {
-            print_error "Falha ao executar 'gradle init'"
-            cd ..
-            rm -rf "$NOME_PROJETO"
-            exit 1
-        }
+    # Criar estrutura de diretórios manualmente (mais rápido e previsível)
+    print_info "Criando estrutura de diretórios..."
+    mkdir -p src/main/java
+    mkdir -p src/main/resources
+    
+    if [ "$FLAG_JUNIT" = true ]; then
+        mkdir -p src/test/java
+        mkdir -p src/test/resources
+    fi
+
+    # Criar settings.gradle
+    cat > settings.gradle << EOF
+rootProject.name = '${NOME_PROJETO}'
+EOF
+
+    # Criar App.java - diferente para JavaFX vs Console
+    print_info "Criando App.java..."
+    
+    if [ "$FLAG_JAVAFX" = true ] || [ "$FLAG_JAVAFX_FULL" = true ]; then
+        # App.java para JavaFX (UI por código, sem FXML)
+        cat > src/main/java/App.java << 'EOF'
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+/**
+ * Aplicação JavaFX com UI criada por código.
+ */
+public class App extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+        // Criar componentes
+        Label label = new Label("Hello, JavaFX!");
+        label.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+
+        Button button = new Button("Clica-me!");
+        button.setOnAction(e -> label.setText("Botão clicado!"));
+
+        // Layout
+        VBox root = new VBox(20);
+        root.setAlignment(Pos.CENTER);
+        root.setPadding(new Insets(40));
+        root.getChildren().addAll(label, button);
+
+        // Cena e janela
+        Scene scene = new Scene(root, 400, 300);
+        primaryStage.setTitle("JavaFX App");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    /**
+     * Ponto de entrada da aplicação.
+     *
+     * @param args argumentos da linha de comandos
+     */
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+EOF
+        print_info "App.java criado com exemplo JavaFX (UI por código)"
+    else
+        # App.java para console
+        cat > src/main/java/App.java << 'EOF'
+/**
+ * Classe principal da aplicação.
+ */
+public class App {
+
+    /**
+     * Ponto de entrada da aplicação.
+     *
+     * @param args argumentos da linha de comandos
+     */
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+EOF
+    fi
+
+    # Criar gradle wrapper
+    print_info "Gerando Gradle Wrapper..."
+    gradle wrapper --gradle-version 9.4 > /dev/null 2>&1 || {
+        print_warning "Falha ao gerar wrapper, usando gradle do sistema"
+    }
 
     print_success "Estrutura base criada"
 }
@@ -253,10 +330,7 @@ create_project_structure() {
 configure_build_gradle() {
     print_header "Configurando build.gradle"
 
-    # Backup do build.gradle original
-    cp build.gradle build.gradle.bak
-
-    # Criar novo build.gradle customizado
+    # Criar build.gradle customizado
     cat > build.gradle << 'EOF'
 plugins {
     id 'application'
