@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.stream.Collectors;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.web.HTMLEditor;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
@@ -32,6 +33,17 @@ public class PrimaryController {
 
     // guarda o conteudo raw do ficheiro carregado para descodificar corretamente
     private String conteudoFicheiro = null;
+
+    // prompt: "da para impedir de serem escritos acentos e simbolos em 'txt_buildertext'"
+    @FXML
+    private void initialize() {
+        txt_buildertext.addEventFilter(KeyEvent.KEY_TYPED, event -> {
+            String ch = event.getCharacter();
+            if (!ch.isEmpty() && ch.charAt(0) > 127) {
+                event.consume();
+            }
+        });
+    }
 
     @FXML
     private void carregarFicheiro() throws IOException {
