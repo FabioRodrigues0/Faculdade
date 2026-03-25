@@ -3,7 +3,7 @@ title: "Relatório 3"
 author:
   - "Fábio Rodrigues"
   - "Rodrigo Ribeiro"
-  - "Vasco Almeira"
+  - "Vasco Almeida"
 date: "24 março 2026"
 institution: "Instituto Superior Politécnico Gaya"
 course: "Engenharia Informática"
@@ -16,7 +16,9 @@ header-includes:
   - \usepackage{graphicx}
   - \usepackage{fancyhdr}
   - \usepackage{setspace}
+  - \usepackage{titling}
   - \onehalfspacing
+include-before:
   - \input{capa.tex}
 toc: true
 numbersections: true
@@ -116,10 +118,12 @@ onde $\alpha > 0$ é a **taxa de aprendizagem** (_learning rate_). O sinal negat
 
 A superfície apresenta o formato de uma **taça assimétrica**: a componente exponencial $e^x$ provoca um crescimento mais acentuado para valores positivos de $x$, tornando a superfície assimétrica em relação ao eixo dos $yy$. O mínimo global da função encontra-se na região de valores negativos de $x$.
 
-![[grafico1.png|700]]  
+  \includegraphics[width=0.6\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico1.png}
+
 _Fig. 1 — Vista 3D da superfície com o corte $y = 0$ (plano ciano)_
 
-![[grafico2.png|700]]  
+  \includegraphics[width=0.6\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico2.png}
+
 _Fig. 2 — Vista 3D da superfície com o corte $x = 0$ (plano ciano)_
 
 ### 5.2 Cortes da Superfície
@@ -132,7 +136,8 @@ Os cortes da superfície por planos paralelos aos eixos coordenados permitem vis
 
 $$f(x, 0) = x^2 + e^x$$
 
-![[grafico3.png|600]]  
+  \includegraphics[width=0.6\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico4.png}
+
 _Fig. 3 — Curva $f(x, 0) = x^2 + e^x$_
 
 Esta curva é assimétrica: o crescimento é mais lento para $x$ negativos (onde $e^x \to 0$) e mais rápido para $x$ positivos (onde $e^x$ domina). O mínimo ocorre onde $\frac{d}{dx}(x^2 + e^x) = 2x + e^x = 0$, isto é, para $x \approx -0{,}35$.
@@ -143,10 +148,11 @@ Esta curva é assimétrica: o crescimento é mais lento para $x$ negativos (onde
 
 $$f(0, y) = y^2 + 1$$
 
-![[grafico4.png|600]]  
+  \includegraphics[width=0.3\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico4.png}
 _Fig. 4 — Curva $f(0, y) = y^2 + 1$_
 
 Esta curva é uma **parábola simétrica** com vértice em $(0, 1)$. Confirma o comportamento linear de $\frac{\partial f}{\partial y} = x + 2y$: quando $x = 0$, a derivada é simplesmente $2y$, levando ao mínimo em $y = 0$.
+teste
 
 ---
 
