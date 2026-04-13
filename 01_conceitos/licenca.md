@@ -6,9 +6,9 @@ tags:
 disciplina:
   - SO
 ---
-# Licenca de Software
+# Licença de Software
 
-### Definicao
+### Definição
 
 Contrato legal que define os termos sob os quais um software pode ser utilizado, distribuído e modificado. Os utilizadores não compram o software em si, mas sim a permissão para a sua utilização.
 
@@ -16,7 +16,7 @@ Contrato legal que define os termos sob os quais um software pode ser utilizado,
 
 Fundamental em Sistemas Operativos e desenvolvimento de software. Define os direitos e restricoes de uso de qualquer programa.
 
-### Explicacao
+### Explicação
 
 Uma licenca de software e um acordo entre o detentor dos direitos (autor/empresa) e o utilizador. Este acordo especifica o que o utilizador pode ou nao fazer com o software. Existem dois grandes paradigmas: [[software_proprietario]] e [[software_livre]].
 

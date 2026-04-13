@@ -136,7 +136,7 @@ Os cortes da superfície por planos paralelos aos eixos coordenados permitem vis
 
 $$f(x, 0) = x^2 + e^x$$
 
-  \includegraphics[width=0.6\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico4.png}
+  \includegraphics[width=0.6\textwidth]{/home/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/relatorio_3/grafico3.png}
 
 _Fig. 3 — Curva $f(x, 0) = x^2 + e^x$_
 
@@ -152,7 +152,6 @@ $$f(0, y) = y^2 + 1$$
 _Fig. 4 — Curva $f(0, y) = y^2 + 1$_
 
 Esta curva é uma **parábola simétrica** com vértice em $(0, 1)$. Confirma o comportamento linear de $\frac{\partial f}{\partial y} = x + 2y$: quando $x = 0$, a derivada é simplesmente $2y$, levando ao mínimo em $y = 0$.
-teste
 
 ---
 
