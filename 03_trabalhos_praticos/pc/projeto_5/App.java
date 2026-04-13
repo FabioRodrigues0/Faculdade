@@ -34,7 +34,21 @@ public class App {
             }
             case "+" -> resultado = a + b;
             case "-" -> resultado = a - b;
-            case "^" -> resultado = (int) Math.pow(a, b);
+            case "^" -> {
+                Potencia potencia = new Potencia();
+                potencia.setBase(a);
+                potencia.setExpoente(b);
+                if(conta.get(i-2) == "*" && conta.get(i- 4) == "^"){
+                    // fix parse
+                    Potencia potencia2 = new Potencia(Integer.parseInt(conta.get(i-3)), Integer.parseInt(conta.get(i-5)));
+                    Potencia potenciaResultado;
+                    potenciaResultado = potencia.multiplication(potencia2);
+                    //nao e para retornar para o resoltado mas sim para o conta porque e para se ver o novo a^b
+                    resultado = potenciaResultado.show();
+                } else {
+                    resultado = (int) Math.pow(a, b);
+                } 
+            }
         }
 
         conta.set(i - 1, String.valueOf(resultado));

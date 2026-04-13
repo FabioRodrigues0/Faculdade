@@ -1,3 +1,4 @@
+%%cb:1 c:1 hidden%%
 ---
 date: 23-02-2026
 tags:
