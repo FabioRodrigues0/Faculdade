@@ -34,21 +34,7 @@ public class App {
             }
             case "+" -> resultado = a + b;
             case "-" -> resultado = a - b;
-            case "^" -> {
-                Potencia potencia = new Potencia();
-                potencia.setBase(a);
-                potencia.setExpoente(b);
-                if(conta.get(i-2) == "*" && conta.get(i- 4) == "^"){
-                    // fix parse
-                    Potencia potencia2 = new Potencia(Integer.parseInt(conta.get(i-3)), Integer.parseInt(conta.get(i-5)));
-                    Potencia potenciaResultado;
-                    potenciaResultado = potencia.multiplication(potencia2);
-                    //nao e para retornar para o resoltado mas sim para o conta porque e para se ver o novo a^b
-                    resultado = potenciaResultado.show();
-                } else {
-                    resultado = (int) Math.pow(a, b);
-                } 
-            }
+            case "^" -> resultado = new Potencia(a, b).calcular();
         }
 
         conta.set(i - 1, String.valueOf(resultado));
@@ -92,6 +78,56 @@ public class App {
     }
 
     /**
+     * Funde potências consecutivas com a mesma base usando a regra a^m × a^n = a^(m+n).
+     * Percorre a lista à procura do padrão: base ^ exp * base ^ exp (com bases iguais)
+     * e substitui pela potência combinada, usando a classe Potencia.
+     *
+     * @param conta lista com os elementos da expressão
+     */
+    private static void fundirPotencias(List<String> conta) {
+        boolean fundiu;
+        do {
+            fundiu = false;
+            // padrão: [i]=base [i+1]=^ [i+2]=exp [i+3]=* [i+4]=base [i+5]=^ [i+6]=exp
+            for (int i = 0; i + 6 < conta.size(); i++) {
+                if (!conta.get(i + 1).equals("^")
+                        || !conta.get(i + 3).equals("*")
+                        || !conta.get(i + 5).equals("^")) {
+                    continue;
+                }
+                try {
+                    int base1 = Integer.parseInt(conta.get(i));
+                    int base2 = Integer.parseInt(conta.get(i + 4));
+                    if (base1 != base2) continue;
+
+                    int exp1 = Integer.parseInt(conta.get(i + 2));
+                    int exp2 = Integer.parseInt(conta.get(i + 6));
+
+                    Potencia p1 = new Potencia(base1, exp1);
+                    Potencia p2 = new Potencia(base2, exp2);
+                    Potencia resultado = p1.multiplication(p2);
+
+                    if (resultado != null) {
+                        // substitui [base^exp1 * base^exp2] por [base^(exp1+exp2)]
+                        conta.set(i + 2, String.valueOf(resultado.getExpoente()));
+                        conta.remove(i + 6);
+                        conta.remove(i + 5);
+                        conta.remove(i + 4);
+                        conta.remove(i + 3);
+                        System.out.println(
+                            " <=> " + conta.toString().replaceAll("[\\[\\]\",]", "")
+                        );
+                        fundiu = true;
+                        break; // reinicia a pesquisa após alteração da lista
+                    }
+                } catch (NumberFormatException e) {
+                    // elemento não é número, continuar
+                }
+            }
+        } while (fundiu);
+    }
+
+    /**
      * Resolve uma expressão aritmética respeitando a precedência dos operadores:
      *
      * 1º - Potência (^)
@@ -106,6 +142,11 @@ public class App {
      * @param conta Lista contendo números e operadores da expressão
      */
     private static void resolverPorPrioridade(List<String> conta) {
+        // Antes de calcular, fundir a^m * a^n → a^(m+n) para bases iguais
+        if (conta.contains("^")) {
+            fundirPotencias(conta);
+        }
+
         do {
             // 1º - Potência, dá direita para esquerda por isso o lastIndex
             if (conta.contains("^")) {
@@ -217,6 +258,68 @@ public class App {
         System.out.println("Resultado: " + conta.get(0));
     }
 
+    /**
+     * Executa um conjunto de testes à classe Potencia, demonstrando:
+     * - Construtores (por defeito e com parâmetros)
+     * - Getters e setters
+     * - Método show() e toString()
+     * - Método calcular()
+     * - Multiplicação de potências com mesma base
+     * - Tentativa de multiplicação com bases diferentes (mensagem de erro)
+     */
+    private static void executarTestes() {
+        System.out.println("\n========== TESTES DA CLASSE Potencia ==========");
+
+        // --- Construtor por defeito ---
+        System.out.println("\n[1] Construtor por defeito");
+        Potencia p1 = new Potencia();
+        System.out.println("    toString : " + p1);
+        p1.show();
+
+        // --- Construtor com parâmetros ---
+        System.out.println("\n[2] Construtor com parâmetros: Potencia(2, 3)");
+        Potencia p2 = new Potencia(2, 3);
+        System.out.println("    toString : " + p2);
+        p2.show();
+
+        // --- Getters ---
+        System.out.println("\n[3] Getters de p2");
+        System.out.println("    getBase()     = " + p2.getBase());
+        System.out.println("    getExpoente() = " + p2.getExpoente());
+
+        // --- Setters ---
+        System.out.println("\n[4] Setters: alterar p1 para base=5, expoente=4");
+        p1.setBase(5);
+        p1.setExpoente(4);
+        System.out.println("    toString : " + p1);
+        p1.show();
+
+        // --- calcular() ---
+        System.out.println("\n[5] calcular()");
+        System.out.println("    " + p2 + " => calcular() = " + p2.calcular());
+        System.out.println("    " + p1 + " => calcular() = " + p1.calcular());
+
+        // --- multiplication() com mesma base ---
+        System.out.println("\n[6] Multiplicação com mesma base: 2^2 * 2^6");
+        Potencia p3 = new Potencia(2, 2);
+        Potencia p4 = new Potencia(2, 6);
+        System.out.print("    p3 = "); p3.show();
+        System.out.print("    p4 = "); p4.show();
+        Potencia resultado = p3.multiplication(p4);
+        System.out.print("    p3 * p4 = "); resultado.show();
+        System.out.println("    calcular() = " + resultado.calcular());
+
+        // --- multiplication() com bases diferentes ---
+        System.out.println("\n[7] Multiplicação com bases diferentes: 2^3 * 3^2");
+        Potencia p5 = new Potencia(2, 3);
+        Potencia p6 = new Potencia(3, 2);
+        System.out.print("    p5 = "); p5.show();
+        System.out.print("    p6 = "); p6.show();
+        p5.multiplication(p6); // deve imprimir mensagem de erro
+
+        System.out.println("\n========== FIM DOS TESTES ==========\n");
+    }
+
     public static void main(String[] args) {
         Scanner leia = new Scanner(System.in);
         String opcao;
@@ -224,6 +327,7 @@ public class App {
         do {
             System.out.println("-----Menu-----");
             System.out.println("I para Iniciar");
+            System.out.println("T para Testes");
             System.out.println("S para Sair");
             System.out.println("Opcao?");
             opcao = leia.next().toLowerCase();
@@ -237,9 +341,10 @@ public class App {
                         System.out.println("Tenta novamente.\n");
                     }
                 }
+                case "t" -> executarTestes();
                 case "s" -> System.out.println("A Sair...");
                 default -> System.out.println(
-                    "Opção Incorreta, tens de escolher uma das opções 'I' ou 'S'"
+                    "Opção Incorreta, tens de escolher uma das opções 'I', 'T' ou 'S'"
                 );
             }
         } while (!opcao.equals("s"));
