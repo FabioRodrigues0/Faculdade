@@ -37,6 +37,10 @@ JAVAFX_VERSION="25.0.2"
 CHECKSTYLE_VERSION="13.3.0"
 SPOTLESS_VERSION="8.3.0"
 JAVA_VERSION="25"
+BRICKS_VERSION="latest.release"
+SQLITE_VERSION="3.45.1.0"
+BRICKS_JAVA_VERSION="21"
+BRICKS_JAVAFX_VERSION="21.0.5"
 
 # Variáveis globais
 NOME_PROJETO=""
@@ -47,6 +51,7 @@ FLAG_JAVAFX_WEB=false
 FLAG_JAVAFX_MEDIA=false
 FLAG_JAVAFX_FULL=false
 FLAG_NO_MD=false
+FLAG_BRICKS=false
 
 ################################################################################
 # Funções de utilidade
@@ -95,6 +100,7 @@ FLAGS OPCIONAIS:
     --javafx-web        Adicionar JavaFX Web (requer --javafx)
     --javafx-media      Adicionar JavaFX Media (requer --javafx)
     --javafx-full       Adicionar todos módulos JavaFX
+    --bricks            Usar Bricks (UI declarativa JavaFX + SQLite) — incompatível com --javafx
     --no-md             Não criar ficheiro .md
     --help              Mostrar esta ajuda
 
@@ -113,6 +119,12 @@ EXEMPLOS:
 
     # Tudo incluído
     gradle-init-projeto.sh ex_07 "Completo" --junit --javafx-full
+
+    # Projeto Bricks básico
+    gradle-init-projeto.sh proj_01 "Projeto 1 - Calculadora" --bricks
+
+    # Bricks com testes
+    gradle-init-projeto.sh proj_02 "Projeto 2 - CRUD" --bricks --junit
 
     # Sem .md (outras disciplinas)
     gradle-init-projeto.sh projeto_fis "Física" --no-md
@@ -139,7 +151,7 @@ parse_arguments() {
         exit 0
     fi
 
-    if [ $# -lt 2 ]; then
+    if [ $# -lt 1 ]; then
         print_error "Número insuficiente de argumentos"
         echo ""
         show_help
@@ -147,8 +159,15 @@ parse_arguments() {
     fi
 
     NOME_PROJETO="$1"
-    TITULO="$2"
-    shift 2
+    shift 1
+
+    # Título é opcional — se o próximo argumento for uma flag, usar o nome como título
+    if [ $# -gt 0 ] && [[ "$1" != --* ]]; then
+        TITULO="$1"
+        shift 1
+    else
+        TITULO="$NOME_PROJETO"
+    fi
 
     # Parse flags
     while [ $# -gt 0 ]; do
@@ -168,6 +187,9 @@ parse_arguments() {
             --javafx-full)
                 FLAG_JAVAFX_FULL=true
                 FLAG_JAVAFX=true  # Implica --javafx
+                ;;
+            --bricks)
+                FLAG_BRICKS=true
                 ;;
             --no-md)
                 FLAG_NO_MD=true
@@ -192,12 +214,21 @@ parse_arguments() {
 ################################################################################
 
 validate_environment() {
-    # Verificar se gradle está instalado
+    # Verificar se gradle está instalado (sistema ou mise shims)
     if ! command -v gradle &> /dev/null; then
-        print_error "Gradle não está instalado!"
-        echo ""
-        echo "Instalar com: sudo pacman -S gradle"
-        exit 1
+        # Tentar activar mise shims manualmente (bash não herda a activação do fish)
+        if [ -d "$HOME/.local/share/mise/shims" ] && [ -x "$HOME/.local/share/mise/shims/gradle" ]; then
+            export PATH="$HOME/.local/share/mise/shims:$PATH"
+        elif command -v mise &> /dev/null && mise which gradle &> /dev/null 2>&1; then
+            export PATH="$(dirname "$(mise which gradle)"):$PATH"
+        else
+            print_error "Gradle não está instalado!"
+            echo ""
+            echo "Instalar com:"
+            echo "  sudo pacman -S gradle"
+            echo "  mise use -g gradle@latest"
+            exit 1
+        fi
     fi
 
     # Verificar se diretório já existe
@@ -210,6 +241,14 @@ validate_environment() {
     if [ "$FLAG_JAVAFX_WEB" = true ] || [ "$FLAG_JAVAFX_MEDIA" = true ]; then
         if [ "$FLAG_JAVAFX" = false ] && [ "$FLAG_JAVAFX_FULL" = false ]; then
             print_error "--javafx-web e --javafx-media requerem --javafx ou --javafx-full"
+            exit 1
+        fi
+    fi
+
+    # Validar incompatibilidade --bricks com --javafx
+    if [ "$FLAG_BRICKS" = true ]; then
+        if [ "$FLAG_JAVAFX" = true ] || [ "$FLAG_JAVAFX_WEB" = true ] || [ "$FLAG_JAVAFX_MEDIA" = true ] || [ "$FLAG_JAVAFX_FULL" = true ]; then
+            print_error "A flag --bricks é incompatível com --javafx"
             exit 1
         fi
     fi
@@ -241,10 +280,89 @@ create_project_structure() {
 rootProject.name = '${NOME_PROJETO}'
 EOF
 
-    # Criar App.java - diferente para JavaFX vs Console
+    # Criar App.java - diferente para JavaFX vs Bricks vs Console
     print_info "Criando App.java..."
-    
-    if [ "$FLAG_JAVAFX" = true ] || [ "$FLAG_JAVAFX_FULL" = true ]; then
+
+    if [ "$FLAG_BRICKS" = true ]; then
+        # App.java para Bricks (UI declarativa com estado reativo)
+        cat > src/main/java/App.java << 'EOF'
+import fabiorodrigues.bricks.components.*;
+import fabiorodrigues.bricks.core.*;
+import fabiorodrigues.bricks.data.DB;
+import fabiorodrigues.bricks.style.BricksTheme;
+import fabiorodrigues.bricks.style.Modifier;
+import javafx.geometry.Pos;
+import java.util.List;
+
+/**
+ * Aplicação Bricks — UI declarativa com estado reativo.
+ * Base de dados SQLite criada automaticamente em ./data/database.db
+ */
+public class App extends BricksApplication {
+
+    // ── Estado ────────────────────────────────────────────────────────────────
+
+    private final State<String> titulo = state("Olá, Bricks!");
+
+    {
+        setTitle("App");
+        // setTheme(BricksTheme.dark()); // descomenta para dark mode
+    }
+
+    // ── Effects ───────────────────────────────────────────────────────────────
+
+    // Cria o schema da base de dados no arranque (sem dependências = corre uma vez)
+    private final Effect initDB = effect(() -> DatabaseSchema.create());
+
+    // ── root() ────────────────────────────────────────────────────────────────
+
+    @Override
+    public Component root() {
+        return new Column()
+            .padding(20)
+            .gap(12)
+            .modifier(new Modifier().fillMaxWidth())
+            .children(
+                new Text(titulo.get())
+                    .modifier(new Modifier().fontSize(24).bold()),
+                new Button("Clica-me!")
+                    .onClick(() -> titulo.set("Botão clicado!"))
+            );
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+EOF
+        print_info "App.java criado com exemplo Bricks (UI declarativa)"
+
+        # DatabaseSchema.java para Bricks
+        cat > src/main/java/DatabaseSchema.java << 'EOF'
+import fabiorodrigues.bricks.data.DB;
+
+/**
+ * Define o schema da base de dados.
+ * Chamado automaticamente no arranque via Effect em App.java.
+ * Adiciona aqui as definições das tabelas com DB.query().createTableIfNotExists().
+ */
+public class DatabaseSchema {
+
+    private DatabaseSchema() {}
+
+    public static void create() {
+        // Exemplo — descomenta e adapta:
+        // DB.query()
+        //     .createTableIfNotExists("exemplo")
+        //     .column("id", "INTEGER PRIMARY KEY AUTOINCREMENT")
+        //     .column("nome", "TEXT NOT NULL")
+        //     .execute();
+    }
+}
+EOF
+        print_info "DatabaseSchema.java criado"
+
+    elif [ "$FLAG_JAVAFX" = true ] || [ "$FLAG_JAVAFX_FULL" = true ]; then
         # App.java para JavaFX (UI por código, sem FXML)
         cat > src/main/java/App.java << 'EOF'
 import javafx.application.Application;
@@ -330,7 +448,86 @@ EOF
 configure_build_gradle() {
     print_header "Configurando build.gradle"
 
-    # Criar build.gradle customizado
+    # Build.gradle para Bricks (estrutura diferente — sem Spotless, com JitPack e plugin JavaFX)
+    if [ "$FLAG_BRICKS" = true ]; then
+        cat > build.gradle << EOF
+plugins {
+    id 'application'
+    id 'checkstyle'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    // Bricks — UI library (inclui JavaFX internamente)
+    implementation 'com.github.fabiorodrigues0:bricks:${BRICKS_VERSION}'
+
+    // SQLite — base de dados local
+    implementation 'org.xerial:sqlite-jdbc:${SQLITE_VERSION}'
+
+    // MySQL e PostgreSQL — opcionais (compileOnly, não forçam dependência)
+    compileOnly 'com.mysql:mysql-connector-j:8.3.0'
+    compileOnly 'org.postgresql:postgresql:42.7.3'
+EOF
+
+        if [ "$FLAG_JUNIT" = true ]; then
+            cat >> build.gradle << EOF
+
+    // JUnit 6
+    testImplementation 'org.junit.jupiter:junit-jupiter:${JUNIT_VERSION}'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+EOF
+            print_info "JUnit ${JUNIT_VERSION} adicionado"
+        fi
+
+        cat >> build.gradle << EOF
+}
+
+javafx {
+    version = '${BRICKS_JAVAFX_VERSION}'
+    modules = ['javafx.controls', 'javafx.graphics']
+}
+
+application {
+    mainClass = 'App'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(${BRICKS_JAVA_VERSION})
+    }
+}
+
+EOF
+
+        if [ "$FLAG_JUNIT" = true ]; then
+            cat >> build.gradle << 'EOF'
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+EOF
+        fi
+
+        cat >> build.gradle << 'EOF'
+// Checkstyle - Sun/Oracle conventions (compatível NetBeans)
+checkstyle {
+    toolVersion = '13.3.0'
+    configFile = file("${rootDir}/config/checkstyle/sun_checks.xml")
+    ignoreFailures = false
+    maxWarnings = 0
+}
+EOF
+
+        print_success "build.gradle configurado (Bricks)"
+        return
+    fi
+
+    # Criar build.gradle customizado (JavaFX / console)
     cat > build.gradle << 'EOF'
 plugins {
     id 'application'
@@ -675,12 +872,30 @@ EOF
 
 ## Dependências
 
+EOF
+
+    if [ "$FLAG_BRICKS" = true ]; then
+        cat >> "$MD_FILE" << EOF
+- **Java ${BRICKS_JAVA_VERSION}** - Versão do JDK
+EOF
+    else
+        cat >> "$MD_FILE" << EOF
 - **Java ${JAVA_VERSION}** - Versão do JDK
 EOF
+    fi
 
     if [ "$FLAG_JUNIT" = true ]; then
         cat >> "$MD_FILE" << EOF
 - **JUnit ${JUNIT_VERSION}** - Framework de testes unitários
+EOF
+    fi
+
+    if [ "$FLAG_BRICKS" = true ]; then
+        cat >> "$MD_FILE" << EOF
+- **Bricks ${BRICKS_VERSION}** - UI declarativa JavaFX (inclui JavaFX ${BRICKS_JAVAFX_VERSION})
+  - Base de dados SQLite em \`./data/database.db\` (criada automaticamente)
+  - Schema: \`DatabaseSchema.java\`
+- **SQLite JDBC ${SQLITE_VERSION}** - Driver SQLite
 EOF
     fi
 
@@ -714,7 +929,15 @@ EOF
 
     cat >> "$MD_FILE" << EOF
 - **Checkstyle ${CHECKSTYLE_VERSION}** - Verificação de estilo (Sun/Oracle conventions)
+EOF
+
+    if [ "$FLAG_BRICKS" = false ]; then
+        cat >> "$MD_FILE" << EOF
 - **Spotless ${SPOTLESS_VERSION}** - Formatação automática de código
+EOF
+    fi
+
+    cat >> "$MD_FILE" << EOF
 
 ## Relações
 
@@ -749,6 +972,14 @@ adjust_gitignore() {
         fi
     done
 
+    # Adicionar data/ para Bricks (SQLite não deve ser versionado)
+    if [ "$FLAG_BRICKS" = true ]; then
+        if ! grep -q "^data/$" .gitignore 2>/dev/null; then
+            echo "data/" >> .gitignore
+        fi
+        print_info "data/ adicionado ao .gitignore (SQLite)"
+    fi
+
     print_success ".gitignore ajustado"
 }
 
@@ -777,10 +1008,12 @@ validate_build() {
     print_info "Executando build inicial..."
     if ./gradlew build --quiet; then
         print_success "Build executado com sucesso"
-        
-        print_info "Aplicando formatação automática..."
-        ./gradlew spotlessApply --quiet
-        print_success "Código formatado"
+
+        if [ "$FLAG_BRICKS" = false ]; then
+            print_info "Aplicando formatação automática..."
+            ./gradlew spotlessApply --quiet
+            print_success "Código formatado"
+        fi
     else
         print_warning "Build falhou - projeto criado mas pode ter erros"
         print_info "Execute './gradlew build' manualmente para ver os erros"
@@ -807,15 +1040,26 @@ show_success_message() {
     
     echo ""
     echo -e "${CYAN}🔧 Configurações:${NC}"
-    echo "   • Java ${JAVA_VERSION}"
+    if [ "$FLAG_BRICKS" = true ]; then
+        echo "   • Java ${BRICKS_JAVA_VERSION}"
+    else
+        echo "   • Java ${JAVA_VERSION}"
+    fi
     echo "   • Estrutura: Flat (sem subprojetos)"
     echo "   • Packages: Não"
     echo "   • Classe principal: App.java"
-    
+
     if [ "$FLAG_JUNIT" = true ]; then
         echo -e "   ${GREEN}✓${NC} JUnit ${JUNIT_VERSION}"
     fi
-    
+
+    if [ "$FLAG_BRICKS" = true ]; then
+        echo -e "   ${GREEN}✓${NC} Bricks (UI declarativa + SQLite)"
+        echo "     • Base de dados: ./data/database.db (criada automaticamente)"
+        echo "     • Schema: DatabaseSchema.java"
+        echo "     • Docs: https://github.com/fabiorodrigues0/bricks"
+    fi
+
     if [ "$FLAG_JAVAFX" = true ] || [ "$FLAG_JAVAFX_FULL" = true ]; then
         local JAVAFX_MODULES="controls, fxml"
         if [ "$FLAG_JAVAFX_FULL" = true ]; then
@@ -830,9 +1074,11 @@ show_success_message() {
         fi
         echo -e "   ${GREEN}✓${NC} JavaFX ${JAVAFX_VERSION} (${JAVAFX_MODULES})"
     fi
-    
+
     echo -e "   ${GREEN}✓${NC} Checkstyle ${CHECKSTYLE_VERSION} (Sun/Oracle)"
-    echo -e "   ${GREEN}✓${NC} Spotless ${SPOTLESS_VERSION} (formatação automática)"
+    if [ "$FLAG_BRICKS" = false ]; then
+        echo -e "   ${GREEN}✓${NC} Spotless ${SPOTLESS_VERSION} (formatação automática)"
+    fi
     
     echo ""
     echo -e "${YELLOW}📝 Próximos passos:${NC}"
