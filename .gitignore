@@ -206,11 +206,17 @@ pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/assembler,python,java
 
+.DS_Store
+**/.DS_Store
 .zed
 .obsidian
 **/.obsidian/**
 .claude
 **/Resolução_folha1.pdf
+00_aulas/**
+01_conceitos/**
+02_materiais/**
+99_testes/**
 00_aulas/**
 01_conceitos/**
 02_materiais/**
