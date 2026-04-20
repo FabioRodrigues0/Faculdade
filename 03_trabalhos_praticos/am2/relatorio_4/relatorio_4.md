@@ -1,3 +1,29 @@
+---
+title: "Relatório 4"
+author:
+  - "Fábio Rodrigues"
+  - "Rodrigo Ribeiro"
+  - "Vasco Almeida"
+date: "20 abril 2026"
+institution: "Instituto Superior Politécnico Gaya"
+course: "Engenharia Informática"
+
+documentclass: report
+lang: pt
+fontsize: 12pt
+geometry: "margin=2.5cm"
+header-includes:
+  - \usepackage{graphicx}
+  - \usepackage{fancyhdr}
+  - \usepackage{setspace}
+  - \usepackage{titling}
+  - \onehalfspacing
+include-before:
+  - \input{capa.tex}
+toc: true
+numbersections: true
+---
+
 # Aproximação e Análise do Erro — Problema 1
 
 ## Contexto
