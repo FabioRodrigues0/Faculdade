@@ -6,7 +6,7 @@ date: 19/03/2026
 disciplina:
   - SO
 ---
-# Nome Trabalho pratico
+# Ficha 2 — Sistemas Operativos
 
 ## Descrição
 1. 
@@ -51,3 +51,10 @@ disciplina:
 	- posiçao em memoria
 	- 23
 	- erro
+
+## Conceitos
+
+- [[pointers-c]]
+- [[printf-scanf-c]]
+- [[processo]]
+- [[sinais]]

@@ -1,3 +1,13 @@
+---
+tags:
+  - tipo/trabalho_pratico
+  - contexto/SO
+date: 2026-03-26
+disciplina:
+  - SO
+---
+# Teste Modelo — Sistemas Operativos
+
 ## Grupo I
 1. Software Livre focado na liberdade ética, Open-Source na metodologia de desenvolvimento.
 2. Acesso ao software é mantido através de pagamentos recorrentes.
@@ -21,3 +31,14 @@
 ## Grupo III
 1. Pipe é uma ligação direta enquanto o Signal e uma notificação/evento então em certas situações em que não vela a pena estar em constante conexão possivelmente porque algo pode nem acontecer nestas situações onde vai ser feito quando acontecer algo e preferível ser pelo signal.
 2. Numa empresa que esteja a criar um sistema operativo proprietário a correção do código deve-se a uma equipa que em parte deverá ser menos a que poderia ter uma open-source visto a open-source poder ter toda a gente, que também podia gerar mais erros devido a ser uma grande  quantidade de gente e com experiencias diferentes. Por outro lado a auditoria em open source e uma vantagem porque mais gente a ver menos será a possibilidade de se fazer algo que não se deva ou ir em contra ao que user final deseja.
+
+## Conceitos
+
+- [[software_livre]]
+- [[licenca]]
+- [[licencas_copyleft]]
+- [[licencas_permissivas]]
+- [[sinais]]
+- [[processo]]
+- [[fork]]
+- [[pipes]]

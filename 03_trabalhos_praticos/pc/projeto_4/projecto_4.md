@@ -43,6 +43,9 @@ Caso seja utilizado código que não seja original do estudante, este deve estar
 • Seja claramente indicado que foi usado apoio de IA;
 • O estudante compreenda e consiga explicar todo o código apresentado e efetuar alterações sobre esse código.
 
-## Relações
+## Conceitos
 - [[variavel]]
 - [[tipo_primitivo]]
+- [[string]]
+- [[metodo]]
+- [[ciclos]]

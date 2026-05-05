@@ -14,17 +14,12 @@ disciplina:
 ## Descrição
 Exercício de teste para confirmar se gcc está instalado e se está tudo bem.
 
-## Conceitos abordados
-
-- Compilação com GCC
-- [[printf-scanf-c|Printf]] para output
-- Estrutura básica de um programa C
-
 ## Ficheiros
 
-- `ex_test/test.c` - Código fonte
-- `ex_test/test` - Executável compilado
+- `ex_test/test.c` — Código fonte
+- `ex_test/test` — Executável compilado
 
-## Relações
+## Conceitos
 
 - [[printf-scanf-c]]
+- [[compilacao]]

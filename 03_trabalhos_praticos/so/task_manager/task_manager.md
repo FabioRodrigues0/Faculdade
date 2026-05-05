@@ -14,26 +14,18 @@ disciplina:
 ## Descrição
 Projeto de teste para praticar alguns dos conceitos da linguagem C.
 
-## Conceitos abordados
-
-- [[header-files-c|Header files]] (.h)
-- [[printf-scanf-c|Printf e Scanf]] para I/O
-- [[prototipos-funcoes-c|Protótipos de funções]]
-- [[pointers-c|Ponteiros]]
-- Estruturas (structs)
-- Manipulação de ficheiros
-- Modularização de código
-
 ## Ficheiros
 
-- `task_manager/main.c` - Ponto de entrada
-- `task_manager/task.c` / `task.h` - Gestão de tarefas
-- `task_manager/storage.c` / `storage.h` - Persistência em ficheiro
-- `task_manager/tasks.txt` - Ficheiro de dados
+- `task_manager/main.c` — Ponto de entrada
+- `task_manager/task.c` / `task.h` — Gestão de tarefas
+- `task_manager/storage.c` / `storage.h` — Persistência em ficheiro
+- `task_manager/tasks.txt` — Ficheiro de dados
 
-## Relações
+## Conceitos
 
 - [[header-files-c]]
 - [[printf-scanf-c]]
 - [[prototipos-funcoes-c]]
 - [[pointers-c]]
+- [[structs]]
+- [[ficheiros]]

@@ -62,6 +62,13 @@ O programa deverá ter as funcionalidades seguintes:
 	- Seja claramente indicado que foi usado apoio de IA;
 	- O estudante compreenda e consiga explicar todo o código apresentado e efetuar alterações sobre esse código.
 
-## Ficheiros
-- [[java_fx]]
+## Conceitos
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[metodo]]
 - [[tipos_de_metodos]]
+- [[ciclos]]
+- [[string]]
+- [[arrays]]
+- [[passagem_de_parametros]]
+- [[java_fx]]

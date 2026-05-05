@@ -52,5 +52,10 @@ Desenvolvimento de um programa básico de criptografia recorrendo a um método c
 		- Seja claramente indicado que foi usado apoio de IA;
 		- O estudante compreenda e consiga explicar todo o código apresentado e efectuar alterações sobre esse código.
 
-## Ficheiros
-- [[]]
+## Conceitos
+- [[string]]
+- [[metodo]]
+- [[ciclos]]
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[ficheiros]]

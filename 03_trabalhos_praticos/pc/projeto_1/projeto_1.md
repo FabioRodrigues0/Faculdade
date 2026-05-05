@@ -50,5 +50,10 @@ A Interface deve ser simples e intuitiva em modo texto (consola) com validação
 - O funcionamento das estruturas de controlo;
 - A lógica implementada.
 
-## Ficheiros
-- [[]]
+## Conceitos
+- [[operadores_aritmeticos]]
+- [[variavel]]
+- [[tipo_primitivo]]
+- [[ciclos]]
+- [[string]]
+- [[metodo]]
