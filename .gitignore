@@ -208,15 +208,19 @@ pyrightconfig.json
 
 .DS_Store
 **/.DS_Store
-.zed
+.zed/**
+**/.zed/**
 .obsidian
 **/.obsidian/**
-.claude
+CLAUDE.original.md
+CLAUDE.md
+.claude/**
+**/.claude/**
+.idea/**
+**/.idea/**
+*.iml
+**/out/
 **/Resolução_folha1.pdf
-00_aulas/**
-01_conceitos/**
-02_materiais/**
-99_testes/**
 00_aulas/**
 01_conceitos/**
 02_materiais/**

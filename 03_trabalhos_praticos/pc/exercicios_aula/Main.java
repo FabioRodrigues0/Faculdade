@@ -1,31 +1,35 @@
-public class Main {
+import java.util.Scanner;
 
+public class Main {
+    static Scanner sc = new Scanner(System.in);
     public static void main(String[] args) {
         exibirMenuPrincipal();
     }
 
     private static void exibirMenuPrincipal() {
         limparEcra();
-        IO.println("╔════════════════════════════════════════════╗");
-        IO.println("║                                            ║");
-        IO.println("║      EXERCÍCIOS DE AULA - PC 2025/26      ║");
-        IO.println("║                                            ║");
-        IO.println("╚════════════════════════════════════════════╝");
-        IO.println("");
-        IO.println("  Selecione o exercício:");
-        IO.println("");
-        IO.println("  [0] Exercício 0 - Introdução Java");
-        IO.println("  [1] Exercício 1 - Maior de Três Números");
-        IO.println("  [2] Exercício 2 - Semana 23/02");
-        IO.println("  [3] Exercicio 3 - Exercicio Palindromo");
-        IO.println("");
-        IO.println("  [9] Sair");
-        IO.println("");
-        IO.println("────────────────────────────────────────────");
-        IO.print("  Opção: ");
-        
-        int escolha = Integer.parseInt(IO.readln());
-        
+        System.out.println("╔════════════════════════════════════════════╗");
+        System.out.println("║                                            ║");
+        System.out.println("║      EXERCÍCSystem.outS DE AULA - PC 2025/26      ║");
+        System.out.println("║                                            ║");
+        System.out.println("╚════════════════════════════════════════════╝");
+        System.out.println("");
+        System.out.println("  SelecSystem.outne o exercícSystem.out:");
+        System.out.println("");
+        System.out.println("  [0] Exercício 0 - Introdução Java");
+        System.out.println("  [1] Exercício 1 - MaSystem.outr de Três Números");
+        System.out.println("  [2] Exercício 2 - Semana 23/02");
+        System.out.println("  [3] Exercicio 3 - ExercicSystem.out Palindromo");
+        System.out.println("  [4] Exercicio 4 - Heranças(Veiculo)");
+        System.out.println("  [5] Exercicio 5 - Class Abstracta");
+        System.out.println("");
+        System.out.println("  [9] Sair");
+        System.out.println("");
+        System.out.println("────────────────────────────────────────────");
+        System.out.print("  Opção: ");
+
+        int escolha = Integer.parseInt(sc.nextLine());
+
         switch (escolha) {
             case 0:
                 Exercicio_0.executar();
@@ -38,13 +42,17 @@ public class Main {
                 break;
             case 3:
                 Exercicio_3.executar();
+            case 4:
+                Exercicio_4.executar();
+            case 5:
+                Exercicio_5.executar();
             case 9:
                 limparEcra();
-                IO.println("\n  Até breve!\n");
+                System.out.println("\n  Até breve!\n");
                 System.exit(0);
                 break;
             default:
-                IO.println("\n  Opção inválida!");
+                System.out.println("\n  Opção inválida!");
                 aguardarEnter();
                 exibirMenuPrincipal();
         }
@@ -52,25 +60,25 @@ public class Main {
 
     private static void exibirMenuExercicio2() {
         limparEcra();
-        IO.println("╔════════════════════════════════════════════╗");
-        IO.println("║                                            ║");
-        IO.println("║    EXERCÍCIO 2 - SEMANA 23/02/2026        ║");
-        IO.println("║                                            ║");
-        IO.println("╚════════════════════════════════════════════╝");
-        IO.println("");
-        IO.println("  Selecione a alínea:");
-        IO.println("");
-        IO.println("  [1] Alínea 1 - Ordenação de 3 Números");
-        IO.println("  [2] Alínea 2 - Raízes de Equação 2º Grau");
-        IO.println("  [3] Alínea 3 - (Em desenvolvimento)");
-        IO.println("");
-        IO.println("  [0] Voltar ao menu principal");
-        IO.println("");
-        IO.println("────────────────────────────────────────────");
-        IO.print("  Opção: ");
-        
-        int escolha = Integer.parseInt(IO.readln());
-        
+        System.out.println("╔════════════════════════════════════════════╗");
+        System.out.println("║                                            ║");
+        System.out.println("║    EXERCÍCSystem.out 2 - SEMANA 23/02/2026        ║");
+        System.out.println("║                                            ║");
+        System.out.println("╚════════════════════════════════════════════╝");
+        System.out.println("");
+        System.out.println("  SelecSystem.outne a alínea:");
+        System.out.println("");
+        System.out.println("  [1] Alínea 1 - Ordenação de 3 Números");
+        System.out.println("  [2] Alínea 2 - Raízes de Equação 2º Grau");
+        System.out.println("  [3] Alínea 3 - (Em desenvolvimento)");
+        System.out.println("");
+        System.out.println("  [0] Voltar ao menu principal");
+        System.out.println("");
+        System.out.println("────────────────────────────────────────────");
+        System.out.print("  Opção: ");
+
+        int escolha = Integer.parseInt(sc.nextLine());
+
         switch (escolha) {
             case 1:
                 Exercicio_2_Alinea_1.executar();
@@ -85,21 +93,21 @@ public class Main {
                 exibirMenuPrincipal();
                 break;
             default:
-                IO.println("\n  Opção inválida!");
+                System.out.println("\n  Opção inválida!");
                 aguardarEnter();
                 exibirMenuExercicio2();
         }
     }
 
     public static void limparEcra() {
-        // Limpa o ecrã (funciona na maioria dos terminais)
-        IO.print("\033[H\033[2J");
+        // Limpa o ecrã (funcSystem.outna na maSystem.outria dos terminais)
+        System.out.print("\033[H\033[2J");
         System.out.flush();
     }
 
     public static void aguardarEnter() {
-        IO.println("\n  Pressione ENTER para continuar...");
-        IO.readln();
+        System.out.println("\n  Pressione ENTER para continuar...");
+        sc.nextLine();
     }
 
     public static void voltarMenuPrincipal() {

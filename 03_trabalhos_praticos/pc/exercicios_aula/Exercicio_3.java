@@ -1,17 +1,20 @@
+import java.util.Scanner;
+
 public class Exercicio_3 {
 
     public static void executar() {
-        IO.println(
+        Scanner sc = new Scanner(System.in);
+        System.out.println(
             "Indique uma palava ou texto para confirmar se é um Palindromo:"
         );
-        String resposta = IO.readln();
+        String resposta = sc.nextLine();
         resposta = resposta.toLowerCase();
         resposta = resposta.trim();
         resposta = resposta.replaceAll(" ", "");
         String inverso = new StringBuilder(resposta).reverse().toString();
 
         if (resposta.equals(inverso)) {
-            IO.println(
+            System.out.println(
                 String.format(
                     "A palavra ou texto: %s é um palindromó de %s",
                     resposta,
@@ -19,7 +22,7 @@ public class Exercicio_3 {
                 )
             );
         } else {
-            IO.println(
+            System.out.println(
                 "A palavra ou texto:\n" +
                     resposta +
                     " não é um palindromó de:\n" +

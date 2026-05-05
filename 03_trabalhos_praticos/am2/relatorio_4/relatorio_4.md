@@ -105,7 +105,6 @@ O erro de $0{,}015$ é muito pequeno face ao valor exato de $6{,}615$, represent
 
 # Reflexão
 
-> [!question] Por que a utilização de aproximações pode ser útil em contextos computacionais?
 
 O cálculo exato de $f(2{,}1;\, 1{,}05)$ exige recalcular toda a expressão com os novos valores. Em sistemas computacionais que precisam de atualizar continuamente o valor de uma função para pequenas variações dos parâmetros — como otimizações em tempo real, simulações ou ajuste de modelos — recalcular tudo de raiz é custoso computacionalmente.
 

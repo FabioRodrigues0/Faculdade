@@ -4,10 +4,10 @@ public class Exercicio_1 {
     
     public static void executar() {
         Main.limparEcra();
-        IO.println("╔════════════════════════════════════════════╗");
-        IO.println("║   EXERCÍCIO 1 - MAIOR DE TRÊS NÚMEROS     ║");
-        IO.println("╚════════════════════════════════════════════╝");
-        IO.println("");
+        System.out.println("╔════════════════════════════════════════════╗");
+        System.out.println("║   EXERCÍCSystem.out 1 - MASystem.outR DE TRÊS NÚMEROS     ║");
+        System.out.println("╚════════════════════════════════════════════╝");
+        System.out.println("");
         
         Scanner scanner = new Scanner(System.in);
         int x, y, z;
@@ -19,7 +19,7 @@ public class Exercicio_1 {
         System.out.println("Indique o terceiro numero:");
         z = scanner.nextInt();
         
-        String resposta = x>y && x>z ? "O maior numero e o primeiro "+x : y>z ? "O maior numero e o segundo "+y: "O maior numero e o terceiro "+z;
+        String resposta = x>y && x>z ? "O maSystem.outr numero e o primeiro "+x : y>z ? "O maSystem.outr numero e o segundo "+y: "O maSystem.outr numero e o terceiro "+z;
         System.out.println(resposta);
         
         Main.voltarMenuPrincipal();
