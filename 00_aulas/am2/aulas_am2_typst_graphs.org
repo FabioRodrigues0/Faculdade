@@ -1,0 +1,1968 @@
+* Aula — 23/02/2026
+:PROPERTIES:
+:ID:       cb_1
+:LEVEL:    1
+:END:
+
+
+** Revisões AM1
+:PROPERTIES:
+:ID:       cb_1.1
+:LEVEL:    2
+:END:
+
+
+*** O que muda quando numa função tem duas variáveis em vez de uma?
+:PROPERTIES:
+:ID:       cb_1.1.1
+:LEVEL:    3
+:END:
+- Domínio
+- Gráfico
+- Integração
+- Dimensão
+- Geometria
+- Vetor
+
+
+
+**** - Domínio
+:PROPERTIES:
+:ID:       cb_1.1.1.1
+:LEVEL:    4
+:END:
+
+
+***** **Corretas:**
+:PROPERTIES:
+:ID:       cb_1.1.1.1.1
+:LEVEL:    5
+:END:
+- Domínio
+- Gráfico
+- Geometria
+
+
+*** A temperatura numa sala?
+:PROPERTIES:
+:ID:       cb_1.1.2
+:LEVEL:    3
+:END:
+- Escalar
+- Vetorial
+
+
+
+**** - Escalar
+:PROPERTIES:
+:ID:       cb_1.1.2.1
+:LEVEL:    4
+:END:
+
+
+***** **Correta:**
+:PROPERTIES:
+:ID:       cb_1.1.2.1.1
+:LEVEL:    5
+:END:
+- Escalar
+
+
+*** A força aplicada a um objeto?
+:PROPERTIES:
+:ID:       cb_1.1.3
+:LEVEL:    3
+:END:
+- Escalar
+- Vetorial
+
+
+
+**** - Vectorial
+:PROPERTIES:
+:ID:       cb_1.1.3.1
+:LEVEL:    4
+:END:
+
+
+***** **Correta:**
+:PROPERTIES:
+:ID:       cb_1.1.3.1.1
+:LEVEL:    5
+:END:
+- Vetorial
+
+
+*** Quantos valores tem um pixel?
+:PROPERTIES:
+:ID:       cb_1.1.4
+:LEVEL:    3
+:END:
+- 3 valores numéricos
+- ...
+
+
+
+**** - 3 valores numérico
+:PROPERTIES:
+:ID:       cb_1.1.4.1
+:LEVEL:    4
+:END:
+
+
+***** Correta:
+:PROPERTIES:
+:ID:       cb_1.1.4.1.1
+:LEVEL:    5
+:END:
+- 3 valores numéricos
+
+
+*** Domínio de uma função representa?
+:PROPERTIES:
+:ID:       cb_1.1.5
+:LEVEL:    3
+:END:
+- Valores de input
+- ...
+
+
+
+**** - valores de input
+:PROPERTIES:
+:ID:       cb_1.1.5.1
+:LEVEL:    4
+:END:
+
+
+***** **Correta:**
+:PROPERTIES:
+:ID:       cb_1.1.5.1.1
+:LEVEL:    5
+:END:
+- Valores de input
+
+
+*** O que acontece quando o input é inválido?
+:PROPERTIES:
+:ID:       cb_1.1.6
+:LEVEL:    3
+:END:
+
+
+**** Erro
+:PROPERTIES:
+:ID:       cb_1.1.6.1
+:LEVEL:    4
+:END:
+
+
+***** **Correta:**
+:PROPERTIES:
+:ID:       cb_1.1.6.1.1
+:LEVEL:    5
+:END:
+- Erro
+
+
+** Funções de duas variáveis
+:PROPERTIES:
+:ID:       cb_1.2
+:LEVEL:    2
+:END:
+$f(x,y)$ onde $(x,y) in D$
+$f : D subset RR^(2) -> RR$
+$(x,y) -> z = f(x,y)$
+
+
+
+*** Representação (fluxo)
+:PROPERTIES:
+:ID:       cb_1.2.1
+:LEVEL:    3
+:END:
+```mermaid
+flowchart LR
+	dominio(["`D:
+	a
+	b`"])
+    contradominio(["`CD:
+    f(a)
+    f(b)`"])
+    dominio --> contradominio;
+```
+⚠️ IMPORTANTE: adicionar gráfico (superfície)
+
+
+
+*** Escalar vs Vetorial
+:PROPERTIES:
+:ID:       cb_1.2.2
+:LEVEL:    3
+:END:
+- $f : RR^(n) -> RR$ → *Escalar*
+- $f: RR^n -> RR^n$ → *Vetorial*
+
+
+
+**** ⚠️ Nota:
+:PROPERTIES:
+:ID:       cb_1.2.2.1
+:LEVEL:    4
+:END:
+Função vetorial pode ser $RR^n -> RR^m$
+
+
+*** Restrições de domínio
+:PROPERTIES:
+:ID:       cb_1.2.3
+:LEVEL:    3
+:END:
+- Denominador $!= 0$
+- Raiz quadrada $gt.eq  0$
+- Raiz cúbica → sem restrição
+- Logaritmos:
+    - argumento $> 0$
+    - base $> 0$ e $!= 1$
+
+
+
+*** Exemplo sem restrições
+:PROPERTIES:
+:ID:       cb_1.2.4
+:LEVEL:    3
+:END:
+$f(x,y)=x^2+y^2$
+
+- Domínio: $RR ^2$
+- Contradomínio: $RR ^+$
+
+
+
+**** Parecido com uma circunferência, pelo que os outros e prof. disseram não entendi a referencia mas a mim fez me lembrar do teorema de Pitágoras.
+:PROPERTIES:
+:ID:       cb_1.2.4.1
+:LEVEL:    4
+:LABEL:    nota
+:END:
+
+
+*** Domínios com restrições
+:PROPERTIES:
+:ID:       cb_1.2.5
+:LEVEL:    3
+:END:
+
+
+**** ### Seja $f$ definida em $RR^2$ por $f(x,y) = sqrt{x^2+y^2-9}$
+:PROPERTIES:
+:ID:       cb_1.2.5.1
+:LEVEL:    4
+:END:
+Restrição:
+$$
+& x^2 + y^(2) - 9 & >= 0 \
+& x^2+ y^(2) & >= 9
+$$
+$D f : {(x,y) in RR^(2) space| space x^(2)+ y^(2) >= 9 }$
+
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-30, 31).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs.map(x => calc.sqrt(9 - x*x))),
+  lq.plot(xs, xs.map(x => -calc.sqrt(9 - x*x))),
+)
+$$
+
+
+
+***** Fica como um buraco negro todo a volta é o domínio mas dentro do circulo são os valores invalidos
+:PROPERTIES:
+:ID:       cb_1.2.5.1.1
+:LEVEL:    5
+:END:
+
+
+**** Seja $f$ definida em $RR^2$ por $f(x,y) = sqrt(9-x^2+y^2)$
+:PROPERTIES:
+:ID:       cb_1.2.5.2
+:LEVEL:    4
+:END:
+Restrição:
+$$
+9 - x² + y² & >= 0 \
+x²+ y² & <= 9
+$$
+
+$D f : {(x,y) in RR^(2) space | space x^(2)+ y^(2) lt.eq 9 }$
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-30, 31).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs.map(x => calc.sqrt(9 - x*x))),
+  lq.plot(xs, xs.map(x => -calc.sqrt(9 - x*x))),
+)
+$$
+
+
+
+***** Como as variáveis estão a subtrair a constante então diferente do anterior neste o domínio é dentro do circulo
+:PROPERTIES:
+:ID:       cb_1.2.5.2.1
+:LEVEL:    5
+:END:
+
+
+**** Seja $f$ definida em $RR^2$ por $f(x,y) = ln(x-y)$
+:PROPERTIES:
+:ID:       cb_1.2.5.3
+:LEVEL:    4
+:END:
+Restrição:
+$$
+x - y & gt 0 \
+- y & gt -x \
+y & lt x
+$$
+
+$D f : {(x,y) in RR^(2) space| space y lt x }$
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-50, 51).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs),
+)
+$$
+
+
+
+**** Seja $f$ definida em $RR^2$ por $f(x,y) = frac(x y,sqrt(x^2-y^2))$
+:PROPERTIES:
+:ID:       cb_1.2.5.4
+:LEVEL:    4
+:END:
+Restrição:
+$$
+ x^(2)- y^(2) & gt 0 \
+ - y^(2) & gt- x^(2) \
+ y^(2) & lt x^(2)
+$$
+
+$D f : {(x,y) in RR^(2) space| space y^(2) lt x^(2)}$
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-50, 51).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs),
+  lq.plot(xs, xs.map(x => -x)),
+)
+$$
+
+
+
+**** Seja $f$ definida em $RR ^2$ por $f (x,y) = frac(1, sqrt(x^(2)+ y^(2)- 2 5))$
+:PROPERTIES:
+:ID:       cb_1.2.5.5
+:LEVEL:    4
+:END:
+Restrição:
+$$
+	x^2+y^2 -25 & gt 0 \
+	x^2+y^2 & gt 25
+$$
+
+$D f : {(x,y) in RR^(2) space| space x^(2)+ y^(2) gt 25 }$
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-50, 51).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs.map(x => calc.sqrt(25 - x*x))),
+  lq.plot(xs, xs.map(x => -calc.sqrt(25 - x*x))),
+)
+$$
+
+
+
+***** Valores no tracejado não pertencem
+:PROPERTIES:
+:ID:       cb_1.2.5.5.1
+:LEVEL:    5
+:END:
+
+
+**** Seja $f$ definida em $RR ^2$ por $f(x,y) = log(9-x^2-9y^2)$
+:PROPERTIES:
+:ID:       cb_1.2.5.6
+:LEVEL:    4
+:END:
+Restrição:
+$$
+& 9 - x^(2)- 9 y^(2) & gt 0 \
+& - x^(2)- 9 y^(2) & gt -9 \
+& x^(2)- 9 y^(2) & lt 9 \
+& frac(x^(2), 9) + frac(y^(2), 1) & lt 1
+$$
+
+$D f : {(x,y) in RR^(2) space| space frac(x^(2), 9) + frac(y^(2), 1) lt 1 }$
+
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#let xs = range(-30, 31).map(x => x / 10)
+#lq.diagram(
+  lq.plot(xs, xs.map(x => calc.sqrt(1 - (x*x)/9))),
+  lq.plot(xs, xs.map(x => -calc.sqrt(1 - (x*x)/9))),
+)
+$$
+
+
+
+***** Pode sair no teste
+:PROPERTIES:
+:ID:       cb_1.2.5.6.1
+:LEVEL:    5
+:LABEL:    rever
+:END:
+$f : g -> frac(x^(2), a^(2)) + frac(y^(2), b^(2)) lt 1$
+
+
+
+**** Função de Ramos
+:PROPERTIES:
+:ID:       cb_1.2.5.7
+:LEVEL:    4
+:END:
+$$
+f (x,y) = cases(frac(x + y, sqrt(x^(2)- y^(2))) & quad s e space(x,y) != (0,0),, 1 & quad s e space(x,y) = (0,0))
+$$
+
+Restrição:
+
+$x^2 + y^2 gt 0 arrow.r $ unico ponto que não pode ser é $(0,0)$ então é $R^2 without  \{0,0\}$
+
+$D f:\{(x,y) in  RR^2 without  \{(0,0)\} in  \{(0,0)\}$
+
+
+
+* Aula - 24/02/2026
+:PROPERTIES:
+:ID:       cb_2
+:LEVEL:    1
+:END:
+
+
+** Apresentação dos relatórios de grupo, após isso pequena introdução as funções  de varias variáveis
+:PROPERTIES:
+:ID:       cb_2.1
+:LEVEL:    2
+:END:
+
+
+* Aula — 03/03/2026
+:PROPERTIES:
+:ID:       cb_3
+:LEVEL:    1
+:END:
+
+
+** Distância
+:PROPERTIES:
+:ID:       cb_3.1
+:LEVEL:    2
+:END:
+
+
+*** Em $RR$:
+:PROPERTIES:
+:ID:       cb_3.1.1
+:LEVEL:    3
+:END:
+$d(p,x)=|x-p|$
+
+
+
+*** Em $RR ^2$:
+:PROPERTIES:
+:ID:       cb_3.1.2
+:LEVEL:    3
+:END:
+$sqrt((x-P)^2+(y-Q)^2)$
+
+!IMPORTANTE: tinha um gráfico no caderno, ver como inserir aqui
+
+
+
+*** Em $RR ^3$:
+:PROPERTIES:
+:ID:       cb_3.1.3
+:LEVEL:    3
+:END:
+$sqrt((x-P_1)^2+(y-P_2)^2+(z-P_3)^2)$
+
+
+
+*** Em $RR^n$:
+:PROPERTIES:
+:ID:       cb_3.1.4
+:LEVEL:    3
+:END:
+$d(P_1, P_n) = sqrt((x_1 - P_1)^2 + (x_2 - P_2)^2 + space ... space (x_n - P_n)^2 )$
+
+!IMPORTANTE: adicionar grafico
+
+
+
+** Revisões limites
+:PROPERTIES:
+:ID:       cb_3.2
+:LEVEL:    2
+:END:
+
+
+*** Propriedades dos Limites:
+:PROPERTIES:
+:ID:       cb_3.2.1
+:LEVEL:    3
+:END:
+Se
+$$
+lim_((x,y)) ->(P,Q) & f(x,y) = L 1 \ & "e" \ lim_((x,y)) ->(P,Q) & g(x,y) = L 2
+$$
+
+Soma:          $lim_((x,y)) arrow.r  (P,Q) (f+g) = "L1" + "L2"$
+
+Produto:       $lim_((x,y)) arrow.r  (P,Q) (f.g) = "L1" . "L2"$
+
+Quociente:     $lim_((x,y)) arrow.r  (P,Q) f/g = "L1"/"L2"$
+
+Com Constante: $lim_((x,y)) -> (P,Q) space  K f = K lim_((x,y)) -> (P,Q) f = K"L1"$
+
+
+
+*** Exemplo:
+:PROPERTIES:
+:ID:       cb_3.2.2
+:LEVEL:    3
+:END:
+$lim_((x,y)) arrow.r  (1,-1) frac(3x^2(y^2-1), x y^2(y+1))$
+
+
+
+**** $$
+:PROPERTIES:
+:ID:       cb_3.2.2.1
+:LEVEL:    4
+:END:
+$$
+lim_((x,y)) -> (1,-1) frac(3x^(2)(y^(2)-1), x y^(2)(y+1)) = 0/0
+$$
+$$
+lim_((x,y)) -> (1,- 1) frac(3 x^(2)(y^(2)- 1), x y^(2)(y + 1)) = frac(3 x^(2)(y - 1)(cancel(y + 1)), x y^(2)(cancel(y + 1))) = frac(3 (- 2), 1 (- 1)^(2)) = frac(- 6, 1) = - 6
+$$
+
+
+** Teste dos dois caminhos
+:PROPERTIES:
+:ID:       cb_3.3
+:LEVEL:    2
+:END:
+
+
+*** Como funciona:
+:PROPERTIES:
+:ID:       cb_3.3.1
+:LEVEL:    3
+:END:
+*Substituir o y pelo que ele equivale*
+
+*Para Retas:*
+- $y = m x$
+
+*Para Parabolas:*
+- $y = m x ^2$
+
+
+
+**** Exemplo
+:PROPERTIES:
+:ID:       cb_3.3.1.1
+:LEVEL:    4
+:END:
+$$
+	lim_((x,y)-> (0,0)) frac(x^(2)y, x^(2)+ y^(2))
+$$
+==1ºRetas:==
+$l i m_((x,y)-> (0,0)) frac(x^(2)(m x), x^(2)+ (m x)^(2)) = lim_((x,y)-> (0,0)) frac(x^(3)m, x^(2)+ m^(2)x^(2)) = lim_((x,y)-> (0,0)) frac(cancel(x^(3))m, cancel(x^(2))(1 + m^(2))) = lim_((x,y)-> (0,0)) frac(x m, 1 + m^(2)) = 0$
+
+==2ºParabolas==
+$lim_((x,y)-> (0,0)) frac(x^(2)(m x^(2)), x^(2)+ (m x^(2))^(2)) = lim_((x,y)-> (0,0)) frac(x^(4)m, x^(2)+ m^(2)x^(4)) = lim_((x,y)-> (0,0)) frac(cancel(x^(4))m, cancel(x^(2))(1 + x^(2)m^(2))) = lim_((x,y)-> (0,0)) frac(x^(2)m, 1 + x^(2)m^(2)) = 0$
+
+
+
+***** **==Limite Existe==**
+:PROPERTIES:
+:ID:       cb_3.3.1.1.1
+:LEVEL:    5
+:END:
+Porque convergem os dois para o mesmo zero.
+
+
+***** ⚠️ Diferente → não existe
+:PROPERTIES:
+:ID:       cb_3.3.1.1.2
+:LEVEL:    5
+:LABEL:    nota
+:END:
+Igual → pode existir
+
+
+* Aula — 09/03/2026
+:PROPERTIES:
+:ID:       cb_4
+:LEVEL:    1
+:END:
+
+
+** Exercício 1:
+:PROPERTIES:
+:ID:       cb_4.1
+:LEVEL:    2
+:END:
+$lim_((x,y) -> (0,0)) space frac(x^(2)y, x^(4) + y^(2))$ existe?
+
+
+
+*** Reta
+:PROPERTIES:
+:ID:       cb_4.1.1
+:LEVEL:    3
+:END:
+$$
+& lim_((x,y) ->(0,0)) space frac(x²(m x), x^(4) +(m x)²) = lim_((x,y) ->(0,0)) space frac(x^(3)m, x^(4) + m²x²) = lim_((x,y) -> (0,0)) space frac(cancel(x^(3))m, cancel(x²(x² + m²))) \
+<=> & lim_((x,y) ->(0,0)) space frac(x m, x² + m²) = lim_((x,y) ->(0,0)) space frac(0 m, 0 + m²) = lim_((x,y) ->(0,0)) space frac(0, m²) = 0
+$$
+
+
+
+*** Parabola
+:PROPERTIES:
+:ID:       cb_4.1.2
+:LEVEL:    3
+:END:
+$$
+  & op("lim", limits: #true)_((x,y) -> (0,0)) space frac(x^(2)(m x^(2)), x^(4) + (m x^(2))^(2)) = op("lim", limits: #true)_((x,y) -> (0,0)) space frac(x^(4) m, x^(4) + m^(2) x^(4)) = op("lim", limits: #true)_((x,y) -> (0,0)) space frac(x^(4) m, x^(4)(1 + m^(2))) \
+  arrow.l.r.double & op("lim", limits: #true)_((x,y) -> (0,0)) space frac(cancel(x^(4)) m, cancel(x^(4))(1 + m^(2))) = op("lim", limits: #true)_((x,y) -> (0,0)) space frac(m, 1 + m^(2))
+$$
+
+
+
+**** Depende do valor de $m$ cada valor converge para um numero diferente
+:PROPERTIES:
+:ID:       cb_4.1.2.1
+:LEVEL:    4
+:LABEL:    nota
+:END:
+
+
+*** R:
+:PROPERTIES:
+:ID:       cb_4.1.3
+:LEVEL:    3
+:END:
+Conclusão não existe limite
+
+
+
+** Exercício 2:
+:PROPERTIES:
+:ID:       cb_4.2
+:LEVEL:    2
+:END:
+Considerar a função definida por:
+$$
+  f (x,y) = cases(#math.equation(block: true, numbering: none)[
+frac(x y, 2 x^(2)+ y^(2)) & space s e(x,y) !=(0,0) \ \ 0 quad quad quad & space s e(x,y) = 0
+])
+$$
+
+
+
+*** Reta
+:PROPERTIES:
+:ID:       cb_4.2.1
+:LEVEL:    3
+:END:
+$$
+lim_((x,y) -> (0,0)) frac(x (x m), 2 x^(2)+ (m x)^(2)) = lim_((x,y) -> (0,0)) frac(x (cancel(x^(2))m), cancel(x^(2))(2 + m^(2))) = frac(m, 2 + m^(2))
+$$
+
+
+
+**** R:
+:PROPERTIES:
+:ID:       cb_4.2.1.1
+:LEVEL:    4
+:END:
+Não existe limite!
+
+
+
+** Exercício 3:
+:PROPERTIES:
+:ID:       cb_4.3
+:LEVEL:    2
+:END:
+Verifique se o limite desta função $lim_((x,y) -> (0,0)) frac(x y^(2), x^(2)+ y^(2))$ existe ou não através dos seguintes caminhos:
+reta $arrow.r  y=0$
+parabola $arrow.r   y=x^2$
+
+
+
+*** Reta
+:PROPERTIES:
+:ID:       cb_4.3.1
+:LEVEL:    3
+:END:
+$y=0$
+
+$$
+lim_((x,y) -> (0,0)) frac(x y^(2), x^(2)+ y^(2)) = lim_((x,y) -> (0,0)) frac(x 0^(2), x^(2)+ 0^(2)) = frac(0, x^(2)) = 0
+$$
+
+
+
+*** Parabola
+:PROPERTIES:
+:ID:       cb_4.3.2
+:LEVEL:    3
+:END:
+$y=x^2$
+$$
+lim_((x,y) -> (0,0)) frac(x y^(2), x^(2)+ y^(2)) = lim_((x,y) -> (0,0)) frac(x (x^(2))^(2), x^(2)+ (x^(2))^(2)) = lim_((x,y) -> (0,0)) frac(x^(5), x^(2)+ x^(4)) = lim_((x,y) -> (0,0)) frac(cancel(x^(5)), cancel(x^(2))(1 + x^(2))) = lim_((x,y) -> (0,0)) frac(cancel(x^(3)), 1 + cancel(x^(2))) = x/1 = x
+$$
+
+
+
+**** R:
+:PROPERTIES:
+:ID:       cb_4.3.2.1
+:LEVEL:    4
+:END:
+Não existe limite!
+
+
+
+** Exercício 4:
+:PROPERTIES:
+:ID:       cb_4.4
+:LEVEL:    2
+:END:
+Considerar a função $f(x,y) = frac(x^2y,x^4+y^2)$
+
+
+
+*** a)
+:PROPERTIES:
+:ID:       cb_4.4.1
+:LEVEL:    3
+:END:
+Verifique o limite quando $(x,y) arrow.r  (0,0)$ pelos caminhos específicos de $y=0$ e $y=x^3$
+
+
+
+**** Reta:
+:PROPERTIES:
+:ID:       cb_4.4.1.1
+:LEVEL:    4
+:END:
+$y=0$
+$$
+  lim_((x,y) -> (0,0)) frac(x^(2)y, x^(2)+ y^(2)) = frac(x^(2). 0, x^(2)+ 0^(2)) = frac(cancel(x^(2)), cancel(x^(4))) = frac(0, x^(2)) = 0
+$$
+
+
+
+***** Da mesmo que ao cortar se restar algo para os dois valores
+:PROPERTIES:
+:ID:       cb_4.4.1.1.1
+:LEVEL:    5
+:LABEL:    nota
+:END:
+
+
+**** Parabola:
+:PROPERTIES:
+:ID:       cb_4.4.1.2
+:LEVEL:    4
+:END:
+$y=x^3$
+$$
+lim_((x,y) -> (0,0)) frac(x^(2)y, x^(2)+ y^(2)) = frac(x^(2)x^(3), x^(2)+ (x^(3))^(2)) = frac(x^(1 0), x^(4) + x^(6)) = frac(cancel(x^(1)0), cancel(x^(4))(1 + x^(2))) = frac(x^(6), 1 + x^(2)) = 0
+$$
+
+
+
+***** Possivelmente isto esta errado primeiro no caderno ao passar para aqui vi que no caderno quando mudei de y para o x^3 tinha mudado de produto para soma pondo x^2 + x^3 com isso na operação dava x^5 mas ajustei para produto e adaptei para o x^{10} mas depois volto a me enganar e faço soma e não distributiva, por isso toda esta resolução esta mal feita no caderno deixa-se assim porque foi assim que fiz mas fica registrado como sendo erra
+:PROPERTIES:
+:ID:       cb_4.4.1.2.1
+:LEVEL:    5
+:LABEL:    nota
+:END:
+
+
+*** b)
+:PROPERTIES:
+:ID:       cb_4.4.2
+:LEVEL:    3
+:END:
+Em seguida analise o limite para as famílias gerias da curva $y=m x$ e $y=m x^2$
+
+
+
+**** Retas:
+:PROPERTIES:
+:ID:       cb_4.4.2.1
+:LEVEL:    4
+:END:
+$y=m x$
+
+$$
+lim_((x,y) -> (0,0)) frac(x^(2)(m x), x^(4)+ (m x)) = lim_((x,y) -> (0,0)) frac(x^(3), x^(4)+ m^(2)x^(2)) = lim_((x,y) -> (0,0)) frac(x^(3), x^(2)(x^(2)+ m^(2)) = lim_((x,y) -> (0,0))frac(x m, x^(2)+ m^(2))) = 0
+$$
+
+
+
+***** Depende do valor atribuído para m
+:PROPERTIES:
+:ID:       cb_4.4.2.1.1
+:LEVEL:    5
+:END:
+
+
+*** c)
+:PROPERTIES:
+:ID:       cb_4.4.3
+:LEVEL:    3
+:END:
+
+
+**** R:
+:PROPERTIES:
+:ID:       cb_4.4.3.1
+:LEVEL:    4
+:END:
+Pelo teste dos dois caminhos não existe limite
+
+
+
+* Aula - 10/03/2026
+:PROPERTIES:
+:ID:       cb_5
+:LEVEL:    1
+:END:
+
+
+** Finalização dos relatórios de grupo e apresentação dos mesmos
+:PROPERTIES:
+:ID:       cb_5.1
+:LEVEL:    2
+:END:
+
+
+* Aula - 12/03/2026
+:PROPERTIES:
+:ID:       cb_6
+:LEVEL:    1
+:END:
+
+
+** Limites Iterados
+:PROPERTIES:
+:ID:       cb_6.1
+:LEVEL:    2
+:END:
+$$
+underbrace(lim_((x,y) -> (P,Q)) f (x,y) = f (P,Q))_("limite duplo")
+$$
+
+Se $lim_((x,y) arrow.r  (P,Q)) f(x,y)$ existe então é único
+
+Se $lim_((x,y) arrow.r  (P,Q)) f(x,y) = L$ existe então também existem os ==Limites Iterados== e são iguais
+
+$$
+ lim_(x -> P) lim_(y -> Q) f (x,y) = lim_(y -> Q) lim_(x -> P) f (x,y)
+$$
+
+
+
+*** Exemplo:
+:PROPERTIES:
+:ID:       cb_6.1.1
+:LEVEL:    3
+:END:
+$$
+lim_((x,y) -> (P,Q)) frac(x - y, x + y)
+$$
+
+
+
+**** Iterado:
+:PROPERTIES:
+:ID:       cb_6.1.1.1
+:LEVEL:    4
+:END:
+$$
+  lim_(x -> 0) lim_(y -> 0) frac(x - y, x + y)
+$$
+
+
+
+***** Resolução
+:PROPERTIES:
+:ID:       cb_6.1.1.1.1
+:LEVEL:    5
+:END:
+$$
+lim_(x -> 0) underbrace(lim_(y -> 0) frac(x - y, x + y))_(lim_(y -> 0) x/x) \ \
+x/x = 1 = 1
+$$
+
+
+
+****** Da função original remove-se a parte que corresponde ao limite que esta fora do parenteces
+:PROPERTIES:
+:ID:       cb_6.1.1.1.1.1
+:LEVEL:    6
+:LABEL:    nota
+:END:
+
+
+**** Iterado:
+:PROPERTIES:
+:ID:       cb_6.1.1.2
+:LEVEL:    4
+:END:
+$$
+  lim_(y -> 0) lim_(x -> 0) frac(x - y, x + y)
+$$
+
+
+
+***** Resolução
+:PROPERTIES:
+:ID:       cb_6.1.1.2.1
+:LEVEL:    5
+:END:
+$$
+lim_(y -> 0) underbrace(lim_(x -> 0) frac(x - y, x + y))_(lim_(x -> 0) frac(- y, y)) \ \
+frac(- y, y) = - 1 = - 1
+$$
+
+
+
+***** Conclusão:
+:PROPERTIES:
+:ID:       cb_6.1.1.2.2
+:LEVEL:    5
+:END:
+$$
+    lim_(x -> 0) lim_(y -> 0) f (x,y) != lim_(y -> 0) lim_(x -> 0) f (x,y)
+$$
+
+Portanto Limite não existe
+
+
+
+** ### Exercício — Apenas pela técnica do limite iterado
+:PROPERTIES:
+:ID:       cb_6.2
+:LEVEL:    2
+:END:
+$$lim_((x,y)-> (0,0)) frac(2 x^(2) - y^(2), x^(2) + 3 y^(2))$$
+
+
+
+*** a)
+:PROPERTIES:
+:ID:       cb_6.2.1
+:LEVEL:    3
+:END:
+$lim_(x -> 0)[ lim_(y -> 0) frac(2 x^(2)- y^(2), x^(2)+ 3 y^(2)) ]$
+
+
+
+**** Resolução
+:PROPERTIES:
+:ID:       cb_6.2.1.1
+:LEVEL:    4
+:END:
+Limite interno ($y \to 0$):
+
+$$frac(2 x^(2) - 0, x^(2) + 0) = frac(2 x^(2), x^(2)) = 2$$
+
+Limite externo ($x arrow.r  0$): $lim_(x -> 0) 2 = 2$
+
+
+
+*** b)
+:PROPERTIES:
+:ID:       cb_6.2.2
+:LEVEL:    3
+:END:
+$lim_(y -> 0)[ lim_(x -> 0) frac(2 x^(2)- y^(2), x^(2)+ 3 y^(2)) ]$
+
+
+
+**** Resolução
+:PROPERTIES:
+:ID:       cb_6.2.2.1
+:LEVEL:    4
+:END:
+Limite interno ($x arrow.r  0$):
+
+$$frac(0 - y^(2), 0 + 3 y^(2)) = frac(- y^(2), 3 y^(2)) = - 1/3$$
+
+Limite externo ($y arrow.r  0$): $lim_(y -> 0) (- 1/3) = - 1/3$
+
+
+
+*** Conclusão:
+:PROPERTIES:
+:ID:       cb_6.2.3
+:LEVEL:    3
+:END:
+Não existe limite pois são diferentes
+
+
+
+** Exercício: Duas Técnicas em Simultâneo
+:PROPERTIES:
+:ID:       cb_6.3
+:LEVEL:    2
+:END:
+
+
+*** a)
+:PROPERTIES:
+:ID:       cb_6.3.1
+:LEVEL:    3
+:END:
+$lim_((x,y)-> (0,0)) frac(x^(2), x^(2)+ y^(2))$
+
+
+
+**** Limites iterados:
+:PROPERTIES:
+:ID:       cb_6.3.1.1
+:LEVEL:    4
+:END:
+$$lim_(x -> 0)[ lim_(y -> 0) frac(x^(2), x^(2)+ y^(2)) ] = lim_(x -> 0)[ frac(x^(2), x^(2)) ] = lim_(x -> 0) 1 = 1$$
+
+$$lim_(y -> 0)[ lim_(x -> 0) frac(x^(2), x^(2)+ y^(2)) ] = lim_(y -> 0)[ frac(0, y^(2)) ] = lim_(y -> 0) 0 = 0$$
+
+
+
+**** Famílias
+:PROPERTIES:
+:ID:       cb_6.3.1.2
+:LEVEL:    4
+:END:
+- Retas $y = m x$:
+
+$$frac(x^(2), x^(2) + (m x)^(2)) = frac(x^(2), x^(2)(1 + m^(2))) = frac(1, 1 + m^(2))$$
+
+Depende de $m arrow.r $ *já não é preciso fazer* $y = m x^2$.
+
+
+
+**** Conclusão:
+:PROPERTIES:
+:ID:       cb_6.3.1.3
+:LEVEL:    4
+:END:
+Não existe limite
+
+
+
+***** Neste caso ambos os métodos demonstram que não existe o limite, mas nem sempre é assim, o limite iterado não é 100% correto em verificar isso.
+:PROPERTIES:
+:ID:       cb_6.3.1.3.1
+:LEVEL:    5
+:LABEL:    nota
+:END:
+
+
+*** b)
+:PROPERTIES:
+:ID:       cb_6.3.2
+:LEVEL:    3
+:END:
+$f (x,y) = display(frac(3 x y^(2), x^(2)+ y^(2)))$
+
+
+
+**** Limites iterados:
+:PROPERTIES:
+:ID:       cb_6.3.2.1
+:LEVEL:    4
+:END:
+$$lim_(x -> 0)[ lim_(y -> 0) frac(3 x y^(2), x^(2)+ y^(2)) ] = lim_(x -> 0)[ frac(3 x dot 0, x^(2)) ] = lim_(x -> 0) 0 = 0$$
+
+$$lim_(y -> 0)[ lim_(x -> 0) frac(3 x y^(2), x^(2)+ y^(2)) ] = lim_(y -> 0)[ frac(3 y^(2), y^(2)) ] = lim_(y -> 0) 3 = 3$$
+
+
+
+**** Famílias
+:PROPERTIES:
+:ID:       cb_6.3.2.2
+:LEVEL:    4
+:END:
+- retas $y = m x$:
+
+$$frac(3 x (m x)^(2), x^(2)+ (m x)^(2)) = frac(3 m^(2)x^(3), x^(2)+ m^(2)x^(2)) = frac(3 m^(2)x^(3), x^(2)(1 + m^(2))) = frac(3 m^(2)x, 1 + m^(2)) limits(arrow.r.long)^(x -> 0) 0$$
+
+- parábolas $y = m x^2$:
+
+$$frac(3 x (m x^(2))^(2), x^(2)+ (m x^(2))^(2)) = frac(3 m^(2)x^(5), x^(2)+ m^(2)x^(4)) = frac(3 m^(2)x^(3), 1 + m^(2)x^(2)) limits(arrow.r.long)^(x -> 0) 0$$
+
+
+
+***** Possível que esteja mal pelo menos parece
+:PROPERTIES:
+:ID:       cb_6.3.2.2.1
+:LEVEL:    5
+:END:
+
+
+** Considere a função:
+:PROPERTIES:
+:ID:       cb_6.4
+:LEVEL:    2
+:END:
+$$
+f (x,y) = frac(x y, x^(2)+ y^(2)), quad (x,y) != (0,0) wide "e" wide f (0,0) = 0
+$$
+
+
+
+*** a) Calcule os limites iterados:
+:PROPERTIES:
+:ID:       cb_6.4.1
+:LEVEL:    3
+:END:
+$$
+lim_(x -> 0)[ lim_(y -> 0) frac(x y, x^(2)+ y^(2)) ] = lim_(x -> 0)[ frac(x dot 0, x^(2)+ 0) ] = lim_(x -> 0) frac(0, x^(2)) = 0
+$$
+
+
+
+*** b) Caminhos:
+:PROPERTIES:
+:ID:       cb_6.4.2
+:LEVEL:    3
+:END:
+
+
+**** Retas
+:PROPERTIES:
+:ID:       cb_6.4.2.1
+:LEVEL:    4
+:END:
+$y = m x$:
+
+$$f (x,m x) = frac(x (m x), x^(2)+ (m x)^(2)) = frac(m x^(2), x^(2)(1 + m^(2))) = frac(m, 1 + m^(2))$$
+
+Depende de $m$ → *já não é preciso fazer* $y = m x^2$.
+
+
+
+**** Parabolas
+:PROPERTIES:
+:ID:       cb_6.4.2.2
+:LEVEL:    4
+:END:
+$y = m x^2$ (calculada na mesma):
+
+$$f (x,m x^(2)) = frac(x (m x^(2)), x^(2)+ (m x^(2))^(2)) = frac(m x^(3), x^(2)+ m^(2)x^(4)) = frac(m x, 1 + m^(2)x^(2)) limits(arrow.r.long)^(x -> 0) 0$$
+
+
+
+** Derivadas Parciais
+:PROPERTIES:
+:ID:       cb_6.5
+:LEVEL:    2
+:END:
+
+
+*** Relembrando derivadas:
+:PROPERTIES:
+:ID:       cb_6.5.1
+:LEVEL:    3
+:END:
+*Recordando a derivada em AM1:* $display(frac(d f, d x))$ para $y = f(x)$ — inclinação da tangente à curva.
+
+*Funções de várias variáveis:* $z = f(x,y)$
+
+
+
+*** Introdução
+:PROPERTIES:
+:ID:       cb_6.5.2
+:LEVEL:    3
+:END:
+$g (x)= f (x,1) -> g '(x) = frac(delta f, delta x)(x,1)$
+$quad quad quad quad quad arrow.t$
+$quad quad quad quad quad "porque" y "está fixo a" 1$
+Considere uma função de duas variáveis $z=f(x,y)$ representada por uma superfície no espaço tridimensional.
+
+Se fixar o $y=c$, a uma constante, obter a curva dada por:
+$$
+g(x) = f(x,c)
+$$
+que é uma função de uma variável
+
+A derivada parcial desta função corresponde a derivada parcial de $f$ em relação a $x$, mantendo $y$ contrante.
+
+$$
+g '(x) = frac(delta f, delta x)(x,c)
+$$
+
+$$
+  frac(delta z, delta y) = frac(delta f (x,y), delta y) = f y (x,y) arrow.r.double.long "todas iguais"
+$$
+
+!IMPORTANTE: adicionar o grafico
+
+
+
+**** Parecido com limite iterado mas neste caso não e dito como sendo a 0, mesmo sendo feito a zero.
+:PROPERTIES:
+:ID:       cb_6.5.2.1
+:LEVEL:    4
+:LABEL:    nota
+:END:
+
+
+* Aula - 16/03/2026
+:PROPERTIES:
+:ID:       cb_7
+:LEVEL:    1
+:END:
+
+
+* Aula - 17/03/2026
+:PROPERTIES:
+:ID:       cb_8
+:LEVEL:    1
+:END:
+
+
+* Aula - 23/03/2026
+:PROPERTIES:
+:ID:       cb_9
+:LEVEL:    1
+:END:
+
+
+* Aula - 24/03/2026
+:PROPERTIES:
+:ID:       cb_10
+:LEVEL:    1
+:END:
+
+
+* Aula - 07/04/2026
+:PROPERTIES:
+:ID:       cb_11
+:LEVEL:    1
+:END:
+
+
+* Aula - 13/04/2026
+:PROPERTIES:
+:ID:       cb_12
+:LEVEL:    1
+:END:
+
+
+** Teste
+:PROPERTIES:
+:ID:       cb_12.1
+:LEVEL:    2
+:END:
+
+
+* Aula - 14/04/2026
+:PROPERTIES:
+:ID:       cb_13
+:LEVEL:    1
+:END:
+
+
+* Aula - 20/04/2026
+:PROPERTIES:
+:ID:       cb_14
+:LEVEL:    1
+:END:
+
+
+** Regra da Cadeia para funções de multi variáveis
+:PROPERTIES:
+:ID:       cb_14.1
+:LEVEL:    2
+:END:
+
+
+*** Seja uma função $f(x,y)$ multivariável e de duas funções $x(t)$ e $y(t)$ a regra da cadeia para múltiplas variáveis é dada por:
+:PROPERTIES:
+:ID:       cb_14.1.1
+:LEVEL:    3
+:END:
+$$
+frac(d, d t) thin f (x (t), y (t)) = frac(d f, d x) dot frac(d x, d t) + frac(d f, d y) dot frac(d y, d t)
+$$
+
+
+
+*** Exemplo:
+:PROPERTIES:
+:ID:       cb_14.1.2
+:LEVEL:    3
+:END:
+Derivada de $z$?
+$$
+& z = sin(x y) \
+& x = 3 t \
+& y = t^(2)
+$$
+
+
+
+**** continuacao
+:PROPERTIES:
+:ID:       cb_14.1.2.1
+:LEVEL:    4
+:END:
+$$
+& z = sin(x y) cases(space frac(d f, d x) = y cos(x y), space frac(d f, d y) = x cos x y) \
+& x = frac(d x, d t) = 3 \
+& y = frac(d y, d t) = 2 t
+$$
+Substituir o $x$ e $y$ em $z$ pelos valores de $x$ e $y$:
+$$
+& frac(d z, d t) = y cos(x y). 3 + x cos(x y). 2 t \
+& frac(d z, d t) = 3 t^(2)cos(3 t . t^(2)) + 3 t cos(3 t . t^(2)). 2 t \
+& frac(d z, d t) = 3 t^(2)cos(3 t^(3))t + 6 t^(2)cos(3 t^(2)) \
+& frac(d z, d t) = 9 t^(2)cos(3 t^(2))
+$$
+
+
+*** Exercício 1:
+:PROPERTIES:
+:ID:       cb_14.1.3
+:LEVEL:    3
+:END:
+$x=x²+3y²$; $x = sin t$; $y=cos t$
+
+
+
+**** calc
+:PROPERTIES:
+:ID:       cb_14.1.3.1
+:LEVEL:    4
+:END:
+$$
+& x = cos t \
+& y = sin t \ \
+& z = cases(frac(d f, d x) = 2 x, frac(d f, d y) = 6 y)
+$$
+$$
+& frac(d z, d t) = 2 x . cos t + 6 y(- sin t) \
+& frac(d z, d t) = 2 x cos t - 6 y sin t \
+& frac(d z, d t) = 2 . sin t cos t - 6 cos t sin t \
+& frac(d z, d t) = - 4 sin t cos t
+$$
+
+
+*** Derivação Implícita
+:PROPERTIES:
+:ID:       cb_14.1.4
+:LEVEL:    3
+:END:
+$$
+& y = x ² wide quad <- \
+& quad wide wide wide | space "forma explicita" \
+& y = a x + b quad <- \ \ \
+& x ² + y ² = 4 -> "form implicita"
+$$
+Permite-nos encontrar a derivada de uma equação sempre que esta esteja resolvida para $y$ mas principalmente quando isolar o $y$ é muito trabalhoso ou impossível
+
+
+
+*** Exemplo:
+:PROPERTIES:
+:ID:       cb_14.1.5
+:LEVEL:    3
+:END:
+
+
+**** $x² + y² + x y =3$
+:PROPERTIES:
+:ID:       cb_14.1.5.1
+:LEVEL:    4
+:END:
+$frac(d, d x)(x ² + y ² + x y) = 2 x + R C + R C = 0$
+$$
+& 2 x + 2 y frac(d y, d x) + y + x frac(d y, d x) = 0 \
+& 2 y frac(d y, d x) + x frac(d y, d x) = - 2 x - y \
+& frac(d y, d x)(2 y + x) = - 2 x - y \
+& #box(stroke: 0.5pt, inset: 2pt, baseline: 20%)[$ frac(d y, d x) = frac(- 2 x - y, 2 y + x) $]
+$$
+
+
+***** C.AUX
+:PROPERTIES:
+:ID:       cb_14.1.5.1.1
+:LEVEL:    5
+:END:
+Para $f=y²$
+$$
+& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \ \
+& cases(frac(d f, d x) = 0, frac(d f, d y) = 2 y) \ \
+& frac(d f, d x) = 2 y frac(d y, d x)
+$$
+Para $f=x y$
+$$
+& cases(frac(d f, d x) = y, frac(d f, d y) = x) \ \
+& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \
+& frac(d f, d x) = y + x frac(d y, d x)
+$$
+
+
+*** Exercício 2:
+:PROPERTIES:
+:ID:       cb_14.1.6
+:LEVEL:    3
+:END:
+$$
+x² + x² = 1
+$$
+
+
+
+**** $2x + R C = 0$
+:PROPERTIES:
+:ID:       cb_14.1.6.1
+:LEVEL:    4
+:END:
+Para $f=y²$
+$$
+& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \ \
+& cases(frac(d f, d x) = 0, frac(d f, d y) = 2 y) \ \
+& frac(d f, d x) = 2 x + 2 y frac(d y, d x) = 0 \
+& 2 y frac(d y, d x) = - 2 x \
+& frac(d y, d x) = - frac(2 x, 2 y) \
+& frac(d y, d x) = - x/y
+$$
+
+
+*** Exercício 3:
+:PROPERTIES:
+:ID:       cb_14.1.7
+:LEVEL:    3
+:END:
+$$
+x^3 + x y + x^3 = 0
+$$
+
+
+
+**** Para $f: x y$
+:PROPERTIES:
+:ID:       cb_14.1.7.1
+:LEVEL:    4
+:END:
+$$
+& cases(frac(d f, d x) = y, frac(d f, d y) = x) \ \
+& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) \
+& frac(d f, d x) = y . cancel(1) + x frac(d y, d x)
+$$
+Para $f: y^3$
+$$
+& cases(frac(d f, d y) = 3 y ², frac(d f, d x) = 0) \ \
+& frac(d f, d x) = cancel(frac(delta f, delta x) frac(d x, d x)) + frac(delta f, delta x) frac(d y, d x) \ \
+& 2 x + y + x frac(d y, d x) + 3 y ² frac(d y, d x) = 0 \
+&(x + 3 y ²) frac(d y, d x) = - 2 x - y \
+& frac(d y, d x) = - frac(2 x - y, x + 3 y ²)
+$$
+
+
+*** Exercício 4:
+:PROPERTIES:
+:ID:       cb_14.1.8
+:LEVEL:    3
+:END:
+$$
+x^3 + y^3 = 6x y
+$$
+
+
+
+**** $3x² + R C = R C$
+:PROPERTIES:
+:ID:       cb_14.1.8.1
+:LEVEL:    4
+:END:
+Para $f: y^3$
+$$
+& frac(d f, d x) = frac(delta f, delta x) frac(d x, d x) + frac(delta f, delta y) frac(d y, d x) \ \
+& cases(frac(d f, d y) = 3 y ², frac(d f, d x) = 0) \ \
+& frac(d f, d x) = 3 y ² frac(d y, d x)
+$$
+Para $6x y$
+$$
+& frac(d f, d x) = frac(delta f, delta x) frac(d x, d x) + frac(delta f, delta y) frac(d y, d x) \ \
+& cases(frac(d f, d x) = 6 x, frac(d f, d y) = 6 y) \ \
+& frac(d f, d x) = 6 y . 1 + 6 x frac(d y, d x) \
+& 3 x ² + 3 y ² frac(d y, d x) + 6 y = 6 x frac(d y, d x) \
+& 3 y ² frac(d y, d x) - 6 x frac(d y, d x) = - 3 x ² - 6 y \
+& frac(d y, d x)(3 y ² - 6 y) = - 3 x ² - 6 y \
+& frac(d y, d x) = frac(- 3 x ² - 6 y, 3 y ² - 6 x)
+$$
+
+
+* Aula - 21/04/2026
+:PROPERTIES:
+:ID:       cb_15
+:LEVEL:    1
+:END:
+
+
+** Logaritmos
+:PROPERTIES:
+:ID:       cb_15.1
+:LEVEL:    2
+:END:
+No calculo diferencial, diferenciação Logaritmos é um método utilizado para diferenciar funções matemáticas compostas.
+A derivada logarítmica de uma função.
+Essa técnica é realizada em casos que é fácil diferenciar o logaritmo de uma função em vez da própria função
+
+
+
+*** Relembrar
+:PROPERTIES:
+:ID:       cb_15.1.1
+:LEVEL:    3
+:END:
+$$
+f (x) = ln (x) -> f '(x) = frac((x)', x)
+$$
+
+
+
+*** Propriedades
+:PROPERTIES:
+:ID:       cb_15.1.2
+:LEVEL:    3
+:END:
+a) $ln(1) = 0$
+b) $ln_e^1 = 0$
+c) $ln (1/a) = cancel(ln (1)) - ln (a) = - ln (a)$
+d) $ln (a/b) = ln (a) - ln (b)$ se $a$ e $b gt 0$
+e) $ln(a^N) = n ln(a)$ se $a gt 0$ e $n in NN$
+f) $ln (a^(P/Q)) = P/Q ln (a)$
+g) $ln (a) = ln (a) + ln (b)$
+
+
+
+*** Exemplo 1:
+:PROPERTIES:
+:ID:       cb_15.1.3
+:LEVEL:    3
+:END:
+$$
+y=(2x^3 + 5x)^4
+$$
+
+
+
+**** 1º Adicionamos o $\ln$
+:PROPERTIES:
+:ID:       cb_15.1.3.1
+:LEVEL:    4
+:END:
+$$
+& ln(y) = ln((2 x^(3) + 5 x)^(4)) \
+& ln(y) = 4 ln(2 x^(3) + 5 x)
+$$
+
+
+**** 2º Derivamos os dois lados
+:PROPERTIES:
+:ID:       cb_15.1.3.2
+:LEVEL:    4
+:END:
+$$
+& 1/y frac(d y, d x) =(4)'ln(2 x^(3) + 5 x) + 4 ln(2 x^(3) + 5 x)' \
+& 1/y frac(d y, d x) = 4(frac((2 x^(3) + 5 x)',(2 x^(3) + 5 x)) \
+& 1/y frac(d y, d x) = 4(frac((6 x^(2) + 5)',(2 x^(3) + 5 x)) \
+& frac(d y, d x) = 4 y(frac((6 x^(2) + 5)',(2 x^(3) + 5 x)) \
+& frac(d y, d x) = 4(2 x^(3) + 5 x)(frac((6 x^(2) + 5)',(2 x^(3) + 5 x))) \
+& frac(d y, d x) = 4(2 x^(3) + 5 x)^(3)(6 x^(2) + 5)
+$$
+
+
+*** Exemplo 2:
+:PROPERTIES:
+:ID:       cb_15.1.4
+:LEVEL:    3
+:END:
+$$
+y = frac(x^(3/4)(x^(2)+ 1)^(1/2), (3 x + 2)^(5))
+$$
+
+
+
+**** calc
+:PROPERTIES:
+:ID:       cb_15.1.4.1
+:LEVEL:    4
+:END:
+$$
+& ln(y) = ln(frac(x^(3/4)(x^(2)+ 1)^(1/2),(3 x + 2)^(5))) \
+& ln(y) = ln(x^(3/4)(x^(2)+ 1)^(1/2)) - l n((3 x + 2)^(5)) \
+& ln(y) = ln(x^(3/4)) + ln(x^(2)+ 1)^(1/2)) - 5 l n((3 x + 2)) \
+& ln(y) = 3/4ln(x) + 1/2ln(x^(2)+ 1) - 5 l n(3 x + 2) \ \
+& 1/y frac(d y, d x) = 3/41/x + frac(1, cancel(2))frac(cancel(2)x, x^(2) + 1) - 5 frac(3, 3 x + 2) \
+& 1/y frac(d y, d x) = frac(3, 4 x) + frac(x, x^(2) + 1) - frac(1 5, 3 x + 2) \
+& frac(d y, d x) = y frac(3, 4 x) + frac(x, x^(2) + 1) - frac(1 5, 3 x + 2) \
+& frac(d y, d x) = frac(x^(3/4)(x^(2)+ 1)^(1/2),(3 x + 2)^(5))frac(3, 4 x) + frac(x, x^(2) + 1) - frac(1 5, 3 x + 2)
+$$
+
+
+* Aula - 27/04/2026
+:PROPERTIES:
+:ID:       cb_16
+:LEVEL:    1
+:END:
+
+
+** Extremos de Funções de varias Variáveis
+:PROPERTIES:
+:ID:       cb_16.1
+:LEVEL:    2
+:END:
+Também podemos chamar de Optimização
+
+
+
+*** Pontos Extremos
+:PROPERTIES:
+:ID:       cb_16.1.1
+:LEVEL:    3
+:END:
+Extremos Relativos que também são conhecidos como extremos locais
+
+
+
+**** Uma função $f(x,y)$ possui um máximo relativo em ponto $(x_0,y_0)$ se:
+:PROPERTIES:
+:ID:       cb_16.1.1.1
+:LEVEL:    4
+:END:
+$$
+f(x_0,y_0) gt.eq f(x,y)
+$$
+!importante gráfico, 3 dimensões onde demostrar um ponto de cada lado do máximo são menores do que o máximo, por ser em 3 dimensões fica como se fosse um chapéu de bico, e "disco" em baixo como se fosse um disco, marcar mesmo com o nome disco
+
+
+**** De forma análoga
+:PROPERTIES:
+:ID:       cb_16.1.1.2
+:LEVEL:    4
+:END:
+uma função $f(x,y)$ possui em minimo local em ponto $(x_0,y_0)$ se:
+$$
+f(x_0,y_0) lt.eq f(x,y)
+$$
+!importante gráfico, 3 dimensões onde demostrar um ponto de cada lado do minimo são maiores do que o minimo, por ser em 3 dimensões fica como se fosse um cone com vértice virado para baixo, e "disco" em baixo como se fosse um disco, marcar mesmo com o nome disco
+
+
+*** Formula 1: (condição para a existência de um extremo (extremante local))
+:PROPERTIES:
+:ID:       cb_16.1.2
+:LEVEL:    3
+:END:
+
+
+**** Primeiro Passo
+:PROPERTIES:
+:ID:       cb_16.1.2.1
+:LEVEL:    4
+:END:
+Se $z=f(x,y)$ admite um extremo para valores $x=x_0$ e $y=y_0$ então cada derivada parcial de 1º ordem de $z$ anula-se para valores das variáveis independentes $x$, $y$ ou existam.
+Assim nos pontos extremos
+$$
+(delta f) / (delta x) = 0 space   "e" space  (delta f) / (delta y) = 0
+$$
+ou existam no ponto $(x_0, y_0)$
+
+
+
+**** Segundo Passo
+:PROPERTIES:
+:ID:       cb_16.1.2.2
+:LEVEL:    4
+:END:
+Portanto as soluções desse sistema
+$$
+cases((delta f) / (delta x) = 0, (delta f) / (delta y) = 0) arrow.r "Resultado são os pontos criticos da função f"
+$$
+
+
+
+***** Outros nomes que são comum serem dados:
+:PROPERTIES:
+:ID:       cb_16.1.2.2.1
+:LEVEL:    5
+:LABEL:    nota
+:END:
+- candidatos a extremos
+- Pontos estacionário
+
+
+***** Ponto Sela
+:PROPERTIES:
+:ID:       cb_16.1.2.2.2
+:LEVEL:    5
+:END:
+Se não for um extremo local de sela(inflexão) é o ponto critico mas não é um ponto extremo
+Sabemos que:
+- se for máximo $f(x_0,y_0) gt.eq  f(x,y)$
+- se for minimo $f(x_0,y_0) lt.eq f(x,y)$
+
+Mas se for Sela:
+
+Uma função diferencial $f(x,y)$ tem um ponto de sela em um ponto critico $(x_0, y_0)$ se em todo disco aberto centrado em $(x_0,y_0)$ existem
+pontos do domínio $(x,y)$ onde $f(x_0,y_0) gt  f(x,y)$ e pontos do domínio $(x,y)$ onde $f(x_0,y_0) lt  f(x,y)$
+
+
+
+*** Exemplo 1:
+:PROPERTIES:
+:ID:       cb___new__1777410845526
+:LEVEL:    3
+:END:
+$$
+f(x,y) = y² - x²
+$$
+
+
+
+* Aula - 28/04/2026
+:PROPERTIES:
+:ID:       cb_17
+:LEVEL:    1
+:END:
+$$
+#import "@preview/lilaq:0.6.0" as lq
+#lq.diagram(
+  lq.plot(
+    range(20),
+    range(20).map(x => x*x),
+    every: 4
+  )
+)
+$$
+* Aula - 11/05/2026
+:PROPERTIES:
+:END:
+** Funcao vectorial de Duas Variaveis
+Uma funcao vectorial de duas variaveis e uma funcao da forma:
+$$
+arrow(r) : D_1 times D_2 arrow.r RR^3
+$$
+
+Onde $D_1 times D_2 subset RR^2$ e o dominio de definicao de $arrow(R)$ e $(u, v) in D_1 times D_2$ sao os parametros ou as coordenadas de superfice em coordenadas cartesianas uma funcao vectorial assuma a forma:
+
+$$
+arrow(R)(u,v) = x(u,v)arrow(i) + y(u,v)arrow(j) + z(u,v)arrow(k)
+$$
+
+!IMPORTANTE - Adicionar grafica a mostrar o que representas o i,j,k
+
+*** Exemplo
+:PROPERTIES:
+:END:
+$$
+f(u,v) = sin(u)arrow(i) + cos(v)arrow(j) + v.u.arrow(k) \
+f(u,v) = sin(u)cos(v)arrow(i) + cos(v)ln(u)arrow(j) + u.arrow(k)
+$$
+
+** Campo Vectorial
+:PROPERTIES:
+:END:
+
+No campo vectorial o operador $nabla$(nabla ou del) e um simbolo para denotar uma serie *operadores diferencias* definidos como campo escolares e vectorial.
+
+*** Gradientes, divergentes e rotacional
+:PROPERTIES:
+:END:
+
+**** Coordenadas retangular
+:PROPERTIES:
+:END:
+$$
+arrow(nabla) = i frac(delta accent(square.stroked, ?),delta x) + j frac(delta accent(square.stroked, ?),delta y) + k frac(delta accent(square.stroked,?),delta z)
+$$
+
+Definicao Simbolica
+$$
+arrow(nabla)f = frac(delta f,delta x)arrow(i) + frac(delta f,delta y)arrow(j) + frac(delta f,delta z)arrow(k) space space brace.r "gradiente!"
+$$
+Gradf(x,y,z)
+$$
+arrow(nabla)f = (frac(delta f, delta x), frac(delta f, delta y), frac(delta f, delta z))
+$$
+
+**** Exercicio
+:PROPERTIES:
+:END:
+
+
+***** 1) Seja $f(x,y) = x^2 + y^2$ calcule $arrow(nabla)f(1,1)$
+:PROPERTIES:
+:END:
+$frac(delta f, delta x) = 2x$
+
+$frac(delta f, delta y) = 2y$
+
+$arrow(nabla)f(2x,2y, *0*)$
+
+****** Prof
+:PROPERTIES:
+:END:
+1 - Passo, definir as parciais
+
+$$
+arrow(nabla)f = frac(delta f, delta x)arrow(i) +  frac(delta f, delta y)arrow(j) + frac(delta f, delta z)arrow(k) \
+arrow(nabla)f = 2x arrow(i) + 2y arrow(j)
+$$
+
+2 - Substituir variaveis
+$$
+arrow(nabla)f(1,1) = (2.1) arrow(i) + (2.1) arrow(j) \
+arrow(nabla)f(1,1) = 2arrow(i) + 2arrow(j)
+$$
+
+***** 2) Calcule o gradiente do campo escalar dado por:
+:PROPERTIES:
+:END:
+$$
+f(x,y,z) = x y + z
+$$
+
+$$
+frac(delta f, delta x) = y space frac(delta f, delta y) = x space frac(delta f, delta z) = 1 \
+arrow(nabla)f(x,y,z) = (y,x,1) \
+arrow(nabla)f(x,y,z) = y i + x j + 1k
+$$
+
+**** Divergentes
+:PROPERTIES:
+:END:
+$$
+arrow(nabla)F = frac(delta F_1, delta x) + frac(delta F_2, delta y) + frac(delta F_3, delta z)
+$$
+
+Divergentes mede a dispersao ou a divergencia dos vetores do campo em um determinado ponto $F_1 = "1 funcao"$, $F_2 = "2 funcao"$, $F_3 = "3 funcao"$
+
+***** Nota
+:PROPERTIES:
+:END:
+Identificar na funcao quem e a primeira funcao, segunda e terceira.
+Primeira funcao deriva-se relativamente a $x$
+Segunda funcao deriva-se relativamente a $y$
+Terceira funcao derica-se relativamente a $z$
+
+**** Exercicio
+:PROPERTIES:
+:END:
+
+***** 1) Calcule o divergente do campo dado por: $arrow(F) = (y z + x)arrow(i) + z^2 arrow(j) + z^3 arrow(k)
+:PROPERTIES:
+:END:
+$$
+frac(delta F_1, delta x) = 1 \
+frac(delta F_2, delta y) = 0 \
+frac(delta F_3, delta z) = 3 z^2
+$$
+$$
+arrow(nabla)F = 1 + 0 + 3z^2 \
+arrow(nabla)F = 1 + 3z^2
+$$
+
+**** Rotacional
+:PROPERTIES:
+:END:
+E um operador que calcula, por uma superfice infinitensinal o quanto os valores de um campo vectorial se afastou ou se aproximou do vetor normal da superfice.
+
+O Rotacional de um campo vectorial e tambem um campo vectorial.
+
+O Rotacional pode ser representado pelo seguinte determinante
+
+$$
+arrow(nabla) times arrow(F) = & mat(
+delim: "|",
+  arrow(i), space , arrow(j), space, arrow(k);
+  space, dots.down, space, space ,space;
+  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+space, dots.down, space, dots.down,space;
+  F_1, space, F_2,space, F_3;
+) space space "Aplicar formula de sarrus!" \
+& mat(
+delim: "|",
+space, dots.down, space, dots.down,space;
+  arrow(i), space , arrow(j), space, arrow(k);
+  space, space, space, dots.down ,space;
+  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+) space space frac(delta F_3, delta y)arrow(i) + frac(delta F_2, delta x)arrow(k) + frac(delta F_1, delta z)arrow(j) - frac(delta F_1, delta y)arrow(k) - frac(delta F_2, delta z)arrow(i) - frac(delta F_3, delta x)arrow(j)
+$$
+$$
+arrow(nabla) times arrow(F) = (frac(delta F_3, delta y) - frac(delta F_2, delta z)) arrow(i) + (frac(delta F_1, delta z) - frac(delta F_3, delta x)) arrow(j) + (frac(delta F_2, delta x) - frac(delta F_1, delta y)) arrow(k)
+$$
+
+**** Exercicio
+:PROPERTIES:
+:END:
+
+***** 1) Calcule o Rotacional do campo vetorial dado por: $arrow(F) = (y z + z) arrow(i) + z arrow(j) + z^3 arrow(k)$
+:PROPERTIES:
+:END:
+$$
+arrow(nabla) times arrow(F) = & mat(
+delim: "|",
+  arrow(i), space , arrow(j), space, arrow(k);
+  space, dots.down, space, space ,space;
+  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+space, dots.down, space, dots.down,space;
+  (y z + x), space, z,space, z^3;
+) \
+& mat(
+delim: "|",
+space, dots.down, space, dots.down,space;
+  arrow(i), space , arrow(j), space, arrow(k);
+  space, space, space, dots.down ,space;
+  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+ (y z + x), space, z,space, z^3;
+)
+$$
+$$
+& 0 arrow(i) + 0 arrow(k) + y arrow(j) - z arrow(k) - 1 arrow(i) - 0 arrow(j) \
+& (-1, y, -z)
+$$
