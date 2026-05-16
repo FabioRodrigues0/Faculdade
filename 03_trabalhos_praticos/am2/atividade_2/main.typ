@@ -3,8 +3,8 @@
 #show: relatorio.with(
   titulo:      "atividade_1",
   subtitulo:   "",                      // apagar se não usar
-  autores:     ("Fábio Rodrigues"),
-  numeros:     ("000000",),             // nº de aluno por autor
+  autores:     ("Fábio Rodrigues", "Rodrigo Ribeiro", "Vasco Almeida"),
+  numeros:     ("2025111557", "2025106001", "2025104897"),             // nº de aluno por autor
   disciplina:  "Disciplina",
   orientador:  "",            // apagar se não tiver orientador
   data:        "Maio de 2026",
