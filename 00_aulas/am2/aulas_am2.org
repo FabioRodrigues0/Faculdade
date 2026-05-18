@@ -267,12 +267,16 @@ $$
 $D f : {(x,y) in RR^(2) space| space x^(2)+ y^(2) >= 9 }$
 
 
-```desmos-graph
-left=-5; right=5
-top=5; bottom=-5
----
-x^2 + y^2 \geq 9
-```
+#+begin_src typst
+#canvas({
+  domain-circle(
+    radius: 3,
+    inside: false,
+    strict: false,
+    label: [$x^2 + y^2 >= 9$],
+  )
+})
+#+end_src
 
 
 
@@ -296,12 +300,16 @@ $$
 
 $D f : {(x,y) in RR^(2) space | space x^(2)+ y^(2) lt.eq 9 }$
 
-```desmos-graph
-left=-5; right=5
-top=5; bottom=-5
----
-x^2 + y^2 \leq 9
-```
+#+begin_src typst
+#canvas({
+  domain-circle(
+    radius: 3,
+    inside: true,
+    strict: false,
+    label: [$x^2 + y^2 <= 9$],
+  )
+})
+#+end_src
 
 
 
@@ -326,12 +334,11 @@ $$
 
 $D f : {(x,y) in RR^(2) space| space y lt x }$
 
-```desmos-graph
-left=-5; right=5
-top=5; bottom=-5
----
-\log(x-y) \gt 0
-```
+#+begin_src typst
+#canvas({
+  domain-half-plane-y-lt-x()
+})
+#+end_src
 
 
 
@@ -349,12 +356,11 @@ $$
 
 $D f : {(x,y) in RR^(2) space| space y^(2) lt x^(2)}$
 
-```desmos-graph
-left=-5; right=5
-top=5; bottom=-5
----
-x^2-y^2 \gt 0
-```
+#+begin_src typst
+#canvas({
+  domain-between-diagonals()
+})
+#+end_src
 
 
 
@@ -371,12 +377,20 @@ $$
 
 $D f : {(x,y) in RR^(2) space| space x^(2)+ y^(2) gt 25 }$
 
-```desmos-graph
-left=-10; right=10
-top=10; bottom=-10
----
-x^2+y^2 \gt 25
-```
+#+begin_src typst
+#canvas({
+  domain-circle(
+    radius: 5,
+    inside: false,
+    strict: true,
+    x-min: -8,
+    x-max: 8,
+    y-min: -8,
+    y-max: 8,
+    label: [$x^2 + y^2 > 25$],
+  )
+})
+#+end_src
 
 
 
@@ -402,12 +416,20 @@ $$
 
 $D f : {(x,y) in RR^(2) space| space frac(x^(2), 9) + frac(y^(2), 1) lt 1 }$
 
-```desmos-graph
-left=-10; right=10
-top=10; bottom=-10
----
-\frac{x^2}{9} +\frac{y^2}{1} \lt 1
-```
+#+begin_src typst
+#canvas({
+  domain-ellipse(
+    a: 3,
+    b: 1,
+    inside: true,
+    strict: true,
+    x-min: -5,
+    x-max: 5,
+    y-min: -3,
+    y-max: 3,
+  )
+})
+#+end_src
 
 
 
@@ -542,7 +564,7 @@ $lim_((x,y)) arrow.r  (1,-1) frac(3x^2(y^2-1), x y^2(y+1))$
 
 
 
-**** $$
+**** Resolucao
 :PROPERTIES:
 :ID:       cb_3.2.2.1
 :LEVEL:    4
@@ -967,7 +989,7 @@ Portanto Limite não existe
 
 
 
-** ### Exercício — Apenas pela técnica do limite iterado
+** Exercício — Apenas pela técnica do limite iterado
 :PROPERTIES:
 :ID:       cb_6.2
 :LEVEL:    2
@@ -1204,7 +1226,7 @@ $$f (x,m x^(2)) = frac(x (m x^(2)), x^(2)+ (m x^(2))^(2)) = frac(m x^(3), x^(2)+
 :ID:       cb_6.5.2
 :LEVEL:    3
 :END:
-$g (x)= f (x,1) -> g '(x) = frac(delta f, delta x)(x,1)$
+$g (x)= f (x,1) -> g '(x) = frac(partial f, partial x)(x,1)$
 $quad quad quad quad quad arrow.t$
 $quad quad quad quad quad "porque" y "está fixo a" 1$
 Considere uma função de duas variáveis $z=f(x,y)$ representada por uma superfície no espaço tridimensional.
@@ -1218,11 +1240,11 @@ que é uma função de uma variável
 A derivada parcial desta função corresponde a derivada parcial de $f$ em relação a $x$, mantendo $y$ contrante.
 
 $$
-g '(x) = frac(delta f, delta x)(x,c)
+g '(x) = frac(partial f, partial x)(x,c)
 $$
 
 $$
-  frac(delta z, delta y) = frac(delta f (x,y), delta y) = f y (x,y) arrow.r.double.long "todas iguais"
+  frac(partial z, partial y) = frac(partial f (x,y), partial y) = f y (x,y) arrow.r.double.long "todas iguais"
 $$
 
 !IMPORTANTE: adicionar o grafico
@@ -1244,12 +1266,236 @@ $$
 :END:
 
 
-* Aula - 17/03/2026
+
+** Considere a funcao
+:PROPERTIES:
+:END:
+$f(x,y) = (x y)/(x^2 + y^2) space (x, space y) eq.not (0, 0)$ e defina $f(0,0) = 0$
+
+*** a) Calcule os limites iterados
+:PROPERTIES:
+:END:
+$$
+lim_(x arrow.r 0) [lim_(y arrow.r 0) y/y^2] = lim_(y arrow 0) cancel(y)/cancel(y)^2 = 1/y = 0
+$$
+
+*** b)
+:PROPERTIES:
+:END:
+$y=m x$
+
+$$
+f(x,y) = (x(m x))/(x^2 + (m x)^2) = (cancel(y^2) m)/(cancel(x^2)(1 + m^2)) = m/(1 +m^2)
+$$
+
+$y = m x^2$
+
+$$
+f(x,y) = (x m x^2)/(x^2 + (m x^2)^2) = (x^3 m)/(x^2 + m^2 x^4) =(cancel(x^3) m)/(cancel(x^2)(1 + m^2 x^2)) = (m x)/(1 + m^2 x^2)
+$$
+
+** Derivadas Parciais
+:PROPERTIES:
+:END:
+Lembrando derivada
+
+!NOTA: duvida se era d ou $partial$ aqui
+$(d f)/(d x) arrow.r$ !IMPORTANTE GRAFICO
+
+$y = f(x)$
+
+
+
+
+*** Funcoes de varias derivadas
+:PROPERTIES:
+:END:* Aula - 17/03/2026
 :PROPERTIES:
 :ID:       cb_8
 :LEVEL:    1
 :END:
 
+$z = f(x, y)$
+
+$$
+g(x) = f(x,1) arrow.r g'(x) = (partial f)/(partial x)(x,1)
+$$
+
+*De maneira geral*
+
+Considere um funcao de duas variaveis $z=f(x,y)$ representada por uma superfice no espaco trimencional
+
+Se fixar o $y=c$ obter a curva dada por:
+
+$$
+g(x) = f(x,c)
+$$
+
+A derivada parcial desta funcao corresponde a derivada parcial de $f$ em relacao a $x$, mantendo $y$ como constante.
+
+$$
+g'(x) = (partial f)/(partial x) (x, c)
+$$
+$$
+#rect(stroke: green, inset: 10pt, [$(partial z)/(partial y) = (partial f(x,y))/(partial y) = f y (x,y)$]) arrow.r "todas iguais"
+$$
+!IMPORTANTE GRAFICO
+
+$tan alpha = (partial f)/(partial x) (x_0, y_0)$
+
+$T(n,p)$
+
+n = Tamanho do input
+p = Numero de threads
+
+$$
+(partial T)/(partial n) quad quad quad (partial T)/(partial P)
+$$
+*Inteligencia Aritificial*
+
+função em $J(w_1, w_2) arrow.r w_1$ e $w_2$ sao parametros no modelo.
+
+$$
+(partial J)/(partial w_1) quad quad quad (partial J)/(partial w_2)
+$$
+
+*Computacao Grafica*
+
+A derivadas $(partial F)/(partial x)$ e $(partial F)/(partial y)$ representa a inclinacao da superfície em cada direcao
+
+
+** Exercicio:
+:PROPERTIES:
+:END:
+
+a) Considere a funcao $f(x,y) = 2x y + 4y$
+
+Calcule as derivadas parciais:
+
+$$
+(partial F)/(partial x) = 2y
+$$
+
+$$
+(partial F)/(partial y) = 2x + 4
+$$
+
+C.AUX
+$(a b)' = a'b + b'a$
+
+b) Considere a funcao $f(x,y) = x^2 - 2x y + 3y^3$
+   Calcule as derivadas no ponto $(1,1)$
+
+$$
+(partial F)/(partial x) = 2x - 2y arrow.r (partial F)/(partial x)(1,1) = 0
+$$
+
+$$
+(partial F)/(partial y) = 2x + 9x^2 arrow.r (partial F)/(partial x)(1,1) = -2 + 9 = 7
+$$
+
+
+** Lembrando funcao Logaritma(derivada)
+:PROPERTIES:
+:END:
+
+$(ln)' = g'/g$
+
+$f(x) = ln x = x'/x = 1/x$
+
+*** Exercicio 3
+:PROPERTIES:
+:END:
+
+a) Considere a $z = x^2 ln(1 + x^2 + y^2)$ em funcao de $x$ em seguida em funcao a $y$
+
+$$
+& (partial F)/(partial x) = 2x (2x + 2y)/(1 + x^2 + y^2) \
+& (partial F)/(partial x) = (x^2)' ln(1 + x^2 + y^2) + (x^2)(ln(1 + x^2 + y^2))' \
+& (partial F)/(partial x) = 2x ln(1 + x^2 + y^2) + x^2 ((1 + x^2 + y^2)')/(1 + x^2 + y^2) \
+& (partial F)/(partial x) = 2x ln(1 + x^2 + y^2) + x^2 (2x)/(1 + x^2 + y^2)
+$$
+
+$$
+& (partial F)/(partial y) = cancel(2x) ln(1 + x^2 + y^2) (x^2)(ln(1 + x^2 + y^2))' \
+& (partial F)/(partial y) = x^2 (((1 + x^2 + y^2)')/(1 + x^2 + y^2)) \
+& (partial F)/(partial y) = x^2 (2y)/(1 + x^2 + y^2) \
+& (partial F)/(partial y) = (2x^2 y)/(1 + x^2 + y^2)
+$$
+
+
+*** Exercicio 4
+:PROPERTIES:
+:END:
+
+Considere uma funcao que representa o consumo de memoria de um programa $mu (n, t)$ onde $n$ e o tamanho do input e $t$ numero de tarefas executadas em paralelo.
+
+Explique o significado das seguintes derivadas
+
+$$
+(partial m)/(partial n) quad "e" quad (partial m)/(partial t)
+$$
+
+
+
+*** Definicao
+:PROPERTIES:
+:END:
+
+- Nem sempre as funcoes tem derivadas parciais em pontos definidos.
+- As vezes encontramos derivadas parciais em pontos nao definidos.
+- Desta maneira para funcoes na qual a derivada nao e continua utilizarmos a definicao de limite para calcular estas derivadas parciais.
+- Para derivar uma funcao em um ponto que nao pertence ao dominio dela temos que aplicar o limite da seguinte forma:
+
+$$
+(partial F)/(partial x) = (x_0, #emph(text(red)[
+  $y_0$
+])) = lim_(x arrow.r x_0) (f(x, #emph(text(red)[
+  $y_0$
+])) - f(x_0, #emph(text(red)[
+  $y_0$
+])))/(x - x_0)
+$$
+Derivada em funcao a $x$ o $y$ nao varia entao fica $y=y_0$
+
+$$
+(partial F)/(partial y) = (#emph(text(red)[
+  $x_0$
+]), y_0) = lim_(y arrow.r y_0) (f(#emph(text(red)[
+  $x_0$
+]), y) - f(#emph(text(red)[
+  $x_0$
+]), y_0))/(y - y_0)
+$$
+
+Derivada em relacao a $y$, o $x$ nao varia entao fica $x=x_0$
+
+
+
+*** Exemplo
+:PROPERTIES:
+:END:
+
+$$
+f(x, y) = cases((x^3 - y^2)/(x^2 + y^2) quad quad & "se" (x, y) eq.not (0,0),
+0 quad quad & "se" (x,y) = (0,0))
+$$
+
+
+**** Info
+:PROPERTIES:
+:END:
+
+Para $(x,y) eq.not (0,0)$
+
+$$
+(partial F)/(partial x) arrow.r & "Aplicar Regras de derivacao" \
+& "quociente" a/b = (a'b - a b')/b^2
+$$
+
+Para $(x,y) = (0,0)$
+
+Definicao de limite
 
 * Aula - 23/03/2026
 :PROPERTIES:
@@ -1421,14 +1667,14 @@ $$
 :END:
 Para $f=y²$
 $$
-& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \ \
+& frac(d f, d x) = frac(partial f, partial x) underbrace(frac(d x, d x))_(1) + frac(partial f, partial x) frac(d y, d x) \ \
 & cases(frac(d f, d x) = 0, frac(d f, d y) = 2 y) \ \
 & frac(d f, d x) = 2 y frac(d y, d x)
 $$
 Para $f=x y$
 $$
 & cases(frac(d f, d x) = y, frac(d f, d y) = x) \ \
-& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \
+& frac(d f, d x) = frac(partial f, partial x) underbrace(frac(d x, d x))_(1) + frac(partial f, partial x) frac(d y, d x) \
 & frac(d f, d x) = y + x frac(d y, d x)
 $$
 
@@ -1451,7 +1697,7 @@ $$
 :END:
 Para $f=y²$
 $$
-& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) frac(d y, d x) \ \
+& frac(d f, d x) = frac(partial f, partial x) underbrace(frac(d x, d x))_(1) + frac(partial f, partial x) frac(d y, d x) \ \
 & cases(frac(d f, d x) = 0, frac(d f, d y) = 2 y) \ \
 & frac(d f, d x) = 2 x + 2 y frac(d y, d x) = 0 \
 & 2 y frac(d y, d x) = - 2 x \
@@ -1478,13 +1724,13 @@ $$
 :END:
 $$
 & cases(frac(d f, d x) = y, frac(d f, d y) = x) \ \
-& frac(d f, d x) = frac(delta f, delta x) underbrace(frac(d x, d x))_(1) + frac(delta f, delta x) \
+& frac(d f, d x) = frac(partial f, partial x) underbrace(frac(d x, d x))_(1) + frac(partial f, partial x) \
 & frac(d f, d x) = y . cancel(1) + x frac(d y, d x)
 $$
 Para $f: y^3$
 $$
 & cases(frac(d f, d y) = 3 y ², frac(d f, d x) = 0) \ \
-& frac(d f, d x) = cancel(frac(delta f, delta x) frac(d x, d x)) + frac(delta f, delta x) frac(d y, d x) \ \
+& frac(d f, d x) = cancel(frac(partial f, partial x) frac(d x, d x)) + frac(partial f, partial x) frac(d y, d x) \ \
 & 2 x + y + x frac(d y, d x) + 3 y ² frac(d y, d x) = 0 \
 &(x + 3 y ²) frac(d y, d x) = - 2 x - y \
 & frac(d y, d x) = - frac(2 x - y, x + 3 y ²)
@@ -1509,13 +1755,13 @@ $$
 :END:
 Para $f: y^3$
 $$
-& frac(d f, d x) = frac(delta f, delta x) frac(d x, d x) + frac(delta f, delta y) frac(d y, d x) \ \
+& frac(d f, d x) = frac(partial f, partial x) frac(d x, d x) + frac(partial f, partial y) frac(d y, d x) \ \
 & cases(frac(d f, d y) = 3 y ², frac(d f, d x) = 0) \ \
 & frac(d f, d x) = 3 y ² frac(d y, d x)
 $$
 Para $6x y$
 $$
-& frac(d f, d x) = frac(delta f, delta x) frac(d x, d x) + frac(delta f, delta y) frac(d y, d x) \ \
+& frac(d f, d x) = frac(partial f, partial x) frac(d x, d x) + frac(partial f, partial y) frac(d y, d x) \ \
 & cases(frac(d f, d x) = 6 x, frac(d f, d y) = 6 y) \ \
 & frac(d f, d x) = 6 y . 1 + 6 x frac(d y, d x) \
 & 3 x ² + 3 y ² frac(d y, d x) + 6 y = 6 x frac(d y, d x) \
@@ -1697,7 +1943,7 @@ $$
 Se $z=f(x,y)$ admite um extremo para valores $x=x_0$ e $y=y_0$ então cada derivada parcial de 1º ordem de $z$ anula-se para valores das variáveis independentes $x$, $y$ ou existam.
 Assim nos pontos extremos
 $$
-(delta f) / (delta x) = 0 space   "e" space  (delta f) / (delta y) = 0
+(partial f) / (partial x) = 0 space   "e" space  (partial f) / (partial y) = 0
 $$
 ou existam no ponto $(x_0, y_0)$
 
@@ -1710,7 +1956,7 @@ ou existam no ponto $(x_0, y_0)$
 :END:
 Portanto as soluções desse sistema
 $$
-cases((delta f) / (delta x) = 0, (delta f) / (delta y) = 0) arrow.r "Resultado são os pontos criticos da função f"
+cases((partial f) / (partial x) = 0, (partial f) / (partial y) = 0) arrow.r "Resultado são os pontos criticos da função f"
 $$
 
 
@@ -1758,32 +2004,6 @@ $$
 :ID:       cb_17
 :LEVEL:    1
 :END:
-#+begin_src python :results file :file meugrafico.png :exports results
-import numpy as np
-import matplotlib.pyplot as plt
-
-xmin, xmax, ymin, ymax = -5, 5, -5, 5
-nx, ny = 800, 800
-
-x = np.linspace(xmin, xmax, nx)
-y = np.linspace(ymin, ymax, ny)
-X, Y = np.meshgrid(x, y)
-função implícita f(x,y) = 0
-
-F = X2 + Y2 - 9  # exemplo: círculo raio 3
-
-plt.figure(figsize=(6,6), dpi=150)
-cs = plt.contour(X, Y, F, levels=[0], colors='C0')
-plt.gca().set_aspect('equal', 'box')
-plt.xlim(xmin, xmax)
-plt.ylim(ymin, ymax)
-plt.xlabel('x')
-plt.ylabel('y')
-plt.title(r'$x^2 + y^2 - 9 = 0$')
-plt.grid(True)
-plt.savefig("meugrafico.png", bbox_inches='tight')
-plt.close()
-#+end_src
 
 * Aula - 11/05/2026
 :PROPERTIES:
@@ -1824,16 +2044,16 @@ No campo vectorial o operador $nabla$(nabla ou del) e um simbolo para denotar um
 :PROPERTIES:
 :END:
 $$
-arrow(nabla) = i frac(delta accent(square.stroked, ?),delta x) + j frac(delta accent(square.stroked, ?),delta y) + k frac(delta accent(square.stroked,?),delta z)
+arrow(nabla) = i frac(partial accent(square.stroked, ?),partial x) + j frac(partial accent(square.stroked, ?),partial y) + k frac(partial accent(square.stroked,?),partial z)
 $$
 
 Definicao Simbolica
 $$
-arrow(nabla)f = frac(delta f,delta x)arrow(i) + frac(delta f,delta y)arrow(j) + frac(delta f,delta z)arrow(k) space space brace.r "gradiente!"
+arrow(nabla)f = frac(partial f,partial x)arrow(i) + frac(partial f,partial y)arrow(j) + frac(partial f,partial z)arrow(k) space space brace.r "gradiente!"
 $$
 Gradf(x,y,z)
 $$
-arrow(nabla)f = (frac(delta f, delta x), frac(delta f, delta y), frac(delta f, delta z))
+arrow(nabla)f = (frac(partial f, partial x), frac(partial f, partial y), frac(partial f, partial z))
 $$
 
 **** Exercicio
@@ -1844,9 +2064,9 @@ $$
 ***** 1) Seja $f(x,y) = x^2 + y^2$ calcule $arrow(nabla)f(1,1)$
 :PROPERTIES:
 :END:
-$frac(delta f, delta x) = 2x$
+$frac(partial f, partial x) = 2x$
 
-$frac(delta f, delta y) = 2y$
+$frac(partial f, partial y) = 2y$
 
 $arrow(nabla)f(2x,2y, *0*)$
 
@@ -1856,7 +2076,7 @@ $arrow(nabla)f(2x,2y, *0*)$
 1 - Passo, definir as parciais
 
 $$
-arrow(nabla)f = frac(delta f, delta x)arrow(i) +  frac(delta f, delta y)arrow(j) + frac(delta f, delta z)arrow(k) \
+arrow(nabla)f = frac(partial f, partial x)arrow(i) +  frac(partial f, partial y)arrow(j) + frac(partial f, partial z)arrow(k) \
 arrow(nabla)f = 2x arrow(i) + 2y arrow(j)
 $$
 
@@ -1874,7 +2094,7 @@ f(x,y,z) = x y + z
 $$
 
 $$
-frac(delta f, delta x) = y space frac(delta f, delta y) = x space frac(delta f, delta z) = 1 \
+frac(partial f, partial x) = y space frac(partial f, partial y) = x space frac(partial f, partial z) = 1 \
 arrow(nabla)f(x,y,z) = (y,x,1) \
 arrow(nabla)f(x,y,z) = y i + x j + 1k
 $$
@@ -1883,7 +2103,7 @@ $$
 :PROPERTIES:
 :END:
 $$
-arrow(nabla)F = frac(delta F_1, delta x) + frac(delta F_2, delta y) + frac(delta F_3, delta z)
+arrow(nabla)F = frac(partial F_1, partial x) + frac(partial F_2, partial y) + frac(partial F_3, partial z)
 $$
 
 Divergentes mede a dispersao ou a divergencia dos vetores do campo em um determinado ponto $F_1 = "1 funcao"$, $F_2 = "2 funcao"$, $F_3 = "3 funcao"$
@@ -1904,9 +2124,9 @@ Terceira funcao derica-se relativamente a $z$
 :PROPERTIES:
 :END:
 $$
-frac(delta F_1, delta x) = 1 \
-frac(delta F_2, delta y) = 0 \
-frac(delta F_3, delta z) = 3 z^2
+frac(partial F_1, partial x) = 1 \
+frac(partial F_2, partial y) = 0 \
+frac(partial F_3, partial z) = 3 z^2
 $$
 $$
 arrow(nabla)F = 1 + 0 + 3z^2 \
@@ -1927,7 +2147,7 @@ arrow(nabla) times arrow(F) = & mat(
 delim: "|",
   arrow(i), space , arrow(j), space, arrow(k);
   space, dots.down, space, space ,space;
-  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+  frac(partial, partial x), space, frac(partial, partial y), space, frac(partial,partial z);
 space, dots.down, space, dots.down,space;
   F_1, space, F_2,space, F_3;
 ) space space "Aplicar formula de sarrus!" \
@@ -1936,11 +2156,11 @@ delim: "|",
 space, dots.down, space, dots.down,space;
   arrow(i), space , arrow(j), space, arrow(k);
   space, space, space, dots.down ,space;
-  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
-) space space frac(delta F_3, delta y)arrow(i) + frac(delta F_2, delta x)arrow(k) + frac(delta F_1, delta z)arrow(j) - frac(delta F_1, delta y)arrow(k) - frac(delta F_2, delta z)arrow(i) - frac(delta F_3, delta x)arrow(j)
+  frac(partial, partial x), space, frac(partial, partial y), space, frac(partial,partial z);
+) space space frac(partial F_3, partial y)arrow(i) + frac(partial F_2, partial x)arrow(k) + frac(partial F_1, partial z)arrow(j) - frac(partial F_1, partial y)arrow(k) - frac(partial F_2, partial z)arrow(i) - frac(partial F_3, partial x)arrow(j)
 $$
 $$
-arrow(nabla) times arrow(F) = (frac(delta F_3, delta y) - frac(delta F_2, delta z)) arrow(i) + (frac(delta F_1, delta z) - frac(delta F_3, delta x)) arrow(j) + (frac(delta F_2, delta x) - frac(delta F_1, delta y)) arrow(k)
+arrow(nabla) times arrow(F) = (frac(partial F_3, partial y) - frac(partial F_2, partial z)) arrow(i) + (frac(partial F_1, partial z) - frac(partial F_3, partial x)) arrow(j) + (frac(partial F_2, partial x) - frac(partial F_1, partial y)) arrow(k)
 $$
 
 **** Exercicio
@@ -1955,7 +2175,7 @@ arrow(nabla) times arrow(F) = & mat(
 delim: "|",
   arrow(i), space , arrow(j), space, arrow(k);
   space, dots.down, space, space ,space;
-  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+  frac(partial, partial x), space, frac(partial, partial y), space, frac(partial,partial z);
 space, dots.down, space, dots.down,space;
   (y z + x), space, z,space, z^3;
 ) \
@@ -1964,10 +2184,11 @@ delim: "|",
 space, dots.down, space, dots.down,space;
   arrow(i), space , arrow(j), space, arrow(k);
   space, space, space, dots.down ,space;
-  frac(delta, delta x), space, frac(delta, delta y), space, frac(delta,delta z);
+  frac(partial, partial x), space, frac(partial, partial y), space, frac(partial,partial z);
  (y z + x), space, z,space, z^3;
 )
 $$
+
 $$
 & 0 arrow(i) + 0 arrow(k) + y arrow(j) - z arrow(k) - 1 arrow(i) - 0 arrow(j) \
 & (-1, y, -z)
@@ -1984,7 +2205,7 @@ $$
 Operador Laplaciano de 2 ordem e um escalar definido como divergente deum campo gradiente.
 
 $$
-arrow(nabla) = arrow(nabla) dot arrow(nabla)f = frac(delta^2 F, delta x^2) + frac(delta^2 F, delta y^2)+frac(delta^2 F, delta z^2)
+arrow(nabla) = arrow(nabla) dot arrow(nabla)f = frac(partial^2 F, partial x^2) + frac(partial^2 F, partial y^2)+frac(partial^2 F, partial z^2)
 $$
 
 *** Exemplo
