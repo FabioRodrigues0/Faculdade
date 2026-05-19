@@ -2218,3 +2218,82 @@ $$
 \ \
 & arrow(nabla)^2f = 1 + 1 + 1 = 3
 $$
+
+* Aula - 18/05/2026
+:PROPERTIES:
+:END:
+
+
+
+** Integral Simples
+:PROPERTIES:
+:END:
+
+Na integral simples $integral_a^b f(x) d x$ aproximamos a area sob a curva atraz da soma de pequenos retangulos $sum f(x) Delta x$
+
+!IMPORTANTE GRAFICO
+
+Quanto menor for a $Delta x$ melhor sera a aproximacao
+
+** Integral duplas
+:PROPERTIES:
+:END:
+
+A integral duplas surgem da mesma ideia da integral simples, mas agora aproximamos volumes utilizando pequenos prismas sobre uma regiao do plano:
+
+$$
+Delta A = Delta x Delta y
+$$
+
+e somamos os valores da funcao em cada pequeno elemento da regiao.
+
+Inicialmente divimos a regiao retangular em pequenos sub-retangulos $R i j$ obitdos pelas sub-divisoes dos eixos $x x$ e $y y$
+
+!importan grafico
+
+Cada elemento possui dimensoes $Delta x$ e $Delta y$ e a area $Delta A i j = Delta x i Delta y i$
+
+Mesmo quando a regiao $B$ possui forma Retangular, podemos sub-dividir em pequenos elementos de area
+
+!IMPORTANT GRAFICO
+
+A ideia da integral dupla consiste em aproximar a regiao atravez de pequenas sub-divisoes e somar as contribuicoes das funcoes em cada elemento.
+*** Definicao
+:PROPERTIES:
+:END:
+
+Seja $f(x,y)$ em funcao definida no conjunto limitado $B$ e seja $L$ em $numero$ real dizemos que a soma de Riemamn
+
+$$
+sum_(i=1)^n space sum_(j=1)^m quad f(x i j) Delta x i Delta x j "tende a" L "quando" Delta
+$$
+
+$$
+lim_(Delta arrow.r 0) space sum_(i=1)^n space sum_(j=1)^m f(x i j) space Delta x i Delta x j arrow.r
+$$ Tal $L$ quando existe e unico e denomina-se Integral dupla de $f$ segundo *Riemamn*
+
+$sum_(j=1)^m arrow.r$ tende a zero e escrendo
+
+*** Interpretacao geometrica
+:PROPERTIES:
+:END:
+
+Na integral dupla, cada elemento $d A = d x d y$ representa uma pequena area da base da regiao $B$
+
+!IMPORTANT GRAFICO
+
+Este elemento retangolo representa um elemento infinitesimal de area do plano.
+
+Ao multiplicarmos essa pequena area pela altura da superfice $f(x,y)$ obtemos um pequeno volume
+
+$$
+#rect(stroke: green,[$f(x,y space d A)$])
+$$
+
+Em particular quando $f(x,y) = 1$ a integral dupla calcula apenas a area da regiao $B$ isto e $f(x,y) = 1$ entao
+
+$$
+integral.double_B 1 d A = "Area"(B)
+$$
+
+ou seja a integral dupla tambem representa area como neste caso particular
