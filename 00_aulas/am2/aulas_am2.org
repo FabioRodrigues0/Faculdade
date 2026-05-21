@@ -2297,3 +2297,77 @@ integral.double_B 1 d A = "Area"(B)
 $$
 
 ou seja a integral dupla tambem representa area como neste caso particular
+
+* Aula - 19/05/2026
+:PROPERTIES:
+:END:
+
+
+** Propriedades da integral dupla
+:PROPERTIES:
+:END:
+
+  1 - $f + g$ e $K f$ sao integrais e
+
+*** a)
+:PROPERTIES:
+:END:
+
+$$
+integral.double_B [f(x, space y) + g(x, space y)] d x d y = integral.double_B f(x, space y) + integral.double_B g(x, space y)
+$$
+
+
+*** b)
+:PROPERTIES:
+:END:
+
+$$
+integral.double_B K f(x, space y) d x d y = K integral.double_B f(x, space y) d x d y
+$$
+
+*** c)
+:PROPERTIES:
+:END:
+
+$f(x, space y) gt.eq 0$ entao $integral.double_B f(x, space y) d x d y gt.eq 0$
+
+
+*** d)
+:PROPERTIES:
+:END:
+
+$f(x,y) lt.eq g(x,y)$ entao $integral.double_B f(x,y) lt.eq integral.double_B g(x,y)$
+
+** Exercicio 1
+:PROPERTIES:
+:END:
+
+Calcular o valor da integral dupla
+
+q$$
+& integral_1^2 d x integral_0^1 (x - cos y ) d y \
+& integral_1^2 integral_0^1 x - cos y d x d y \
+& x^2/x - x cos y |_0^1 \
+& 1/2 - cos y - [0/2 - 0] \
+& 1/2 -cos y
+& integral_1^2 [1/2 -cos y] d y \
+& 1/2 y - sin y |_1^2 \
+& 2/2 - sin(2) - [1/2 - sin(1)] \
+& 1/2 - sin(2) + sin(1)
+$$
+
+** Exercicio 2
+:PROPERTIES:
+:END:
+
+$$
+& integral_0^5 integral_0^y 2x y d x d y \
+& (2x^2)/2 |_0^y \
+& y^2 y - 0 \
+& y^3 \
+& integral_0^5 y^3 d y \
+& (y^4)/4 \
+& ((5)^4)/4 - ((0)^4)/4 \
+& 625/4
+$$
