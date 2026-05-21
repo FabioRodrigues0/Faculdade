@@ -3,7 +3,6 @@
 :ID:       cb_1
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Sistemas Operativos — Introdução
 :PROPERTIES:
@@ -16,27 +15,22 @@ Conceitos: Sistema Operativo, kernel.
 
 Fornecidos tutoriais sobre C para ver até à próxima aula (serão feitos scripts em C).
 
-%%/cb%%
-
 ** Avaliação
 :PROPERTIES:
 :ID:       cb_1.2
 :LEVEL:    2
 :END:
-| Teste | Peso | Data |
-| ----- | ---- | ---- |
-| Teste Escrito 1 | 30% | 9 de Abril |
+| Teste           | Peso  | Data        |
+| -----           | ----  | ----        |
+| Teste Escrito 1 | 30%   | 9 de Abril  |
 | Teste Escrito 2 | 32,5% | 30 de Abril |
 | Teste Escrito 3 | 32,5% | 18 de Junho |
-
-%%/cb%%
 
 * Aula — 05/03/2026
 :PROPERTIES:
 :ID:       cb_2
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Licenças
 :PROPERTIES:
@@ -46,14 +40,11 @@ Fornecidos tutoriais sobre C para ver até à próxima aula (serão feitos scrip
 - Tipos de licença de software
 - Comparação Copyright vs Copyleft
 
-%%/cb%%
-
 * Aula — 12/03/2026
 :PROPERTIES:
 :ID:       cb_3
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Processos
 :PROPERTIES:
@@ -68,8 +59,6 @@ Fornecidos tutoriais sobre C para ver até à próxima aula (serão feitos scrip
   - *PPID* — id do processo pai
   - *UID* — id do dono do processo
 
-%%/cb%%
-
 ** fork()
 :PROPERTIES:
 :ID:       cb_3.2
@@ -80,8 +69,6 @@ Fornecidos tutoriais sobre C para ver até à próxima aula (serão feitos scrip
 - O filho não herda locks do pai.
 - Se matar o pai, mata todos os filhos em cadeia.
 
-%%/cb%%
-
 ** getpid() e getppid()
 :PROPERTIES:
 :ID:       cb_3.3
@@ -91,8 +78,6 @@ No bloco `if(fork())`:
 - *Bloco do filho*: `getpid()` dá o pid do próprio filho; `getppid()` dá o pid do pai.
 - *Bloco do pai*: `getppid()` daria o pid do avô — para obter o pid do pai usa-se `getpid()` nesse bloco.
 
-%%/cb%%
-
 ** Sinais
 :PROPERTIES:
 :ID:       cb_3.4
@@ -101,14 +86,11 @@ No bloco `if(fork())`:
 - Sinais são eventos assíncronos enviados de um processo para outro.
 - Uso prático: forçar releitura de configurações sem reiniciar o processo.
 
-%%/cb%%
-
 * Aula — 19/03/2026
 :PROPERTIES:
 :ID:       cb_4
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Ficheiros — Leitura e Escrita
 :PROPERTIES:
@@ -118,8 +100,6 @@ No bloco `if(fork())`:
 - `ssize_t` — pode ser positivo ou negativo (indica erro).
 - `size_t` — apenas positivo.
 
-%%/cb%%
-
 ** Pipes
 :PROPERTIES:
 :ID:       cb_4.2
@@ -128,8 +108,6 @@ No bloco `if(fork())`:
 - São tipicamente *unidirecionais* — escolhe-se para que lado o fluxo corre.
 - Para comunicação bidirecional são necessários 2 pipes (um para cada sentido).
 - Servem exclusivamente para comunicação entre [[processo|processos]].
-
-%%/cb%%
 
 * Aula — 26/03/2026
 :PROPERTIES:
@@ -143,21 +121,18 @@ No bloco `if(fork())`:
 :ID:       cb_5.1
 :LEVEL:    2
 :END:
-%%/cb%%
 
 * Aula — 23/04/2026
 :PROPERTIES:
 :ID:       cb_6
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Ficheiros
 :PROPERTIES:
 :ID:       cb_6.1
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Extensão
 :PROPERTIES:
@@ -165,8 +140,6 @@ No bloco `if(fork())`:
 :LEVEL:    3
 :END:
 A extensão de um ficheiro define o seu tipo e o comportamento esperado pelo sistema operativo e pelas aplicações. O SO pode usar a extensão para associar automaticamente o ficheiro a um programa.
-
-%%/cb%%
 
 *** Tipos de Ficheiros
 :PROPERTIES:
@@ -178,8 +151,6 @@ Existem três tipos quanto à estrutura interna:
 - Sequências de registos
 - Árvores
 
-%%/cb%%
-
 **** Bytes
 :PROPERTIES:
 :ID:       cb_6.1.2.1
@@ -189,8 +160,6 @@ Existem três tipos quanto à estrutura interna:
 - cada novo dado é armazenado imediatamente a seguir ao último, independentemente de existir espaço livre antes. 
 - É o tipo mais simples e comum nos sistemas Unix.
 
-%%/cb%%
-
 **** Registos
 :PROPERTIES:
 :ID:       cb_6.1.2.2
@@ -199,16 +168,12 @@ Existem três tipos quanto à estrutura interna:
 - Todos os registos têm o mesmo tamanho fixo
 - o espaço é dividido igualmente entre eles. Por vezes, partes de um registo podem estar distribuídas por um ou mais blocos físicos.
 
-%%/cb%%
-
 **** Árvore
 :PROPERTIES:
 :ID:       cb_6.1.2.3
 :LEVEL:    4
 :END:
 - As partes do ficheiro são interligadas por informação armazenada no cabeçalho, permitindo que o sistema reconstrua o ficheiro mesmo que os blocos não estejam contíguos no disco.
-
-%%/cb%%
 
 *** Modos de Acesso
 :PROPERTIES:
@@ -220,16 +185,12 @@ Existem três tipos quanto à estrutura interna:
 - *Aleatório*: os dados podem ser lidos em qualquer ordem, através de um ponteiro de posição.
   - Essencial para bases de dados e sistemas de ficheiros modernos.
 
-%%/cb%%
-
 *** Atributos
 :PROPERTIES:
 :ID:       cb_6.1.4
 :LEVEL:    3
 :END:
-Os ficheiros podem ter metadados associados: criador, dono atual, permissões, palavra-passe, data de criação e modificação, tamanho, entre outros. Estes atributos são geridos pelo sistema operativo.
-
-%%/cb%%
+Os ficheiros podem ter metadados associados: criador, dono atual, permissões, palavra-passe, data de criação e modificação, tamanho, entre outros. Estes atributos são geridos pelo sistema operativos
 
 *** Operações
 :PROPERTIES:
@@ -238,14 +199,11 @@ Os ficheiros podem ter metadados associados: criador, dono atual, permissões, p
 :END:
 Operações comuns sobre ficheiros: `create`, `delete`, `open`, `close`, `read`, `write`, `seek`, `get attributes`, `set attributes`.
 
-%%/cb%%
-
 ** Diretórios
 :PROPERTIES:
 :ID:       cb_6.2
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Estrutura
 :PROPERTIES:
@@ -254,8 +212,6 @@ Operações comuns sobre ficheiros: `create`, `delete`, `open`, `close`, `read`,
 :END:
 Um diretório é também um ficheiro, mas com a função específica de mapear nomes para entradas (outros ficheiros ou diretórios). Pode ter vários níveis, formando uma hierarquia em árvore.
 
-%%/cb%%
-
 *** Operações
 :PROPERTIES:
 :ID:       cb_6.2.2
@@ -263,16 +219,12 @@ Um diretório é também um ficheiro, mas com a função específica de mapear n
 :END:
 Operações comuns sobre diretórios: `create`, `delete`, `opendir`, `closedir`, `readdir`, `rename`, `link`, `unlink`.
 
-%%/cb%%
-
 *** Armazenamento de Nomes Longos
 :PROPERTIES:
 :ID:       cb_6.2.3
 :LEVEL:    3
 :END:
-Quando o nome de um ficheiro excede o tamanho fixo de uma entrada, o diretório pode usar duas estratégias:
-
-%%/cb%%
+Quando o nome de um ficheiro excede o tamanho fixo de uma entrada, o diretório pode usar duas estratégias.
 
 **** Inline
 :PROPERTIES:
@@ -280,32 +232,30 @@ Quando o nome de um ficheiro excede o tamanho fixo de uma entrada, o diretório 
 :LEVEL:    4
 :END:
 O nome é armazenado diretamente na entrada do diretório, bloco a bloco. Cada entrada contém os atributos e o nome dividido pelos blocos da entrada.
-\[
+$$
 cases(, 
-boxed(i n i c i o thin d o thin f i c h e i r o thin 1), 
-boxed(f i c h e i r o thin 1 thin a t t r i b u t e s),, 
-boxed(p thin r thin o thin j),
-boxed(e thin c thin t thin -)
+rect(stroke: white,[i n i c i o thin d o thin f i c h e i r o thin 1]),
+rect(stroke: white,[f i c h e i r o thin 1 thin a t t r i b u t e s]),,
+rect(stroke: white,[p thin r thin o thin j]),
+rect(stroke: white,[e thin c thin t thin -])
 )
-\]
-\[
+$$
+$$
 cases(, 
-boxed(i n i c i o thin d o thin f i c h e i r o thin 2), 
-boxed(f i c h e i r o thin 2 thin a t t r i b u t e s),, 
-boxed(p thin e thin r thin s), 
-boxed(o thin n thin n thin e),
+rect(stroke: white,[i n i c i o thin d o thin f i c h e i r o thin 2]),
+rect(stroke: white,[f i c h e i r o thin 2 thin a t t r i b u t e s]),,
+rect(stroke: white,[p thin e thin r thin s]),
+rect(stroke: white,[o thin n thin n thin e]),
 )
-\]
-\[
+$$
+$$
 cases(, 
-boxed(i n i c i o thin d o thin f i c h e i r o thin 3),
-boxed(f i c h e i r o thin 3 thin a t t r i b u t e s),, 
-boxed(f thin o thin o thin),,
+rect(stroke: white,[i n i c i o thin d o thin f i c h e i r o thin 3]),
+rect(stroke: white,[f i c h e i r o thin 3 thin a t t r i b u t e s]),,
+rect(stroke: white, [f thin o thin o thin]),,
 dots.v
 )
-\]
-
-%%/cb%%
+$$
 
 **** In a Heap (Zona de Nomes Separada)
 :PROPERTIES:
@@ -331,14 +281,11 @@ boxed(o) thin boxed(n) thin boxed(n) thin boxed(e),
 boxed(f) thin boxed(o) thin boxed(o) thin,)
 \]
 
-%%/cb%%
-
 *** Pastas Partilhadas
 :PROPERTIES:
 :ID:       cb_6.2.4
 :LEVEL:    3
 :END:
-%%/cb%%
 
 **** Links
 :PROPERTIES:
@@ -347,14 +294,11 @@ boxed(f) thin boxed(o) thin boxed(o) thin,)
 :END:
 É possível criar uma ligação (*link*) entre duas pastas para acederem ao mesmo ficheiro físico. Ambas têm acesso de leitura e escrita. Apenas o dono pode eliminar o ficheiro; os outros utilizadores só podem remover o seu próprio link. Se o dono eliminar o ficheiro, os links restantes ficam inválidos (*dangling links*).
 
-%%/cb%%
-
 ** Partições e Alocação de Espaço
 :PROPERTIES:
 :ID:       cb_6.3
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Alocação Contígua
 :PROPERTIES:
@@ -363,16 +307,12 @@ boxed(f) thin boxed(o) thin boxed(o) thin,)
 :END:
 Os blocos de um ficheiro ocupam posições consecutivas no disco. Simples e eficiente para leitura sequencial, mas provoca fragmentação externa, os espaços deixados por ficheiros eliminados não são reutilizados facilmente.
 
-%%/cb%%
-
 *** Desfragmentação
 :PROPERTIES:
 :ID:       cb_6.3.2
 :LEVEL:    3
 :END:
 Processo de reorganização do disco para eliminar os espaços fragmentados, compactando os ficheiros. Demorado, mas recupera espaço perdido e melhora o desempenho de leitura.
-
-%%/cb%%
 
 **** Lista Ligada (Alocação por Blocos)
 :PROPERTIES:
@@ -381,16 +321,12 @@ Processo de reorganização do disco para eliminar os espaços fragmentados, com
 :END:
 Para evitar espaços vazios, surgiu a alocação por blocos ligados: cada bloco aponta para o seguinte, permitindo que um ficheiro ocupe blocos não contíguos. O acesso aleatório é lento, pois obriga a percorrer toda a cadeia.
 
-%%/cb%%
-
 *** FAT (File Allocation Table)
 :PROPERTIES:
 :ID:       cb_6.3.3
 :LEVEL:    3
 :END:
 Tentativa de melhorar a alocação por blocos ligados. A tabela FAT centraliza os ponteiros em vez de cada bloco apontar para o seguinte, existe uma tabela em memória com toda a cadeia de blocos de cada ficheiro, tornando o acesso mais rápido.
-
-%%/cb%%
 
 **** Variantes
 :PROPERTIES:
@@ -401,20 +337,15 @@ Tentativa de melhorar a alocação por blocos ligados. A tabela FAT centraliza o
 - *FAT16*: 16 bits por entrada e discos até ~2 GB
 - *FAT32*: 32 bits por entrada e discos até ~2 TB
 
-%%/cb%%
-
 **** Número de Entradas numa FAT
 :PROPERTIES:
 :ID:       cb_6.3.3.2
 :LEVEL:    4
 :END:
-\[
-2^("tipo FAT" - 1)
-\]
+$$
+2^("tipo FAT" - 1)$$
 
 Algumas entradas são reservadas (por exemplo, para blocos defeituosos ou marcadores de fim de ficheiro).
-
-%%/cb%%
 
 *** I-nodes (Unix)
 :PROPERTIES:
@@ -425,8 +356,6 @@ Estrutura de metadados associada a cada ficheiro nos sistemas Unix. Contém atri
 
 A diferença face ao FAT: os i-nodes apontam diretamente para os blocos de dados, sem percorrer uma tabela centralizada. Muito mais eficiente para acesso aleatório.
 
-%%/cb%%
-
 **** I-nodes em Diretórios
 :PROPERTIES:
 :ID:       cb_6.3.4.1
@@ -434,14 +363,11 @@ A diferença face ao FAT: os i-nodes apontam diretamente para os blocos de dados
 :END:
 Os diretórios também têm i-nodes associados. O i-node de um diretório aponta para os blocos que contêm as entradas (pares nome → i-node dos ficheiros dentro dele).
 
-%%/cb%%
-
 ** Ficheiros Partilhados
 :PROPERTIES:
 :ID:       cb_6.4
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Hard Links e Links Simbólicos
 :PROPERTIES:
@@ -452,14 +378,12 @@ Permite ter o mesmo ficheiro acessível a partir de dois ou mais caminhos.
 - *Hard link*: aponta diretamente para o mesmo i-node; o ficheiro só é eliminado quando todos os hard links são removidos.
 - *Link simbólico* (*symlink*): aponta para um caminho; se o original for eliminado, o symlink fica inválido.
 
-%%/cb%%
 
 ** Cotas de Espaço em Disco
 :PROPERTIES:
 :ID:       cb_6.5
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Definição e Âmbito
 :PROPERTIES:
@@ -467,8 +391,6 @@ Permite ter o mesmo ficheiro acessível a partir de dois ou mais caminhos.
 :LEVEL:    3
 :END:
 Mecanismo para reservar e limitar o espaço em disco de utilizadores ou grupos. O sistema operativo verifica as cotas no momento de cada escrita.
-
-%%/cb%%
 
 *** Limites
 :PROPERTIES:
@@ -478,14 +400,11 @@ Mecanismo para reservar e limitar o espaço em disco de utilizadores ou grupos. 
 - *Soft limit*: aviso ao utilizador; ainda pode escrever durante um período de carência (*grace period*).
 - *Hard limit*: bloqueio imediato, sem excepções; a escrita falha quando o limite é atingido.
 
-%%/cb%%
-
 ** Backups
 :PROPERTIES:
 :ID:       cb_6.6
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Dump Total (*Full Backup*)
 :PROPERTIES:
@@ -496,8 +415,6 @@ Cópia completa de todos os dados num dado momento.
 - Demorado e ocupa mais espaço em armazenamento.
 - Restauro simples, basta um único backup.
 
-%%/cb%%
-
 *** Incremental
 :PROPERTIES:
 :ID:       cb_6.6.2
@@ -507,28 +424,23 @@ Copia apenas as alterações desde o último backup (total ou incremental), de f
 - Rápido e ocupa pouco espaço.
 - Restauro mais complexo, requer o dump total seguido de todos os incrementais por ordem cronológica.
 
-%%/cb%%
-
 * Aula — 30/04/2026
 :PROPERTIES:
 :ID:       cb_7
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Memória Partilhada
 :PROPERTIES:
 :ID:       cb_7.1
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Conceito
 :PROPERTIES:
 :ID:       cb_7.1.1
 :LEVEL:    3
 :END:
-%%/cb%%
 
 *** shmget()
 :PROPERTIES:
@@ -539,7 +451,6 @@ Copia apenas as alterações desde o último backup (total ou incremental), de f
 
 só cria a interface, não cria o espaço em memoria
 
-%%/cb%%
 
 *** shmat()
 :PROPERTIES:
@@ -552,8 +463,6 @@ este sim já cria o espaço
 
 endereco_real: termos que meter a 0 ou null para ser o sistema decidir onde criar
 
-%%/cb%%
-
 *** shmdt()
 :PROPERTIES:
 :ID:       cb_7.1.4
@@ -562,8 +471,6 @@ endereco_real: termos que meter a 0 ou null para ser o sistema decidir onde cria
 `shmdt(ptr)`
 
 serve para desligar o que tinha sido anteriormente pelo shmat
-
-%%/cb%%
 
 *** shmctl()
 :PROPERTIES:
@@ -574,8 +481,6 @@ serve para desligar o que tinha sido anteriormente pelo shmat
 
 e este remove a memoria partilhada
 
-%%/cb%%
-
 *** Comandos do SO (`ipcs`, `ipcrm`)
 :PROPERTIES:
 :ID:       cb_7.1.6
@@ -583,28 +488,23 @@ e este remove a memoria partilhada
 :END:
 serve para saber quais os espaços de memoria partilhadas que foram criados
 
-%%/cb%%
-
 *** para prevenir a atomicidade do ficheiro e dos seus comandos, iremos abordar mais tarde os "semaforos" para previnir outro user tentar ler quando outro esta a escrever e vice versa
 :PROPERTIES:
 :ID:       cb_7.1.7
 :LEVEL:    3
 :END:
-%%/cb%%
 
 ** Mapeamento de Memória em Ficheiros
 :PROPERTIES:
 :ID:       cb_7.2
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Conceito
 :PROPERTIES:
 :ID:       cb_7.2.1
 :LEVEL:    3
 :END:
-%%/cb%%
 
 *** mmap()
 :PROPERTIES:
@@ -613,14 +513,11 @@ serve para saber quais os espaços de memoria partilhadas que foram criados
 :END:
 `aptr = mmap(endereço, tam, prot, flags, fd, offset)`
 
-%%/cb%%
-
 ** Sockets
 :PROPERTIES:
 :ID:       cb_7.3
 :LEVEL:    2
 :END:
-%%/cb%%
 
 *** Conceito
 :PROPERTIES:
@@ -631,7 +528,6 @@ neste caso em vez de usar a memoria usa-se a rede para a comunicação
 
 É um canal entre um processo e outro
 
-%%/cb%%
 
 *** Tipos (`SOCK_STREAM` vs `SOCK_DGRAM`)
 :PROPERTIES:
@@ -642,8 +538,6 @@ Sock_stream usa o tcp para garantir que o sinal chega ao destino
 mais fiaveis, pode ser bidirecional, com ordem de comunicaçao garantida.
 Sock_dram usao udp envia os dados, nao quer saber nem garante a ordem dos mesmos nem que se realmente chegou.
 
-%%/cb%%
-
 **** DGRAM
 :PROPERTIES:
 :ID:       cb_7.3.2.1
@@ -651,21 +545,17 @@ Sock_dram usao udp envia os dados, nao quer saber nem garante a ordem dos mesmos
 :END:
 como posso vir so a enviar posso nem precisar do bind
 
-%%/cb%%
-
 ***** sendTo()
 :PROPERTIES:
 :ID:       cb_7.3.2.1.1
 :LEVEL:    5
 :END:
-%%/cb%%
 
 ***** recvFrom()
 :PROPERTIES:
 :ID:       cb_7.3.2.1.2
 :LEVEL:    5
 :END:
-%%/cb%%
 
 **** Stream
 :PROPERTIES:
@@ -680,15 +570,12 @@ tem dois modos:
   
 tem 5 passos
 
-%%/cb%%
-
 ***** ver PDF para adicionar os passos
 :PROPERTIES:
 :ID:       cb_7.3.2.2.1
 :LEVEL:    5
 :LABEL:    rever
 :END:
-%%/cb%%
 
 ***** listen()
 :PROPERTIES:
@@ -697,49 +584,42 @@ tem 5 passos
 :END:
 fica a escuta e depois cria a coneçao, mas apos criar a coneçao desliga a escuta para nao haver mais do que um liga ao mesmo
 
-%%/cb%%
 
 ****** unica que não faz para o programa
 :PROPERTIES:
 :ID:       cb_7.3.2.2.2.1
 :LEVEL:    6
 :END:
-%%/cb%%
 
 ***** accept()
 :PROPERTIES:
 :ID:       cb_7.3.2.2.3
 :LEVEL:    5
 :END:
-%%/cb%%
 
 ***** connect()
 :PROPERTIES:
 :ID:       cb_7.3.2.2.4
 :LEVEL:    5
 :END:
-%%/cb%%
 
 ***** send()
 :PROPERTIES:
 :ID:       cb_7.3.2.2.5
 :LEVEL:    5
 :END:
-%%/cb%%
 
 ***** recv()
 :PROPERTIES:
 :ID:       cb_7.3.2.2.6
 :LEVEL:    5
 :END:
-%%/cb%%
 
 **** Em qual quer dos casos quando terminal fecham a conecçao
 :PROPERTIES:
 :ID:       cb_7.3.2.3
 :LEVEL:    4
 :END:
-%%/cb%%
 
 *** criaçao de um socket
 :PROPERTIES:
@@ -750,8 +630,6 @@ int socid = socket(domain, type, protocol)
 
 protocol: tambem é dado como 0 para que o sistema defina isso
 
-%%/cb%%
-
 **** interface
 :PROPERTIES:
 :ID:       cb_7.3.3.1
@@ -759,35 +637,29 @@ protocol: tambem é dado como 0 para que o sistema defina isso
 :END:
 int status = bind(socid, &addrport, size)
 
-%%/cb%%
-
 *** Exemplo
 :PROPERTIES:
 :ID:       cb_7.3.4
 :LEVEL:    3
 :END:
-%%/cb%%
 
 **** Servidor
 :PROPERTIES:
 :ID:       cb_7.3.4.1
 :LEVEL:    4
 :END:
-%%/cb%%
 
 **** Cliente
 :PROPERTIES:
 :ID:       cb_7.3.5
 :LEVEL:    4
 :END:
-%%/cb%%
 
 **** API — Servidor
 :PROPERTIES:
 :ID:       cb_7.3.4.2
 :LEVEL:    4
 :END:
-%%/cb%%
 
 ***** htons()
 :PROPERTIES:
@@ -796,21 +668,17 @@ int status = bind(socid, &addrport, size)
 :END:
 para converter para o tipo short
 
-%%/cb%%
-
 **** API — Cliente
 :PROPERTIES:
 :ID:       cb_7.3.4.3
 :LEVEL:    4
 :END:
-%%/cb%%
 
 * Aula - 04/05/2026
 :PROPERTIES:
 :ID:       cb_8
 :LEVEL:    1
 :END:
-%%/cb%%
 
 ** Semaforos
 :PROPERTIES:
@@ -818,8 +686,6 @@ para converter para o tipo short
 :LEVEL:    2
 :END:
 Será preciso criar um vetor de semaforos
-
-%%/cb%%
 
 *** Adicionar
 :PROPERTIES:
@@ -830,16 +696,12 @@ semget(chave, quantidade_vec, flag)
 
 flag - se vai ser para escrita e leitura
 
-%%/cb%%
-
 *** Remover
 :PROPERTIES:
 :ID:       cb_8.1.2
 :LEVEL:    3
 :END:
 semctl(semid, ,comando)
-
-%%/cb%%
 
 *** operaçao sobre o semaforo
 :PROPERTIES:
@@ -854,11 +716,8 @@ struct sembuf {
 }
 ```
 
-%%/cb%%
-
 **** se der abaixo de zero falhou
 :PROPERTIES:
 :ID:       cb___new__1777914148912
 :LEVEL:    4
 :END:
-%%/cb%%
