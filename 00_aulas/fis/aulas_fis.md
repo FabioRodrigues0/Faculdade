@@ -113,13 +113,13 @@ A velocidade instantânea $v(t_1)$ é igual ao **declive da reta tangente** ao g
 ## Aceleração Média
 No instante $t_1$ a partícula tem posição $x(t_1)$ e velocidade $v(t_1)$.
 
-- O **tempo decorrido** é $\Delta t = t_2 - t_1$
-- O **deslocamento** é $\Delta x = x(t_2) - x(t_1)$
-- A **variação da velocidade** é $\Delta v = v(t_2) - v(t_1)$
+- O **tempo decorrido** é $Delta t = t_2 - t_1$
+- O **deslocamento** é $Delta x = x(t_2) - x(t_1)$
+- A **variação da velocidade** é $Delta v = v(t_2) - v(t_1)$
 
 A **aceleração média** entre $t_1$ e $t_2$ é a variação da velocidade por unidade de tempo nesse intervalo:
 
-$$a_m = \frac{\Delta v}{\Delta t} = \frac{v(t_2) - v(t_1)}{t_2 - t_1}$$
+$$a_m = frac(Delta v, Delta t) = frac(v(t_2) - v(t_1),t_2 - t_1)$$
 
 %%/cb%%
 
@@ -1797,7 +1797,7 @@ $$a_C = \frac{80}{10{,}5} \approx 0{,}762\,\text{m/s}^2$$
 $$a_N = \frac{80}{9{,}05 \times 10^4} \approx 8{,}84 \times 10^{-4}\,\text{m/s}^2$$
 %%/cb%%
 
-%%cb:__new__1777017789421 c:2%%
+%%cb:6.10 c:2%%
 ## Ficha 4
 %%/cb%%
 
