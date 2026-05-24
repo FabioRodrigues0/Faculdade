@@ -721,3 +721,53 @@ struct sembuf {
 :ID:       cb___new__1777914148912
 :LEVEL:    4
 :END:
+
+* Aula - 21/05/2026
+:PROPERTIES:
+:END:
+
+** Escanolamentos do CPU
+:PROPERTIES:
+        :END:
+
+- Intencao e maximizar a utilizacao do CPU
+  - Fila
+  - Fila de Processos utilizados
+    - execucao vai andar a saltitar de um para o outro.
+
+Por norma ao terminar volta a fila de prontos a executar mas nem sempre isso acontece.
+
+Dois tipos de escalanador:
+- tarefas
+- CPU
+
+o escalonador deve manter o trabalho do cpu ha volta dos 90% do tempo.
+
+Bom algoritmo de escalonador
+
+-max utilizacao
+-max thoughput
+-
+-
+-
+
+First-come-First-Go
+
+Shortest-job first
+- possivelmente tera o tempo media de espera menor
+- mas como e dificel perceber o tempo de execucao exato faz com que nem sempre seja real o que ele achava que iria ser o tempo mais baixo de media de espera
+
+Priorits-Jobs First
+
+Round-Robin
+- todos os processador tem o seu predefenido
+- quando um acaba o tempo que tem ou bloqueia, outro processo entra logo em execucao
+- sendo que em cada vez eles tem um tempo predefinido para executar se for menor do que o tempo de execucao que ele tem volta a  fila depois de acabar o seu tempo ate que a execucao realmente acaba
+
+Filas de Multiplos Niveis
+
+Unix(time sharing)
+
+tem dois nivels os escalonadores em unix
+- nivel baixo
+- nivel mais alto
