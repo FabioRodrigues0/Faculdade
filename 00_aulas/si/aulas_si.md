@@ -208,3 +208,26 @@ iptables -A INPUT -p ALL -s 88.191.79.206 -j DROP
 ```
 
 %%/cb%%
+
+# Aula - 20/05/2025
+
+## Protocolo e uma linguagem na informatica
+
+### Protocolos de Segurança
+
+Dois tipos de encriptografia
+
+- Simétrico
+  - Dois lados sao gerados e partilhados
+  - rapida
+- Assimétrica
+  - Dum dos lados e gerado e usado em geral o outro e que gerado e dado individualmente
+  - lenta
+  
+
+
+
+
+
+
+
