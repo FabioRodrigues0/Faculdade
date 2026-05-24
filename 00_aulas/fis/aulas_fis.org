@@ -6,7 +6,6 @@
 ** Grandezas Físicas e Unidades
 > [!note]
 > Na maior parte dos casos, em física (e em geral, mas ciências e engenharias) adapta-se o *sistema internacional de unidades (SI)*.
->
 > É preciso converter para estas medidas. Mas se todas as medições tiverem na mesma grandeza então não é preciso converter.
 *** Grandezas Base do SI
 | Grandeza    | Unidade   | Símbolo |
@@ -805,7 +804,6 @@ Numa partícula atuam três forças, $arrow(F)_1 , arrow(F)_2 e arrow(F)_3$ , co
 Temos ainda $\|arrow(F)_1\| = 250N , \|arrow(F)_2\| = 50N e \|arrow(F)_3\| = 120N$. Encontre as componentes $x$e$y$ da força resultante.
 
 
-
 #+begin_src typst
 #canvas({
   force-components-diagram()
@@ -1448,3 +1446,110 @@ $$
 (sem resposta)
 * Aula - 17/04/2026
 ** Aula de revisões, efetuado alguns exercícios de preparação para o teste
+
+* Aula - 22/05/2026
+:PROPERTIES:
+:END:
+
+
+** Trabalho
+:PROPERTIES:
+:END:
+
+
+*** Definição de Trabalho
+:PROPERTIES:
+:END:
+$$
+W = arrow(F) dot Delta arrow(r) quad "(Produto escalar)" \
+"ou" \
+W = norm(arrow(F)) times norm(Delta arrow(r)) times cos theta \
+"ou" \
+W = F dot d dot cos theta arrow.r "mais facil de utilizar"
+$$
+
+**** Nota
+:PROPERTIES:
+:END:
+é sempre $cos$
+
+*** Gráfico
+:PROPERTIES:
+:END:
+
+#+BEGIN_SRC typst
+#canvas({
+  block-horizontal(
+    normal-label: [$arrow(N)$],
+    weight-label: [$arrow(P)$],
+    applied-force(
+        [$arrow(F)_"apli"$],
+        angle: 45deg,
+        side: "right"
+    ),
+    applied-force(
+        [$theta$],
+        angle: 0deg,
+        side: "right"
+    )
+  )
+})
+#+END_SRC
+
+** Exemlo 27
+:PROPERTIES:
+:END:
+Um pessoa empurra um automóvel avariado, aplicando uma forca constante de $210 N$.
+O automovel desloca-se $18m$ durante a aplicação da força.
+*** a)
+:PROPERTIES:
+:END:
+$$
+&w = F dot d dot cos theta \
+&w = 210 dot 18 dot cos(0) \
+&w = 3780 dot cos(0) \
+&w = 3780 J
+$$
+$$
+w_"Fapli" = norm(F_"apli") times Delta x times cos theta
+$$
+
+*** b)
+:PROPERTIES:
+:END:
+#+BEGIN_SRC typst
+#canvas(
+    block-horizontal(
+        applied-force(
+            [$arrow(F)_"apli" 15 "º"$],
+            angle: 15deg,
+            side: "right"
+        ),
+        applied-force(
+            [$theta$],
+            angle: 0deg,
+            side: "right"
+        )
+    )
+)
+#+END_SRC
+$$
+&w_"Fapli" = norm(arrow(F)) times d times cos theta \ \
+&w_"Fapli" = 210 times 18 times cos(15) \
+&w_"Fapli" approx 3651 J
+$$
+
+** Unidade Trabalho
+:PROPERTIES:
+:END:
+A unidade usada em Trabalho é Joule($J$)
+
+** Nota
+:PROPERTIES:
+:END:
+Para somar dois trabalhos é melhor somar separados e depois somalas e isso derá o trabalho total.
+
+** Exemplo 28
+:PROPERTIES:
+:END:
+Um trator puxa uma carga de peso $14700 N$, num total de percuso de 2
