@@ -1,10 +1,10 @@
 #import "@local/ispgaya-relatorio:0.1.0": relatorio
 
 #show: relatorio.with(
-    titulo:      "atividade_3",
+    titulo:      "Atividade 3",
     autores:     ("Fábio Rodrigues", "Rodrigo Ribeiro", "Vasco Almeida"),
     numeros:     ("2025111557", "2025106001", "2025104897"),
-    disciplina:  "AM2",
+    disciplina:  "Analise Matemática 2",
     data:        "Maio de 2026",
 )
 
@@ -16,3 +16,7 @@
 
 // ── Referências bibliográficas ────────────────────────────────────────────────
 // #bibliography("biblio.bib", style: "apa", title: "Referências Bibliográficas")
+
+// Local Variables:
+// typst-preview--master-file: "/Users/fabio/Documents/into_sparta_life/02_faculdade/03_trabalhos_praticos/am2/atividade_3/main.typ"
+// End:
