@@ -679,7 +679,7 @@ v_y = 29.6 - 9.8 times 2 = 10 "m/s"
 \
 & abs(arrow(v)(2)) = sqrt(22.2^2 + 10^2) approx 24.35 "m/s"
 $$
-***** Porque 9.8?, sei que é o 4.9 x 2, mas de onde vem o "x 2"
+***** Porque 9.8?, sei que é o 4.9 x 2, mas de onde vem o "x 2", é porque como inicialmente tinha como sendo $1/2 9.8$ que daria $4.9$
 *** b) Determine a altura máxima e o instante em que é atingida.
 **** Fórmula
 $$
@@ -1553,3 +1553,221 @@ Para somar dois trabalhos é melhor somar separados e depois somalas e isso der�
 :PROPERTIES:
 :END:
 Um trator puxa uma carga de peso $14700 N$, num total de percuso de 2
+
+* Aula 29/05/2026
+:PROPERTIES:
+:END:
+
+
+** Trabalho e Energia Cinetica
+:PROPERTIES:
+:END:
+$$
+E_c = 1/2 m dot v^2
+$$
+
+e entre os instantes
+
+$$
+& Delta E_c = E_(c 2) - E_(c 1) \
+& Delta E_c = 1/2 m dot v_2^2 - 1/2 m dot v_1^2 \
+& "ou melhor pondo em evidencia o " 1/2 \
+& Delta E_c = 1/2(m dot v_2^2 - m dot v_1^2)
+$$
+
+** Teorema do Trabalho-Energia
+:PROPERTIES:
+:END:
+$$
+w_"total" = Delta E_c
+$$
+
+*** Demonstração
+:PROPERTIES:
+:END:
+$$
+& w_"total" = integral_x_1^x_2 F_"total" d x = integral_x_1^x_2 m x overbrace(a, (d v)/(d t)) d x = \
+& w_"total" = integral_x_1^x_2 m times (d v)/(d t) times d x = integral_t_1^t_2 m times (d v)/cancel((d t)) times v cancel(d v) \
+& w_"total" = integral_t_1^t_2 m times v d v = m[v^2/2]_t_1^t_2 \
+& w_"total" = m[v_2^2/2 - v_1^2/2] = 1/2 m[v_2^2 - v_1^2] = Delta E_c \
+& w_"total" = Delta E_c
+$$
+
+** Exemplo 30
+:PROPERTIES:
+:END:
+$d=20m; F_"ap" = 5000N(theta=36.9 degree); F_"at" = 3500N(theta=180 degree); P=145700(theta=270 degree)$
+
+$$
+& w_"total" = Delta E_c \
+& 9968 = 1/2 m[v_f^2 - v_i^2] \
+& 9969 = 1/2 dot 1500[v_f^2 - 4] \
+& v_f^2 = 17.29 \
+& v_f = plus.minus sqrt(17.29) \
+& v_f approx 4.16 "m/s"
+$$
+A intensidade da velocidade, logo $v_f gt 0$
+
+** Exemplo 32
+:PROPERTIES:
+:END:
+
+
+*** a)
+:PROPERTIES:
+:END:
+$$
+& w_"total" = Delta E_c \
+& arrow(F_r)_"martelo" dot d = E_(c f) - overbrace(E_(c i), "= " 0) \
+& [P - F_a] times d = 1/2 times m times v_f^2 \
+& [200 times 9.8 - 60] times 3 = 1/2 times 200 times v_f^2 \
+& 1900 times 3 = 100 times v_f^2 \
+& 5700 = 100 times v_f^2 \
+& v_f^2 = 5700/100 \
+& v_f = plus.minus sqrt(57) \
+& v_f =7.55 "m/s"
+$$
+
+*** b)
+:PROPERTIES:
+:END:
+$$
+& -5700 = [P - F_a - F_"viga"] times d \
+& -5700 = [200 times 9.8 -60 - F_"viga"] times 0.074 \
+& -5700 = [1900 - F_"viga"] times 0.074 \
+& F_"viga" = 78927N
+$$
+!IMPORTANT DESENHO
+
+
+** a)
+:PROPERTIES:
+:END:
+$$
+& m_"bloco" = 0.1 "kg";  quad k = 20N n^(-1) \
+& v_i = 1.5 "m/s"; quad v_f = 0 "m/s"
+$$
+$$
+& w_"mola" = 1/2x_1^2 k - 1/2x_2^2 k \
+& w_"mola" = underbrace(1/2 times 0 times 20, "= " 0) - 1/2 d^2 times 20
+$$
+$$
+& w = Delta E c \
+& -10 d^2 = 1/2 times 0.1[0 - 1.5^2] \
+& -10 d^2 = 0.05[-1.5^2]
+& d approx 0.106 m
+$$
+
+** b)
+:PROPERTIES:
+:END:
+$$
+& w_"total" = Delta E c \
+& w_"mola" + overbrace(w_"atrito", "C.Aux") = E c_f - E c_i \
+& -10 d^2 - 0.4606 d = -1/2 times 0.1 times 1.2^2 \
+& d approx 0.086 m
+$$
+
+*** C.AUX
+:PROPERTIES:
+:END:
+$$
+& w_"atrito" = f_a times d times cos(180 degree) \
+& w_"atrito" = -[ mu c  times N] times d \
+& w_"atrito" = 0.47 times 0.1 times 9.8 times d \
+& w_"atrito" = 0.047 times 9.8 times d \
+& w_"atrito" = - 0.4606 d J
+$$
+
+** Trabalho e Enercia cinetica a 2 ou 3 dimensões
+:PROPERTIES:
+:END:
+$$
+w = integral_a^b arrow(F) dot d arrow(r)
+$$
+
+** Exemplo 34
+:PROPERTIES:
+:END:
+
+
+*** a)
+:PROPERTIES:
+:END:
+$$
+x_i = x_f = 0 arrow.r Delta E c = 0 arrow.r w_"total" = 0
+$$
+
+*** b)
+:PROPERTIES:
+:END:
+$$
+w_"tensão" = 0J arrow.r cos(90 degree) = 0
+$$
+
+*** c)
+:PROPERTIES:
+:END:
+!IMPORTANTE GRAFICO
+
+$$
+& w_"peso" = arrow(P) times Delta x \
+& w_"peso" = -P times g times R[1 - cos(theta)_0]
+$$
+
+**** C.AUX
+:PROPERTIES:
+:END:
+$$
+& cos(theta)_0 = "C.Adj"/"Com.corda" arrow.l.r.double "C.Adj" = R times cos(theta)_0 \
+arrow.l.r.double & Delta x = R - R times cos(theta)_0 \
+arrow.l.r.double & Delta x = R[1 - cos(theta)_0]
+$$
+
+*** d)
+:PROPERTIES:
+:END:
+$$
+& w_"total" = w_"pai" + w_"criança" + w_"tensão" \
+& 0 = w_"pai" + P times g times R[1 - cos(theta)_0] + 0 \
+& P times g times R[1 - cos(theta)_0] = w_"pai"
+$$
+
+** Poténcia
+:PROPERTIES:
+:END:
+$$
+P = (d w)/(d t)
+$$
+
+*** Media
+:PROPERTIES:
+:END:
+$$
+P_m = (Delta w)/(Delta t)
+$$
+
+
+*** Unidade
+:PROPERTIES:
+:END:
+$$
+1 w = 1 J s^(-1)
+$$
+
+*Outras unidades*
+$1$ cavalo $approx 746 w$
+
+** Exemplo 36
+:PROPERTIES:
+:END:
+$$
+& F_"por" = 197000N \ \
+& P_"instantanea" = F dot N \
+& P_"instantanea" = 197000 times 250 \
+& P_"instantanea" = 49250000 \
+& P_"instantanea" = 4.925 times 10^7
+$$
+* Aula - 1/06/2026
+:PROPERTIES:
+:END:
