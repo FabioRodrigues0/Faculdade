@@ -323,3 +323,13 @@ Dois tipos de encriptografia
 - Assimétrica
   - Dum dos lados e gerado e usado em geral o outro e que gerado e dado individualmente
   - lenta
+* Aula - 03/06/2026
+
+** Novo filho
+:PROPERTIES:
+:END:
+estamos a usar a 27005 porque ela e focada na informação
+
+31000 trada dos riscos
+        - ela irá dar umas guidelines
+        - nao tem ligacao a 27005
