@@ -734,10 +734,12 @@ struct sembuf {
   - Fila
   - Fila de Processos utilizados
     - execucao vai andar a saltitar de um para o outro.
-
 Por norma ao terminar volta a fila de prontos a executar mas nem sempre isso acontece.
 
-Dois tipos de escalanador:
+** Dois tipos de escalanador:
+:PROPERTIES:
+:END:
+
 - tarefas
 - CPU
 
@@ -751,23 +753,76 @@ Bom algoritmo de escalonador
 -
 -
 
-First-come-First-Go
+** First-come-First-Go
+:PROPERTIES:
+:END:
 
-Shortest-job first
+- Obdece a ordem de chegada dos processos.
+- Algoritmo extremamente simples
+- facil de implementar com uma fila (FIFO)
+** Shortest-job first
+:PROPERTIES:
+:END:
+
+- Menor tarefa primeiro, no momento da execucao do processo
+  - Exemplo se um processo que ira ter um tempo de execucao menor naquele momento em que se vai executar o processo ele ainda nao chegou a fila e executado o menor atualmente em espera.
 - possivelmente tera o tempo media de espera menor
-- mas como e dificel perceber o tempo de execucao exato faz com que nem sempre seja real o que ele achava que iria ser o tempo mais baixo de media de espera
+- mas como e dificel perceber o tempo de execucao exato faz com que nem sempre seja o real o que ele achava que iria ser o tempo mais baixo de media de espera
 
-Priorits-Jobs First
+  Problemas:
+- Pode levar a um processo com tempo de execucao alto pode vir a ser esquecido pelo escalonador devido a entrada constante de outros processos com tempo de execucao menores.
+** Priorits-Jobs First
+:PROPERTIES:
+:END:
 
-Round-Robin
+- Cada processo tem um valor de prioridade
+- O processo com maior prioridade e escolhido.
+
+Problemas:
+- Pode levar a um processo com prioridade baixa vir a ser esquecido pelo escalonador devido a entrada constante de outros processos com prioridade menor
+
+** Round-Robin
+:PROPERTIES:
+:END:
+
+- programador define um tempo para o quantum.
 - todos os processador tem o seu predefenido
-- quando um acaba o tempo que tem ou bloqueia, outro processo entra logo em execucao
-- sendo que em cada vez eles tem um tempo predefinido para executar se for menor do que o tempo de execucao que ele tem volta a  fila depois de acabar o seu tempo ate que a execucao realmente acaba
+- quando um processo esgota o seu tempo de quantum, bloqueia por algum motivo ou termina, outro processo entra logo em execucao(normalmente e o que se encontra ha mais tempo na fila)
+- sendo que cada processo tem o seu tempo de execucao, se este exceder o tempo do quantum, ele volta a fila esperando que volte a ser executado.
+** Filas de Multiplos Niveis
+:PROPERTIES:
+:END:
 
-Filas de Multiplos Niveis
+- Fila e dividida em varias filas
+  - Cada fila tera o seu algoritmo de escalonamento e o seu quantum
+  - Um escalonador geral coordena os escalonadores das filas
+  - Foreground(processos mais interativos)
+    - Quantum menor
+    - RR
+  - Backgound(batch)
+    - Quantum maior
+    - FCFS
 
-Unix(time sharing)
+
+** Filas de Multiplos Niveis com Realimentacao
+:PROPERTIES:
+:END:
+
+- Extende o algoritmo anterior, mas permitindo que os processos possam ser deslocados entre filas consoante a sua utilizacao do CPU
+  - Se um processo tiver a usar muito o CPU pode ser movido para um fila com menor priodade
+- Processos que estejam a muito tempo filas de priodade menor vao sendo deslocados para filas de priodade maior, aplicando a tecnica do envelhecimento
+** Unix(time sharing)
+:PROPERTIES:
+:END:
 
 tem dois nivels os escalonadores em unix
 - nivel baixo
+  - Com Round-Robin
 - nivel mais alto
+
+- As prioridades dos processos prontos-a-executar sao atualizadas periodicamente(ex: a cada segundo)
+  - Objetivo e baixar priodade dos processos que menos usam o CPU e aumentar os que menos utilizam
+
+* Novo node
+:PROPERTIES:
+:END:

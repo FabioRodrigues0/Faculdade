@@ -482,9 +482,8 @@ Conclusão não existe limite
 ## Exercício 2:
 Considerar a função definida por:
 $$
-  f (x,y) = cases(#math.equation(block: true, numbering: none)[
-frac(x y, 2 x^(2)+ y^(2)) & space s e(x,y) !=(0,0) \ \ 0 quad quad quad & space s e(x,y) = 0
-])
+  f (x y) = 
+frac(x y , 2 x^(2)+ y^(2)) & space s e(x , y) !=(0,0) \ \ 0 quad quad quad & s e(x , y) = 0
 $$
 
 %%/cb%%
@@ -538,7 +537,7 @@ Não existe limite!
 
 %%cb:4.4 c:2%%
 ## Exercício 4:
-Considerar a função $f(x,y) = frac(x^2y,x^4+y^2)$
+Considerar a função $f(x,y) = x^2y / x^4+y^2$
 
 %%/cb%%
 
@@ -1250,7 +1249,7 @@ pontos do domínio $(x,y)$ onde $f(x_0,y_0) gt  f(x,y)$ e pontos do domínio $(x
 
 %%/cb%%
 
-%%cb:__new__1777410845526 c:3%%
+%%cb:16.1.3 c:3%%
 ### Exemplo 1:
 $$
 f(x,y) = y² - x²

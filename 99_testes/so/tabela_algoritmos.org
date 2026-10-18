@@ -1,0 +1,138 @@
+#+TITLE: SO — Tabela Comparativa Algoritmos de Escalonamento
+#+AUTHOR: Fabio Rodrigues
+#+STARTUP: overview
+#+FILETAGS: :contexto/SO:tipo/resumo:
+
+* Tabela Principal
+
+| Algoritmo            | Tipo           | Critério escolha   | Preempt.? | Vantagem                | Desvantagem                 |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| FCFS                 | Não-preemptivo | Ordem chegada      | Não       | • Simples               | • Efeito Comboio            |
+| First-Come,          |                | à fila Ready       |           | • Sem inanição          | • Curtos esperam longo      |
+| First-Served         |                |                    |           |                         | • Tempo médio espera alto   |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| SJF                  | Não-preemptivo | Menor tempo CPU    | Não       | • Tempo médio espera    | • Inanição processos longos |
+| Shortest             |                | estimado           |           | ótimo (entre            | • Precisa estimar burst CPU |
+| Job First            |                |                    |           | não-preemptivos)        |                             |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| SRTF                 | Preemptivo     | Menor tempo        | Sim       | • Versão preemptiva SJF | • Inanição                  |
+| Shortest Remaining   |                | restante           |           | • Ótimo tempo médio     | • Muitas trocas contexto    |
+| Time First           |                |                    |           | espera                  |                             |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| RR                   | Preemptivo     | Fatia tempo fixa   | Sim       | • Justo                 | • Quantum grande → ≈FCFS    |
+| Round-Robin          |                | (quantum), cíclica |           | • Bom p/ time-sharing   | • Quantum pequeno → colapso |
+|                      |                |                    |           | • Sem inanição          | por overhead                |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| Prioridades          | Não-preemptivo | Prioridade         | Não       | • Permite urgência      | • Inanição baixa prio.      |
+| (não-preempt.)       |                | mais alta          |           |                         | • Mitigar: envelhecimento   |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| Prioridades          | Preemptivo     | Prioridade         | Sim       | • Resposta rápida       | • Inanição baixa prio.      |
+| (preempt.)           |                | mais alta          |           | tarefas urgentes        | • Trocas contexto           |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| Filas Multinível     | Pode ser ambos | Fila fixa por      | Conforme  | • Separa foreground     | • Inanição filas baixas     |
+|                      |                | tipo processo      | fila      | /background             | • Rígido                    |
+|----------------------+----------------+--------------------+-----------+-------------------------+-----------------------------|
+| Filas Multinível     | Preemptivo     | Processo move-se   | Sim       | • Flexível              | • Complexo de configurar    |
+| c/ Realimentação     |                | entre filas        |           | • Adapta-se ao          | (nº filas, quantum, regras) |
+|                      |                |                    |           | comportamento           |                             |
+
+* Métricas (decorar)
+
+| Métrica           | Definição                    | Fórmula / Cálculo               |
+|-------------------+------------------------------+---------------------------------|
+| *Waiting Time*    | Tempo total na fila Ready    | Σ tempos espera                 |
+| *Turnaround Time* | Submissão → Conclusão        | Conclusão − Chegada             |
+| *Response Time*   | Submissão → 1ª resposta CPU  | Início 1ª execução − Chegada    |
+| *Throughput*      | Processos concluídos / tempo | #processos / tempo total        |
+| *Utilização CPU*  | % tempo CPU ocupado          | (CPU ativo / tempo total) × 100 |
+
+* Conceitos-Chave
+
+** Preemptivo vs Não-preemptivo
+- *Preemptivo:* SO pode tirar CPU a processo em execução sem ele terminar (timer, processo mais urgente)
+- *Não-preemptivo:* processo corre até terminar OU bloquear voluntariamente (E/S)
+- Preemptivo precisa de troca de contexto → overhead, mas dá mais responsividade
+
+** Efeito Comboio (FCFS)
+- Processos curtos aguardam término processo longo
+- Métrica mais prejudicada: /tempo médio espera/
+
+** Inanição (Starvation)
+- Processo nunca executa porque outros têm prioridade
+- Ocorre em: SJF/SRTF, Prioridades (ambos), Filas Multinível
+- /NÃO/ ocorre em: FCFS, RR
+- Mitigação: *Envelhecimento* (aging) — aumenta prioridade ao longo do tempo
+
+** Quantum (RR)
+- Muito grande → comporta-se como FCFS
+- Muito pequeno → desempenho colapsa por overhead trocas contexto
+- Ideal: ~80% bursts CPU < quantum
+
+** Troca de Contexto
+- Guardar estado atual do processo no *PCB* (Process Control Block)
+- Carregar estado próximo processo
+- Overhead puro (não trabalho útil)
+
+** Preempção
+- Capacidade do SO retirar CPU a processo em execução
+- NÃO é: fork, dividir por zero, carregar para cache
+
+* Exemplos de Cálculo
+
+** Exemplo FCFS
+
+Cenário: P1=24ms, P2=3ms, P3=3ms, todos chegam t=0, ordem P1→P2→P3.
+
+#+BEGIN_EXAMPLE
+Gantt: | P1 (24) | P2 (3) | P3 (3) |
+       0        24       27       30
+#+END_EXAMPLE
+
+- Waiting Time: P1=0, P2=24, P3=27
+- *Tempo médio espera* = (0 + 24 + 27) / 3 = *17 ms*
+- Turnaround: P1=24, P2=27, P3=30
+- *Turnaround médio* = (24+27+30)/3 = 27 ms
+
+Inverter ordem (P2→P3→P1): tempo médio espera = (0+3+6)/3 = 3 ms.
+→ FCFS sofre Efeito Comboio quando processo longo chega primeiro.
+
+** Exemplo SJF (não-preemptivo)
+
+Cenário: mesmos processos. SJF escolhe sempre o mais curto.
+
+#+BEGIN_EXAMPLE
+Gantt: | P2 (3) | P3 (3) | P1 (24) |
+       0        3        6         30
+#+END_EXAMPLE
+
+- Waiting: P2=0, P3=3, P1=6
+- *Tempo médio espera* = (0+3+6)/3 = *3 ms* (ótimo)
+
+** Exemplo RR (quantum=4)
+
+Cenário: P1=24, P2=3, P3=3, quantum=4ms.
+
+#+BEGIN_EXAMPLE
+Gantt: | P1 | P2 | P3 | P1 | P1 | P1 | P1 | P1 |
+       0    4    7    10   14   18   22   26   30
+#+END_EXAMPLE
+
+- P2: chega t=0, espera até t=4, executa 3ms, termina t=7. Waiting = 4
+- P3: chega t=0, espera 4+3=7, executa 3ms, termina t=10. Waiting = 7
+- P1: corre 4ms (0-4), espera 6ms (4-10), corre 20ms restantes (10-30). Waiting = 6
+- *Média* = (6+4+7)/3 ≈ 5.67 ms
+
+* Aplicação ao Teste Modelo II
+
+| Q   | Tema                   | GAP                            |
+|-----+------------------------+--------------------------------|
+| Q1  | RR característica      | Fatia tempo fixa cíclica       |
+| Q7  | Turnaround             | Submissão→conclusão            |
+| Q9  | SJF preemptivo         | Interrompe se novo for menor   |
+| Q16 | Troca contexto         | Guardar estado no PCB          |
+| Q18 | Efeito Comboio         | Curtos esperam longo           |
+| Q27 | SRTF                   | Versão preemptiva SJF          |
+| Q30 | Throughput             | #processos/tempo               |
+| Q33 | RR quantum pequeno     | Colapso por overhead           |
+| Q36 | Efeito Comboio métrica | Tempo médio espera             |
+| Q38 | Cálculo FCFS           | Diagrama Gantt → média waiting |

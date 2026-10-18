@@ -17,6 +17,27 @@ disciplina: AM2
 
 ---
 
+## Fichas e simulações recentes
+
+| Trabalho | Data | Tentadas | Estado | Por rever |
+|----------|------|:--------:|:------:|:---------:|
+| [[ficha_2_1/Ficha-2-1.pdf\|Ficha 2-1]] | 2026-06-21 | 1-2 parcial | corrigida em Typst | regra da cadeia, quociente, variável constante, Bernoulli ainda separado |
+| [[reforco_ficha_1_2/main.pdf\|Reforço Ficha 1 + Ficha 2]] | 2026-06-21 | 1-4 | correção parcial | confusão imagem vs esboço, domínio de soma de quadrados, reta excluída |
+| [[simulacao_final_am2/Test-sim.pdf\|Simulação Final AM2]] | 2026-06-21 | 1-3 | correção parcial | domínio de log, elipse, interpretação geométrica de derivadas |
+| [[simulacao_final_am2/Test-sim-2.pdf\|Simulação Final AM2 — continuação]] | 2026-06-21 | 4-6 parcial | correção parcial | domínio do disco vs densidade, Jacobiano, Bernoulli |
+
+### Pontos fracos atuais — Simulações/Fichas
+
+- **Imagem vs esboço:** imagem é o conjunto de valores de saída; esboço é desenho do domínio/região.
+- **Domínio vs função integranda/densidade:** em integrais, $D$ vem da região indicada no enunciado; a função dentro do integral é o que se integra.
+- **Disco de raio 2:** sempre $x^2+y^2\le 4$; o $4$ vem de $2^2$.
+- **Polares/Jacobiano:** em polares, $dA=r\,dr\,d\theta$; o fator $r$ não pode faltar.
+- **Bernoulli:** primeiro dividir para ficar na forma $y'+P(x)y=Q(x)y^n$; só depois identificar $P$, $Q$ e $n$.
+- **Elipse vs circunferência:** se os coeficientes de $x^2$ e $y^2$ são diferentes, a região é geralmente uma elipse.
+- **Interpretação geométrica:** derivadas parciais são inclinações/taxas de variação mantendo a outra variável fixa.
+
+---
+
 ## Teste 5 — Pontos fracos identificados
 
 - **Notação do domínio (operador lógico):** persistente — usar $\wedge$ (E), nunca $\cup$ (OU) entre condições do domínio

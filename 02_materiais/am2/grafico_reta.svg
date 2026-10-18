@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130" viewBox="0 0 220 130">
+  <rect width="220" height="130" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <path d="M45 104 L185 32" stroke="#2563eb" stroke-width="4" fill="none"/>
+  <path d="M45 104 L185 32 L185 104 Z" fill="#bfdbfe" opacity=".55"/>
+  <line x1="35" y1="104" x2="195" y2="104" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="55" y1="112" x2="55" y2="25" stroke="#64748b" stroke-width="1.4"/>
+  <text x="16" y="24" font-family="sans-serif" font-size="14" fill="#0f172a">reta</text>
+</svg>

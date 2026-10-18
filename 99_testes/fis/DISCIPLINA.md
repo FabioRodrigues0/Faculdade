@@ -50,41 +50,62 @@ tags:
 - Sistemas de roldanas — Máquina de Atwood: $a = \dfrac{m_2 - m_1}{m_2 + m_1} g$
 - Sistemas ligados por cabos; força de atrito (quando não desprezada)
 
-## Âmbito do 1.º Teste
+## Âmbito dos Testes
 
-> [!important] Matéria do 1.º teste
-> O primeiro teste cobre apenas até à **Ficha 4** (inclusive). A **Ficha 5 — Atrito e Movimento Circular** **não** sai no 1.º teste.
+> [!important] Matéria por momento de avaliação
+> O **1.º momento** cobre apenas até à **Ficha 4** (inclusive). A **Ficha 5 — Atrito e Movimento Circular** não saiu no 1.º momento.
 >
-> Blocos abrangidos no 1.º teste:
+> O **2.º momento** deve incidir sobretudo da **Ficha 5 até ao fim**.
+>
+> O **teste final** cobre **toda a matéria**: equivale à junção do 1.º e do 2.º momento. Para simulações de final, não gerar testes curtos de 5/6 perguntas; usar cerca de **10 a 12 exercícios ou blocos de exercícios com alíneas**, com cobertura equilibrada entre a matéria inicial e a matéria posterior.
+>
+> Atualização da aula de dúvidas de 2026-06-30: o teste final terá **9 perguntas no total**. Dessas, **4 perguntas** vêm de Ficha 1, Ficha 2, Ficha 3 e Ficha 4. As outras **5 perguntas** vêm da matéria posterior, sobretudo dos exercícios indicados:
+> - Ficha 5: exercícios 1, 2, 3 e 8
+> - Ficha 6: exercícios 1, 2, 3, 6, 7, 8, 9, 16, 18, 19 e 20
+> - Ficha 7: exercícios 2, 4, 5, 13, 14, 15 e 17
+>
+> Deve haver pelo menos um exercício de **molas**, exercícios onde seja preciso **derivar ou integrar**, e pode haver alíneas com valores incógnitos a descobrir por inversão de fórmulas.
+
+Blocos abrangidos no 1.º momento:
 > - Bloco 1 — Cinemática 1D
 > - Bloco 2 — Cinemática 2D e 3D
 > - Bloco 3 — Dinâmica / Leis de Newton
 > - Bloco 4 — Estática e Dinâmica com Cabos/Roldanas
+
+Blocos posteriores que entram no final:
+- Ficha 5 — Atrito e Movimento Circular
+- Ficha 6 — Trabalho e Energia Cinética
+- Ficha 7 — Energia Mecânica, Conservação e Molas
+- Conteúdos equivalentes das sebentas e apontamentos
 
 ## Instruções para /create-test
 
 Ao gerar uma simulação de teste para FIS:
 
 1. Ler pelo menos um dos PDFs de fichas listados em **Ficheiros de Referência** (fichas de exercícios e/ou resoluções)
-2. Incluir **pelo menos um exercício copiado verbatim** de uma ficha ou sebenta — a professora confirmou que pode sair um exercício exato
-3. Os restantes exercícios podem ser inspirados no estilo das fichas, mas com valores alterados
-4. Indicar claramente com uma nota qual o exercício retirado diretamente de uma ficha (ex: `> [!note] Retirado da Ficha 2, exercício 3`)
-5. Seguir o estilo e vocabulário típico da professora (ver secção abaixo)
+2. Para testes do professor do modelo de 2023, usar esse teste sobretudo como referência de **estrutura e estilo**: enunciado direto, perguntas curtas, valores numéricos, cotações claras e sem notas explicativas no enunciado
+3. Para o teste final, usar **9 perguntas**: 4 da matéria das Fichas 1 a 4 e 5 das Fichas 5 a 7, conforme atualização da aula de dúvidas
+4. Misturar conceitos dentro da mesma pergunta através de alíneas, sobretudo quando isso aproximar o teste da estrutura real
+5. Os exercícios podem ser inspirados nas fichas, sebentas e testes anteriores, com valores alterados
+6. Quando for treino baseado na professora da turma, pode incluir **pelo menos um exercício copiado verbatim** de uma ficha ou sebenta, porque foi referido que pode sair um exercício exato
+7. Quando for simulação do professor do modelo de 2023, evitar identificar no enunciado "retirado da ficha"; o teste real tende a apresentar só o problema
+8. Seguir o estilo e vocabulário típico observado nos enunciados reais e nas fichas
 
 ## Formato dos Testes
 
 > [!important] Exercício direto das fichas/aulas
 > A professora confirmou que pode aparecer no teste um exercício que seja **cópia exata** de um exercício dos PDFs de aula ou das fichas. Estudar os exercícios das fichas e das sebentas é essencial — não basta saber a teoria.
 
-> [!warning] Formato ainda não confirmado
-> Ainda não há um enunciado de teste real. O que se sabe é deduzido das fichas de exercícios.
+> [!note] Modelo de 2023
+> O teste de 2023 fornecido pelo utilizador corresponde ao **1.º momento**, portanto só serve diretamente para o estilo da primeira metade da matéria. Para o **final**, usar o mesmo tom e formato, mas aumentar a extensão para cobrir toda a matéria.
 
-### Estrutura esperada (baseada nas fichas)
+### Estrutura esperada
 - Exercícios divididos em subalíneas a), b), c)... com progressão lógica
 - Mistura de cálculo numérico e demonstração algébrica formal
 - Possível pedido de esboços gráficos ($x(t)$, $v(t)$, $a(t)$, trajetória)
 - Unidades sempre no SI
 - Problemas com contexto físico real (não abstratos)
+- Em simulações de final, preferir 10 a 12 blocos curtos em vez de 5 exercícios longos
 
 ### Estilo das perguntas
 
