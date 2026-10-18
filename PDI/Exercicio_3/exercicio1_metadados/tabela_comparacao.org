@@ -1,0 +1,147 @@
+#+begin_src bash :results output raw drawer
+dir="$HOME/Documents/Exercicio_3/exercicio1_metadados"
+exiftool="$HOME/Documents/Exercicio_3/Image-ExifTool-13.59/exiftool"
+ficheiros=(documento.pdf foto.jpg video_exemplo.mp4 video_info.txt)
+
+# Cab colunas
+printf '| Atributo |'
+printf ' %s |' "${ficheiros[@]}"
+printf '\n| <16> |'
+printf ' <16> |%.0s' "${ficheiros[@]}"
+printf '\n|-\n'
+
+for f in "${ficheiros[@]}"; do
+  echo "@@FICHEIRO@@"
+  "$exiftool" -charset exif=Latin "$dir/$f"
+done | iconv -f UTF-8 -t UTF-8 -c | awk -v prefixo="$HOME/Documents/" '
+  /^@@FICHEIRO@@$/ { n++; next }
+  {
+    p = index($0, ":")
+    if (p == 0) next
+    chave = substr($0, 1, p - 1); gsub(/ +$/, "", chave)
+    valor = substr($0, p + 1);    gsub(/^ +| +$/, "", valor)
+    # Remove /home/fabio/Documents/ do início dos caminhos
+    if (index(valor, prefixo) == 1) valor = substr(valor, length(prefixo) + 1)
+    if (!(chave in visto)) { visto[chave] = 1; chaves[++k] = chave }
+    v[chave, n] = valor
+  }
+  END {
+    for (j = 1; j <= k; j++) {
+      printf "| %s |", chaves[j]
+      for (i = 1; i <= n; i++) {
+        cel = ((chaves[j], i) in v) ? v[chaves[j], i] : "—"
+        if (length(cel) > 40) cel = substr(cel, 1, 39) "…"
+        printf " %s |", cel
+      }
+      print ""
+    }
+  }' | sort
+#+end_src
+#+RESULTS:
+:results:
+| Atributo                    | documento.pdf                            | foto.jpg                                 | video_exemplo.mp4                        | video_info.txt                   |
+| <16>                        | <16>                                     | <16>                                     | <16>                                     | <16>                             |
+|-----------------------------+------------------------------------------+------------------------------------------+------------------------------------------+----------------------------------|
+| Album                       | —                                        | —                                        | Álbum Exemplo                            | —                                |
+| Artist                      | —                                        | Fotógrafo Exemplo                        | Artista Exemplo                          | —                                |
+| Average Bitrate             | —                                        | —                                        | 4448                                     | —                                |
+| Avg Bitrate                 | —                                        | —                                        | 4.45 kbps                                | —                                |
+| Bit Depth                   | —                                        | —                                        | 24                                       | —                                |
+| Bits Per Sample             | —                                        | 8                                        | —                                        | —                                |
+| Buffer Size                 | —                                        | —                                        | 0                                        | —                                |
+| Byte Order Mark             | —                                        | —                                        | —                                        | No                               |
+| Camera Model Name           | —                                        | Canon EOS R5                             | —                                        | —                                |
+| Color Components            | —                                        | 3                                        | —                                        | —                                |
+| Comment                     | —                                        | —                                        | Ficheiro MP4 de exemplo para demonstraç… | —                                |
+| Compatible Brands           | —                                        | —                                        | isom, iso2, avc1, mp41                   | —                                |
+| Compressor ID               | —                                        | —                                        | avc1                                     | —                                |
+| Compressor Name             | —                                        | —                                        | Lavc59.37.100 libx264                    | —                                |
+| Content Create Date         | —                                        | —                                        | 2025                                     | —                                |
+| Copyright                   | —                                        | Copyright Exemplo 2025                   | —                                        | —                                |
+| Create Date                 | 2025:09:27 15:51:59+00:00                | —                                        | 0000:00:00 00:00:00                      | —                                |
+| Creator                     | Mozilla/5.0 (X11; Linux x86_64) AppleWe… | —                                        | —                                        | —                                |
+| Current Time                | —                                        | —                                        | 0 s                                      | —                                |
+| Date/Time Original          | —                                        | 2025:09:27 15:52:40                      | —                                        | —                                |
+| Directory                   | Exercicio_3/exercicio1_metadados         | Exercicio_3/exercicio1_metadados         | Exercicio_3/exercicio1_metadados         | Exercicio_3/exercicio1_metadados |
+| Duration                    | —                                        | —                                        | 3.00 s                                   | —                                |
+| Encoder                     | —                                        | —                                        | Lavf59.27.100                            | —                                |
+| Encoding Process            | —                                        | Baseline DCT, Huffman coding             | —                                        | —                                |
+| Exif Byte Order             | —                                        | Big-endian (Motorola, MM)                | —                                        | —                                |
+| ExifTool Version Number     | 13.59                                    | 13.59                                    | 13.59                                    | 13.59                            |
+| File Access Date/Time       | 2026:10:10 08:19:54+01:00                | 2026:10:10 08:19:54+01:00                | 2026:10:10 08:12:08+01:00                | 2026:10:10 08:19:54+01:00        |
+| File Inode Change Date/Time | 2026:10:10 08:12:07+01:00                | 2026:10:10 08:12:07+01:00                | 2026:10:10 08:12:07+01:00                | 2026:10:10 08:12:07+01:00        |
+| File Modification Date/Time | 2025:09:27 16:51:58+01:00                | 2025:09:27 16:52:40+01:00                | 2025:09:27 17:16:58+01:00                | 2025:09:27 17:19:38+01:00        |
+| File Name                   | documento.pdf                            | foto.jpg                                 | video_exemplo.mp4                        | video_info.txt                   |
+| File Permissions            | -rw-rw-rw-                               | -rw-rw-rw-                               | -rw-rw-rw-                               | -rw-rw-rw-                       |
+| File Size                   | 47 kB                                    | 27 kB                                    | 3.1 kB                                   | 1710 bytes                       |
+| File Type Extension         | pdf                                      | jpg                                      | mp4                                      | txt                              |
+| File Type                   | PDF                                      | JPEG                                     | MP4                                      | TXT                              |
+| Genre                       | —                                        | —                                        | Exemplo                                  | —                                |
+| Graphics Mode               | —                                        | —                                        | srcCopy                                  | —                                |
+| Handler Description         | —                                        | —                                        | VideoHandler                             | —                                |
+| Handler Type                | —                                        | —                                        | Metadata                                 | —                                |
+| Handler Vendor ID           | —                                        | —                                        | Apple                                    | —                                |
+| Image Description           | —                                        | Exemplo de imagem para exercício de met… | —                                        | —                                |
+| Image Height                | —                                        | 600                                      | 240                                      | —                                |
+| Image Size                  | —                                        | 800x600                                  | 320x240                                  | —                                |
+| Image Width                 | —                                        | 800                                      | 320                                      | —                                |
+| JFIF Version                | —                                        | 1.01                                     | —                                        | —                                |
+| Language                    | pt                                       | —                                        | —                                        | —                                |
+| Linearized                  | No                                       | —                                        | —                                        | —                                |
+| Line Count                  | —                                        | —                                        | —                                        | 51                               |
+| Major Brand                 | —                                        | —                                        | MP4 Base Media v1 [IS0 14496-12:2003]    | —                                |
+| Make                        | —                                        | Canon                                    | —                                        | —                                |
+| Matrix Structure            | —                                        | —                                        | 1 0 0 0 1 0 0 0 1                        | —                                |
+| Max Bitrate                 | —                                        | —                                        | 4448                                     | —                                |
+| Media Create Date           | —                                        | —                                        | 0000:00:00 00:00:00                      | —                                |
+| Media Data Offset           | —                                        | —                                        | 48                                       | —                                |
+| Media Data Size             | —                                        | —                                        | 1668                                     | —                                |
+| Media Duration              | —                                        | —                                        | 3.00 s                                   | —                                |
+| Media Header Version        | —                                        | —                                        | 0                                        | —                                |
+| Media Language Code         | —                                        | —                                        | und                                      | —                                |
+| Media Modify Date           | —                                        | —                                        | 0000:00:00 00:00:00                      | —                                |
+| Media Time Scale            | —                                        | —                                        | 12800                                    | —                                |
+| Megapixels                  | —                                        | 0.480                                    | 0.077                                    | —                                |
+| MIME Encoding               | —                                        | —                                        | —                                        | utf-8                            |
+| MIME Type                   | application/pdf                          | image/jpeg                               | video/mp4                                | text/plain                       |
+| Minor Version               | —                                        | —                                        | 0.2.0                                    | —                                |
+| Modify Date                 | 2025:09:27 15:51:59+00:00                | 2025:09:27 15:52:40                      | 0000:00:00 00:00:00                      | —                                |
+| Movie Header Version        | —                                        | —                                        | 0                                        | —                                |
+| Newlines                    | —                                        | —                                        | —                                        | Unix LF                          |
+| Next Track ID               | —                                        | —                                        | 2                                        | —                                |
+| Op Color                    | —                                        | —                                        | 0 0 0                                    | —                                |
+| Page Count                  | 1                                        | —                                        | —                                        | —                                |
+| PDF Version                 | 1.4                                      | —                                        | —                                        | —                                |
+| Pixel Aspect Ratio          | —                                        | —                                        | 1:1                                      | —                                |
+| Poster Time                 | —                                        | —                                        | 0 s                                      | —                                |
+| Preferred Rate              | —                                        | —                                        | 1                                        | —                                |
+| Preferred Volume            | —                                        | —                                        | 100.00%                                  | —                                |
+| Preview Duration            | —                                        | —                                        | 0 s                                      | —                                |
+| Preview Time                | —                                        | —                                        | 0 s                                      | —                                |
+| Producer                    | Skia/PDF m140                            | —                                        | —                                        | —                                |
+| Resolution Unit             | —                                        | None                                     | —                                        | —                                |
+| Rotation                    | —                                        | —                                        | 0                                        | —                                |
+| Selection Duration          | —                                        | —                                        | 0 s                                      | —                                |
+| Selection Time              | —                                        | —                                        | 0 s                                      | —                                |
+| Software                    | —                                        | PIL Python                               | —                                        | —                                |
+| Source Image Height         | —                                        | —                                        | 240                                      | —                                |
+| Source Image Width          | —                                        | —                                        | 320                                      | —                                |
+| Tagged PDF                  | Yes                                      | —                                        | —                                        | —                                |
+| Time Scale                  | —                                        | —                                        | 1000                                     | —                                |
+| Title                       | Exemplo PDF Metadados                    | —                                        | Vídeo Exemplo                            | —                                |
+| Track Create Date           | —                                        | —                                        | 0000:00:00 00:00:00                      | —                                |
+| Track Duration              | —                                        | —                                        | 3.00 s                                   | —                                |
+| Track Header Version        | —                                        | —                                        | 0                                        | —                                |
+| Track ID                    | —                                        | —                                        | 1                                        | —                                |
+| Track Layer                 | —                                        | —                                        | 0                                        | —                                |
+| Track Modify Date           | —                                        | —                                        | 0000:00:00 00:00:00                      | —                                |
+| Track Number                | —                                        | —                                        | 1 of 1                                   | —                                |
+| Track Volume                | —                                        | —                                        | 0.00%                                    | —                                |
+| User Comment                | —                                        | Exercicio metadados                      | —                                        | —                                |
+| Video Frame Rate            | —                                        | —                                        | 25                                       | —                                |
+| Warning                     | —                                        | Invalid EXIF text encoding for UserComm… | —                                        | —                                |
+| Word Count                  | —                                        | —                                        | —                                        | 207                              |
+| X Resolution                | —                                        | 1                                        | 72                                       | —                                |
+| Y Cb Cr Sub Sampling        | —                                        | YCbCr4:2:0 (2 2)                         | —                                        | —                                |
+| Y Resolution                | —                                        | 1                                        | 72                                       | —                                |
+:end:

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="130" viewBox="0 0 220 130">
-  <rect width="220" height="130" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-  <path d="M72 24 C176 52 176 78 72 106 L190 106 L190 24 Z" fill="#bfdbfe" opacity=".55"/>
-  <path d="M72 24 C176 52 176 78 72 106" fill="none" stroke="#2563eb" stroke-width="4"/>
-  <line x1="28" y1="65" x2="190" y2="65" stroke="#64748b" stroke-width="1.4"/>
-  <line x1="72" y1="112" x2="72" y2="18" stroke="#64748b" stroke-width="1.4"/>
-  <text x="145" y="60" font-family="sans-serif" font-size="12" fill="#334155">direita</text>
-</svg>

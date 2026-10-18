@@ -221,3 +221,7 @@ CLAUDE.md
 *.iml
 **/out/
 **/Resolução_folha1.pdf
+
+### Gradle / IDE output ###
+.gradle/
+**/bin/

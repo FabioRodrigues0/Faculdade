@@ -1,3 +1,6 @@
-[submodule "03_trabalhos_praticos/pc/projeto_final"]
-	path = 03_trabalhos_praticos/pc/projeto_final
+[submodule "PC/projeto_4"]
+	path = PC/projeto_4
+	url = https://github.com/FabioRodrigues0/projeto_4.git
+[submodule "PC/projeto_final"]
+	path = PC/projeto_final
 	url = https://github.com/FabioRodrigues0/projecto_final.git

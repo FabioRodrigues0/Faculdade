@@ -1,0 +1,98 @@
+#+begin_src python :results output raw drawer
+import io
+import re
+import unicodedata
+import pandas as pd
+
+caminho = "~/Documents/Exercicio_3/exercicio3_classificacao/titulos_artigos.csv"
+
+linhas = pd.read_csv(caminho, sep="\t", header=None)[0]
+df = pd.read_csv(io.StringIO("\n".join(linhas)))
+
+categorias = {
+    "Literatura": ["obra", "poesia"],
+    "Tecnologia": ["machine learning", "robótica", "redes sociais", "tecnologia", "digitalização", "sistemas de informação"],
+    "Saúde": ["saúde", "oncologia"],
+    "Economia": ["económico", "económica", "económicos", "económicas", "economia", "criptomoedas", "marketing digital"],
+    "Ciências": ["ambiental", "ambientais", "ambiente", "desastres naturais", "física quântica", "estudo sobre os efeitos"],
+    "História": ["século", "mediterrânica"]
+}
+
+coluna = "titulo"
+
+def normalizar(texto):
+    texto = unicodedata.normalize("NFKD", str(texto).lower())
+    return "".join(c for c in texto if not unicodedata.combining(c))
+
+padroes = {
+    cat: re.compile(r"\b(?:" + "|".join(re.escape(normalizar(p)) for p in palavras) + r")\b")
+    for cat, palavras in categorias.items()
+}
+
+
+def classificar(texto):
+    texto = normalizar(texto)
+    encontradas = [cat for cat, padrao in padroes.items() if padrao.search(texto)]
+    return encontradas or ["Sem categoria"]
+
+
+df["categoria"] = df[coluna].apply(classificar)
+df = df.explode("categoria")
+
+
+for categoria in [*categorias, "Sem categoria"]:
+    grupo = df[df["categoria"] == categoria]
+    if grupo.empty:
+        continue
+    print(f"#+caption: {categoria} ({len(grupo)} artigos)")
+    print(grupo.drop(columns="categoria").to_markdown(tablefmt="orgtbl", index=False))
+    print()
+#+end_src
+
+#+RESULTS:
+:results:
+#+caption: Literatura (2 artigos)
+| id | titulo                                       | categoria_sugerida |
+|----+----------------------------------------------+--------------------|
+|  2 | Análise literária da obra de Fernando Pessoa | Literatura         |
+|  7 | A poesia modernista Em Portugal              | Literatura         |
+
+#+caption: Tecnologia (6 artigos)
+|   id | titulo                                              | categoria_sugerida   |
+|------+-----------------------------------------------------+----------------------|
+|    6 | Impacto das redes sociais na política contemporânea | Tecnologia/Política  |
+|    9 | A evolução dos sistemas de informação               | Tecnologia           |
+|   12 | Novos algoritmos em machine learning                | Tecnologia           |
+|   15 | Património cultural e digitalização                 | Cultura/Tecnologia   |
+|   18 | Robótica colaborativa nas indústrias                | Tecnologia           |
+|   19 | Filosofia contemporânea e ética da tecnologia       | Filosofia            |
+
+#+caption: Saúde (2 artigos)
+|   id | titulo                                              | categoria_sugerida   |
+|------+-----------------------------------------------------+----------------------|
+|    1 | Avanços na inteligência artificial aplicada à saúde | Tecnologia           |
+|   14 | Avanços na oncologia e tratamentos personalizados   | Saúde                |
+
+#+caption: Economia (4 artigos)
+|   id | titulo                                            | categoria_sugerida   |
+|------+---------------------------------------------------+----------------------|
+|    3 | Crescimento económico global em 2023              | Economia             |
+|   10 | Tendências de marketing digital                   | Economia/Tecnologia  |
+|   16 | Blockchain e criptomoedas: riscos e oportunidades | Tecnologia/Economia  |
+|   17 | Economia circular e sustentabilidade              | Ambiente/Economia    |
+
+#+caption: Ciências (4 artigos)
+|   id | titulo                                                | categoria_sugerida   |
+|------+-------------------------------------------------------+----------------------|
+|    4 | Desafios da preservação ambiental nos oceanos         | Ambiente             |
+|    5 | Estudo sobre os efeitos da música clássica no cérebro | Ciências             |
+|    8 | As novas fronteiras da física quântica                | Ciências             |
+|   20 | Modelos de previsão de desastres naturais             | Ciências/Ambiente    |
+
+#+caption: História (2 artigos)
+|   id | titulo                                       | categoria_sugerida   |
+|------+----------------------------------------------+----------------------|
+|   11 | Educação inclusiva no século XXI             | Educação             |
+|   13 | Estudos de caso em arqueologia mediterrânica | História/Arqueologia |
+
+:end:

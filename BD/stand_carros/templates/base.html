@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Stand Automóvel{% endblock %} · StandBD</title>
+
+  {# Tailwind via Play CDN — suficiente para projeto académico (sem build step) #}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  {# ------------------------- Navegação ------------------------- #}
+  <header class="bg-slate-900 text-white shadow">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="{{ url_for('index') }}" class="text-xl font-bold tracking-tight">
+        Stand<span class="text-amber-400">BD</span>
+      </a>
+      <div class="flex gap-6 text-sm font-medium">
+        <a href="{{ url_for('index') }}"
+           class="hover:text-amber-400 {{ 'text-amber-400' if request.endpoint == 'index' }}">Veículos</a>
+        <a href="{{ url_for('admin') }}"
+           class="hover:text-amber-400 {{ 'text-amber-400' if request.endpoint == 'admin' }}">Administração</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+
+    {# ------------------- Mensagens flash ------------------- #}
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% if mensagens %}
+        <div class="space-y-2 mb-6">
+          {% for categoria, msg in mensagens %}
+            <div class="rounded-lg px-4 py-3 text-sm border
+                        {{ 'bg-red-50 border-red-200 text-red-800' if categoria == 'erro'
+                           else 'bg-emerald-50 border-emerald-200 text-emerald-800' }}">
+              {{ msg }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    Projeto de Bases de Dados · Flask + SQL Server
+  </footer>
+</body>
+</html>

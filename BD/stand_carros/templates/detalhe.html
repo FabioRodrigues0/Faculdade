@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ veiculo.marca }} {{ veiculo.modelo }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" class="text-sm text-slate-500 hover:text-slate-800">&larr; Voltar à listagem</a>
+
+<div class="grid lg:grid-cols-[1fr_380px] gap-8 mt-4">
+
+  {# ---------------------- Ficha técnica ---------------------- #}
+  <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <img src="{{ veiculo.imagem_url or url_for('static', filename='img/placeholder.svg') }}"
+         alt="{{ veiculo.marca }} {{ veiculo.modelo }}"
+         class="w-full aspect-video object-cover bg-slate-100">
+
+    <div class="p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold">{{ veiculo.marca }} {{ veiculo.modelo }}</h1>
+          <p class="text-slate-500">{{ veiculo.ano }}</p>
+        </div>
+        <p class="text-3xl font-bold text-amber-600">{{ veiculo.preco|euro }}</p>
+      </div>
+
+      <h2 class="font-semibold text-lg mt-8 mb-3">Ficha técnica</h2>
+      <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {% for rotulo, valor in [
+             ('Marca', veiculo.marca),
+             ('Ano', veiculo.ano),
+             ('Quilometragem', veiculo.quilometragem|km),
+             ('Combustível', veiculo.combustivel)] %}
+          <div class="bg-slate-50 rounded-lg p-3">
+            <dt class="text-xs uppercase tracking-wide text-slate-500">{{ rotulo }}</dt>
+            <dd class="font-semibold mt-1">{{ valor }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+
+      <p class="mt-6 text-sm">
+        Estado:
+        {% if veiculo.disponivel %}
+          <span class="font-semibold text-emerald-600">Disponível</span>
+        {% else %}
+          <span class="font-semibold text-red-600">Vendido</span>
+        {% endif %}
+      </p>
+    </div>
+  </section>
+
+  {# ---------------------- Agendar test drive ---------------------- #}
+  <aside>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 lg:sticky lg:top-6">
+      <h2 class="font-semibold text-lg mb-4">Agendar test drive</h2>
+
+      {% if veiculo.disponivel %}
+        <form method="post" action="{{ url_for('agendar_testdrive', veiculo_id=veiculo.id) }}" class="space-y-3">
+          <label class="block">
+            <span class="label">Nome *</span>
+            <input name="nome" required class="input" value="{{ form.nome }}">
+          </label>
+          <label class="block">
+            <span class="label">Email *</span>
+            <input type="email" name="email" required class="input" value="{{ form.email }}">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="label">Telefone</span>
+              <input type="tel" name="telefone" class="input" value="{{ form.telefone }}">
+            </label>
+            <label class="block">
+              <span class="label">NIF *</span>
+              <input name="nif" required pattern="\d{9}" maxlength="9" class="input" value="{{ form.nif }}">
+            </label>
+          </div>
+          <label class="block">
+            <span class="label">Data e hora *</span>
+            <input type="datetime-local" name="data_hora" required class="input" value="{{ form.data_hora }}">
+          </label>
+          <label class="block">
+            <span class="label">Observações</span>
+            <textarea name="observacoes" rows="3" class="input">{{ form.observacoes }}</textarea>
+          </label>
+          <button class="btn-primary w-full">Agendar</button>
+        </form>
+      {% else %}
+        <p class="text-sm text-slate-500">Este veículo já foi vendido e não está disponível para test drive.</p>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

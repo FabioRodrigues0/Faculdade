@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}Administração{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-2">Administração</h1>
+<nav class="flex flex-wrap gap-4 text-sm mb-8 text-slate-500">
+  <a href="#veiculos" class="hover:text-slate-900">Veículos ({{ veiculos|length }})</a>
+  <a href="#clientes" class="hover:text-slate-900">Clientes ({{ clientes|length }})</a>
+  <a href="#vendas" class="hover:text-slate-900">Vendas ({{ vendas|length }})</a>
+  <a href="#testdrives" class="hover:text-slate-900">Test drives ({{ testdrives|length }})</a>
+</nav>
+
+{# =====================================================================
+   VEÍCULOS — formulário (criar/editar) + tabela
+   ===================================================================== #}
+<section id="veiculos" class="mb-12 scroll-mt-6">
+  <h2 class="text-2xl font-semibold mb-4">Veículos</h2>
+
+  {% set v = veiculo_edit or {} %}
+  <form method="post"
+        action="{{ url_for('guardar_veiculo', veiculo_id=v.id) if v else url_for('guardar_veiculo') }}"
+        class="bg-white rounded-xl border border-slate-200 p-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <h3 class="sm:col-span-2 lg:col-span-4 font-semibold">
+      {{ 'Editar veículo #' ~ v.id if v else 'Novo veículo' }}
+    </h3>
+    <label><span class="label">Marca *</span>
+      <input name="marca" required class="input" value="{{ v.marca }}"></label>
+    <label><span class="label">Modelo *</span>
+      <input name="modelo" required class="input" value="{{ v.modelo }}"></label>
+    <label><span class="label">Ano *</span>
+      <input type="number" name="ano" required min="1950" max="2100" class="input" value="{{ v.ano }}"></label>
+    <label><span class="label">Preço (€) *</span>
+      <input type="number" name="preco" required min="0" step="0.01" class="input" value="{{ v.preco }}"></label>
+    <label><span class="label">Quilometragem *</span>
+      <input type="number" name="quilometragem" required min="0" class="input" value="{{ v.quilometragem }}"></label>
+    <label><span class="label">Combustível *</span>
+      <select name="combustivel" class="input">
+        {% for c in COMBUSTIVEIS %}
+          <option {{ 'selected' if v.combustivel == c }}>{{ c }}</option>
+        {% endfor %}
+      </select></label>
+    <label class="lg:col-span-2"><span class="label">URL da imagem</span>
+      <input type="url" name="imagem_url" class="input" value="{{ v.imagem_url or '' }}"></label>
+    <label class="flex items-center gap-2 text-sm">
+      <input type="checkbox" name="disponivel" value="1" {{ 'checked' if not v or v.disponivel }}>
+      Disponível
+    </label>
+    <div class="sm:col-span-2 lg:col-span-3 flex gap-2 justify-end">
+      {% if v %}<a href="{{ url_for('admin', _anchor='veiculos') }}" class="btn-secondary">Cancelar</a>{% endif %}
+      <button class="btn-primary">{{ 'Guardar alterações' if v else 'Adicionar veículo' }}</button>
+    </div>
+  </form>
+
+  <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="tabela">
+      <thead><tr>
+        <th>#</th><th>Marca / Modelo</th><th>Ano</th><th>Km</th><th>Combustível</th>
+        <th class="text-right">Preço</th><th>Estado</th><th></th>
+      </tr></thead>
+      <tbody>
+        {% for x in veiculos %}
+          <tr>
+            <td>{{ x.id }}</td>
+            <td><a href="{{ url_for('detalhe', veiculo_id=x.id) }}" class="font-medium hover:underline">{{ x.marca }} {{ x.modelo }}</a></td>
+            <td>{{ x.ano }}</td>
+            <td>{{ x.quilometragem|km }}</td>
+            <td>{{ x.combustivel }}</td>
+            <td class="text-right">{{ x.preco|euro }}</td>
+            <td>
+              {% if x.disponivel %}<span class="text-emerald-600">Disponível</span>
+              {% else %}<span class="text-red-600">Vendido</span>{% endif %}
+            </td>
+            <td class="whitespace-nowrap text-right">
+              <a href="{{ url_for('admin', editar_veiculo=x.id, _anchor='veiculos') }}" class="text-sm text-slate-600 hover:underline mr-2">Editar</a>
+              <form method="post" action="{{ url_for('remover_veiculo', veiculo_id=x.id) }}" class="inline"
+                    onsubmit='return confirm({{ ("Remover " ~ x.marca ~ " " ~ x.modelo ~ "?")|tojson }});'>
+                <button class="btn-danger">Apagar</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8" class="text-center text-slate-500 py-6">Sem veículos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# =====================================================================
+   CLIENTES
+   ===================================================================== #}
+<section id="clientes" class="mb-12 scroll-mt-6">
+  <h2 class="text-2xl font-semibold mb-4">Clientes</h2>
+
+  {% set c = cliente_edit or {} %}
+  <form method="post"
+        action="{{ url_for('guardar_cliente', cliente_id=c.id) if c else url_for('guardar_cliente') }}"
+        class="bg-white rounded-xl border border-slate-200 p-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6 items-end">
+    <h3 class="sm:col-span-2 lg:col-span-5 font-semibold">
+      {{ 'Editar cliente #' ~ c.id if c else 'Novo cliente' }}
+    </h3>
+    <label><span class="label">Nome *</span>
+      <input name="nome" required class="input" value="{{ c.nome }}"></label>
+    <label><span class="label">Email *</span>
+      <input type="email" name="email" required class="input" value="{{ c.email }}"></label>
+    <label><span class="label">Telefone</span>
+      <input type="tel" name="telefone" class="input" value="{{ c.telefone or '' }}"></label>
+    <label><span class="label">NIF *</span>
+      <input name="nif" required pattern="\d{9}" maxlength="9" class="input" value="{{ c.nif }}"></label>
+    <div class="flex gap-2">
+      {% if c %}<a href="{{ url_for('admin', _anchor='clientes') }}" class="btn-secondary">Cancelar</a>{% endif %}
+      <button class="btn-primary flex-1">{{ 'Guardar' if c else 'Adicionar' }}</button>
+    </div>
+  </form>
+
+  <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="tabela">
+      <thead><tr><th>#</th><th>Nome</th><th>Email</th><th>Telefone</th><th>NIF</th><th></th></tr></thead>
+      <tbody>
+        {% for x in clientes %}
+          <tr>
+            <td>{{ x.id }}</td>
+            <td class="font-medium">{{ x.nome }}</td>
+            <td>{{ x.email }}</td>
+            <td>{{ x.telefone or '—' }}</td>
+            <td class="font-mono">{{ x.nif }}</td>
+            <td class="whitespace-nowrap text-right">
+              <a href="{{ url_for('admin', editar_cliente=x.id, _anchor='clientes') }}" class="text-sm text-slate-600 hover:underline mr-2">Editar</a>
+              <form method="post" action="{{ url_for('remover_cliente', cliente_id=x.id) }}" class="inline"
+                    onsubmit='return confirm({{ ("Remover " ~ x.nome ~ "? Os test drives do cliente também serão apagados.")|tojson }});'>
+                <button class="btn-danger">Apagar</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-slate-500 py-6">Sem clientes.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# =====================================================================
+   VENDAS
+   ===================================================================== #}
+<section id="vendas" class="mb-12 scroll-mt-6">
+  <h2 class="text-2xl font-semibold mb-4">Vendas</h2>
+
+  <form method="post" action="{{ url_for('nova_venda') }}"
+        class="bg-white rounded-xl border border-slate-200 p-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 items-end">
+    <h3 class="sm:col-span-2 lg:col-span-4 font-semibold">Registar venda</h3>
+    <label><span class="label">Cliente *</span>
+      <select name="cliente_id" required class="input">
+        <option value="">— escolher —</option>
+        {% for x in clientes %}<option value="{{ x.id }}">{{ x.nome }} ({{ x.nif }})</option>{% endfor %}
+      </select></label>
+    <label><span class="label">Veículo disponível *</span>
+      <select name="veiculo_id" required class="input">
+        <option value="">— escolher —</option>
+        {% for x in veiculos_disponiveis %}
+          <option value="{{ x.id }}">{{ x.marca }} {{ x.modelo }} · {{ x.preco|euro }}</option>
+        {% endfor %}
+      </select></label>
+    <label><span class="label">Preço final (vazio = preço de tabela)</span>
+      <input type="number" name="preco_final" min="0" step="0.01" class="input"></label>
+    <button class="btn-primary">Registar venda</button>
+  </form>
+
+  <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="tabela">
+      <thead><tr><th>#</th><th>Data</th><th>Cliente</th><th>Veículo</th><th class="text-right">Preço final</th><th></th></tr></thead>
+      <tbody>
+        {% for x in vendas %}
+          <tr>
+            <td>{{ x.id }}</td>
+            <td>{{ x.data_venda|data_hora }}</td>
+            <td>{{ x.cliente_nome }} <span class="text-slate-400 font-mono text-xs">{{ x.cliente_nif }}</span></td>
+            <td>{{ x.marca }} {{ x.modelo }} ({{ x.ano }})</td>
+            <td class="text-right font-semibold">{{ x.preco_final|euro }}</td>
+            <td class="text-right">
+              <form method="post" action="{{ url_for('cancelar_venda', venda_id=x.id) }}"
+                    onsubmit="return confirm('Anular esta venda?');">
+                <button class="btn-danger">Anular</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-slate-500 py-6">Sem vendas registadas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# =====================================================================
+   TEST DRIVES
+   ===================================================================== #}
+<section id="testdrives" class="scroll-mt-6">
+  <h2 class="text-2xl font-semibold mb-4">Test drives</h2>
+
+  <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="tabela">
+      <thead><tr><th>#</th><th>Data/hora</th><th>Cliente</th><th>Veículo</th><th>Observações</th><th>Estado</th></tr></thead>
+      <tbody>
+        {% for x in testdrives %}
+          <tr>
+            <td>{{ x.id }}</td>
+            <td class="whitespace-nowrap">{{ x.data_hora|data_hora }}</td>
+            <td>{{ x.cliente_nome }}<br><span class="text-xs text-slate-400">{{ x.cliente_telefone or '' }}</span></td>
+            <td>{{ x.marca }} {{ x.modelo }}</td>
+            <td class="text-slate-500 max-w-xs">{{ x.observacoes or '—' }}</td>
+            <td>
+              {# Alterar estado: submete automaticamente ao escolher #}
+              <form method="post" action="{{ url_for('mudar_estado_testdrive', testdrive_id=x.id) }}">
+                <select name="estado" class="input !w-auto !py-1" onchange="this.form.submit()">
+                  {% for e in ESTADOS_TESTDRIVE %}
+                    <option {{ 'selected' if x.estado == e }}>{{ e }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-slate-500 py-6">Sem test drives agendados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

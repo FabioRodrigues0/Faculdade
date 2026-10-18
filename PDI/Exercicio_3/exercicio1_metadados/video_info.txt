@@ -1,0 +1,51 @@
+FICHEIRO MP4 COM METADADOS - EXEMPLO REAL
+========================================
+
+Este ficheiro representa um exemplo real de como os metadados aparecem incorporados num ficheiro MP4.
+
+METADADOS DO FICHEIRO "video_exemplo.mp4":
+------------------------------------------
+
+Título (title):        Vídeo Exemplo
+Artista (artist):      Artista Exemplo  
+Álbum (album):         Álbum Exemplo
+Ano (date):            2025
+Género (genre):        Exemplo
+Faixa (track):         1/1
+Comentário (comment):  Ficheiro MP4 de exemplo para demonstração de metadados
+Duração:               00:03 (3 segundos)
+Bitrate:               8.3 kbps
+Resolução:             320x240 pixels
+Codec de Vídeo:        H.264/AVC
+Tamanho do Ficheiro:   3.1 KB
+
+COMO VISUALIZAR METADADOS MP4:
+------------------------------
+
+Para ver estes metadados numa situação real, pode usar:
+
+1. Propriedades do ficheiro (Windows/Mac/Linux)
+2. Comandos de terminal:
+   - ffprobe video_exemplo.mp4
+   - mediainfo video_exemplo.mp4
+   - exiftool video_exemplo.mp4
+
+3. Players multimédia (VLC, QuickTime, Windows Media Player, etc.)
+4. Editores de metadados (MP4Tag, MetaX, Subler, etc.)
+
+ESTRUTURA TÉCNICA MP4:
+---------------------
+
+Um ficheiro MP4 com metadados contém:
+- Átomos/caixas (boxes) que estruturam o ficheiro
+- Caixa 'moov' com metadados do filme
+- Caixa 'mvhd' com cabeçalho do filme
+- Caixa 'udta' com dados definidos pelo utilizador (metadados)
+- Dados de vídeo/áudio comprimidos
+
+Os metadados MP4 suportam:
+- Unicode (UTF-8) para texto internacional
+- Múltiplos tipos de dados (texto, imagens, números)
+- Capas de álbum e artwork
+- Informações técnicas detalhadas
+- Compatibilidade com padrões iTunes e outros
