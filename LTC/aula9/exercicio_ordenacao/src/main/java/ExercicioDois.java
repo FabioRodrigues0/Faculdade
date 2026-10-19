@@ -45,7 +45,12 @@ public class ExercicioDois extends BricksScene {
         this.app = app;
     }
 
-    private void bubbleSort(List<Integer> _original, StateList<Integer> _lista, State<Integer> _comparacoes, State<Integer> _trocas) {
+    private void bubbleSort(
+        List<Integer> _original,
+        StateList<Integer> _lista,
+        State<Integer> _comparacoes,
+        State<Integer> _trocas
+    ) {
         // recomeca sempre da lista original, senao o 2.o clique ordenava uma
         // lista ja ordenada e so contava 4 comparacoes
         _lista.clear();
