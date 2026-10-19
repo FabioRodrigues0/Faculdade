@@ -1,40 +1,46 @@
-package com.mycompany.app.scenes;
+package com.mycompany.app;
 
-import com.mycompany.app.models.CalculadoraCientifica;
 import fabiorodrigues.bricks.components.Button;
 import fabiorodrigues.bricks.components.Row;
 import fabiorodrigues.bricks.core.Component;
 import fabiorodrigues.bricks.core.State;
+
 import java.util.List;
 
 /**
  * Cena da calculadora científica.
- * Estende {@link SceneCalc} com botões de raiz quadrada (√x), potência (x^y) e fatorial (n!).
+ * <p>
+ * Estende {@link SceneCalc} acrescentando uma linha extra de botões com as
+ * operações científicas: raiz quadrada (√x), potenciação (x^y) e fatorial (n!).
+ * Sobrepõe também o método {@link #calculate()} para tratar o operador de
+ * potenciação ({@code ^}).
+ * </p>
  */
 public class SceneCalcCientifica extends SceneCalc {
 
+    /** Instância de calculadora científica usada para os cálculos avançados. */
     private final CalculadoraCientifica calc = new CalculadoraCientifica();
 
     /**
-     * Cria a cena científica partilhando os estados fornecidos.
+     * Constrói uma {@code SceneCalcCientifica} com os estados partilhados da calculadora.
      *
-     * @param display     estado do valor actual no display
-     * @param prevDisplay estado do valor anterior
-     * @param operator    estado do operador pendente
+     * @param display     estado do valor atual no ecrã
+     * @param prevDisplay estado do operando anterior
+     * @param operator    estado do operador selecionado
      */
-    public SceneCalcCientifica(
-        State<String> display,
-        State<String> prevDisplay,
-        State<String> operator
-    ) {
+    public SceneCalcCientifica(State<String> display, State<String> prevDisplay, State<String> operator) {
         super(display, prevDisplay, operator);
     }
 
     /**
-     * Sobrepõe o cálculo para tratar o operador de potência ({@code ^}).
-     * Os restantes operadores são delegados ao pai.
+     * Executa o cálculo, adicionando suporte ao operador de potenciação ({@code ^}).
+     * <p>
+     * Quando o operador armazenado é {@code ^}, calcula {@code prevDisplay ^ display}
+     * recorrendo a {@link CalculadoraCientifica#potencia(int, int)}.
+     * Para os restantes operadores delega em {@link SceneCalc#calculate()}.
+     * </p>
      *
-     * @return resultado do cálculo
+     * @return resultado numérico da operação
      */
     @Override
     protected double calculate() {
@@ -48,9 +54,17 @@ public class SceneCalcCientifica extends SceneCalc {
     }
 
     /**
-     * Devolve a linha extra com os botões científicos: √x, x^y e n!.
+     * Devolve a linha de botões científicos a inserir na cena.
+     * <p>
+     * A linha contém:
+     * <ul>
+     *   <li><b>√x</b> — calcula a raiz quadrada do valor no ecrã;</li>
+     *   <li><b>x^y</b> — guarda o operando atual e define o operador {@code ^};</li>
+     *   <li><b>n!</b> — calcula o fatorial do valor no ecrã.</li>
+     * </ul>
+     * </p>
      *
-     * @return lista com a linha de botões científicos
+     * @return lista com a linha de componentes científicos
      */
     @Override
     protected List<Component> extraRows() {
