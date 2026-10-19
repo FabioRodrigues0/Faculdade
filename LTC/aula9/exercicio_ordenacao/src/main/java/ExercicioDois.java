@@ -133,10 +133,7 @@ public class ExercicioDois extends BricksScene {
                                             .modifier(celula(150, false))
                                             .children(new Button("ordenar").onClick(() -> {
                                                 bubbleSort(
-                                                    original1,
-                                                    list1,
-                                                    comparacoesList1,
-                                                    trocasList1
+                                                    original1, list1, comparacoesList1, trocasList1
                                                 );
                                             })),
                                         new Box()
@@ -161,10 +158,7 @@ public class ExercicioDois extends BricksScene {
                                             .modifier(celula(150, false))
                                             .children(new Button("ordenar").onClick(() -> {
                                                 bubbleSort(
-                                                    original2,
-                                                    list2,
-                                                    comparacoesList2,
-                                                    trocasList2
+                                                    original2, list2, comparacoesList2, trocasList2
                                                 );
                                             })),
                                         new Box()
@@ -189,10 +183,7 @@ public class ExercicioDois extends BricksScene {
                                             .modifier(celula(150, false))
                                             .children(new Button("ordenar").onClick(() -> {
                                                 bubbleSort(
-                                                    original3,
-                                                    list3,
-                                                    comparacoesList3,
-                                                    trocasList3
+                                                    original3, list3, comparacoesList3, trocasList3
                                                 );
                                             })),
                                         new Box()
