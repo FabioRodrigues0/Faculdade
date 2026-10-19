@@ -1,0 +1,29 @@
+[
+    {
+    "id": 1,
+    "nome": "Rita",
+    "media": 12.5,
+    "disciplinas": [
+        "Informatica",
+        "ingles"
+    ]
+},
+
+{
+    "id": 2,
+    "nome": "Luis Rebelo",
+    "media": 16.5,
+    "disciplinas": [
+        "Portugues",
+        "ingles"
+    ]
+},
+{
+    "id": 3,
+    "nome": "Antonio Campos",
+    "media": 18.5,
+    "disciplinas": [
+        "ingles"
+    ]
+}
+]

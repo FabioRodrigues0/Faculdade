@@ -38,6 +38,7 @@ app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "dev-only-secret")
 # Filtros Jinja2 (formatação PT)
 # ---------------------------------------------------------------------------
 
+
 @app.template_filter("euro")
 def formatar_euro(valor) -> str:
     """25000.5 -> '25 000,50 €'"""
@@ -66,6 +67,7 @@ def injetar_constantes():
 # ---------------------------------------------------------------------------
 # Helpers de validação de formulários
 # ---------------------------------------------------------------------------
+
 
 def _int_ou_none(valor: str | None) -> int | None:
     try:
@@ -136,6 +138,7 @@ def _flash_erros(erros: list[str]) -> None:
 # Tratamento global de erros de base de dados
 # ---------------------------------------------------------------------------
 
+
 @app.errorhandler(pyodbc.Error)
 def erro_bd(exc):
     """Qualquer erro pyodbc não tratado (ex.: servidor em baixo) mostra página amigável."""
@@ -146,6 +149,7 @@ def erro_bd(exc):
 # ---------------------------------------------------------------------------
 # Rotas públicas
 # ---------------------------------------------------------------------------
+
 
 @app.route("/")
 def index():
@@ -201,19 +205,29 @@ def agendar_testdrive(veiculo_id: int):
 
     try:
         cliente_id = db.obter_ou_criar_cliente(cliente)
-        db.criar_testdrive(cliente_id, veiculo_id, data_hora,
-                           request.form.get("observacoes", "").strip() or None)
+        db.criar_testdrive(
+            cliente_id,
+            veiculo_id,
+            data_hora,
+            request.form.get("observacoes", "").strip() or None,
+        )
     except pyodbc.IntegrityError:
-        flash("Já existe um test drive marcado para esse horário. Escolha outro.", "erro")
+        flash(
+            "Já existe um test drive marcado para esse horário. Escolha outro.", "erro"
+        )
         return render_template("detalhe.html", veiculo=veiculo, form=request.form), 409
 
-    flash("Test drive agendado com sucesso! Entraremos em contacto para confirmar.", "sucesso")
+    flash(
+        "Test drive agendado com sucesso! Entraremos em contacto para confirmar.",
+        "sucesso",
+    )
     return redirect(url_for("detalhe", veiculo_id=veiculo_id))
 
 
 # ---------------------------------------------------------------------------
 # Administração
 # ---------------------------------------------------------------------------
+
 
 @app.route("/admin")
 def admin():
@@ -236,6 +250,7 @@ def admin():
 
 
 # --- Veículos ---------------------------------------------------------------
+
 
 @app.route("/admin/veiculos", methods=["POST"])
 @app.route("/admin/veiculos/<int:veiculo_id>", methods=["POST"])
@@ -266,6 +281,7 @@ def remover_veiculo(veiculo_id: int):
 
 
 # --- Clientes ---------------------------------------------------------------
+
 
 @app.route("/admin/clientes", methods=["POST"])
 @app.route("/admin/clientes/<int:cliente_id>", methods=["POST"])
@@ -300,6 +316,7 @@ def remover_cliente(cliente_id: int):
 
 # --- Vendas -----------------------------------------------------------------
 
+
 @app.route("/admin/vendas", methods=["POST"])
 def nova_venda():
     cliente_id = _int_ou_none(request.form.get("cliente_id"))
@@ -328,6 +345,7 @@ def cancelar_venda(venda_id: int):
 
 
 # --- Test drives ------------------------------------------------------------
+
 
 @app.route("/admin/testdrives/<int:testdrive_id>/estado", methods=["POST"])
 def mudar_estado_testdrive(testdrive_id: int):

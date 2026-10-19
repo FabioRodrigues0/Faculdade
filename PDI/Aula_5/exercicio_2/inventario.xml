@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inventario xmlns="http://www.exemplo.pt/inventario"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://www.exemplo.pt/inventario inventario.xsd">
+    <artigo codigo="ART-001">
+        <nome>Arroz Carolino</nome>
+        <preco>2.49</preco>
+        <etiqueta>alimentar</etiqueta>
+        <etiqueta>mercearia</etiqueta>
+    </artigo>
+    <artigo codigo="ART-002">
+        <nome>Feijão Encarnado</nome>
+        <preco>1.75</preco>
+    </artigo>
+</inventario>

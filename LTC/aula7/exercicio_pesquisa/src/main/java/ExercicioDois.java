@@ -14,6 +14,7 @@ public class ExercicioDois extends BricksScene {
 
     @Override
     public Component render() {
-        return new Column().children(new Text("Exercicio 2"));
+        return new Column()
+            .children(new Text("Exercicio 2"));
     }
 }

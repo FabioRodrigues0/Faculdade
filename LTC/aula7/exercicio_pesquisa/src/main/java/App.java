@@ -1,4 +1,3 @@
-
 import fabiorodrigues.bricks.components.AppLayout;
 import fabiorodrigues.bricks.components.Sidebar;
 import fabiorodrigues.bricks.components.SidebarItem;
@@ -20,32 +19,44 @@ public class App extends BricksApplication {
     }
 
     // ── Effects ───────────────────────────────────────────────────────────────
+
     // Cria o schema da base de dados no arranque
-    private final Effect initDB = effect(() -> DatabaseSchema.create());
+    private final Effect initDB = effect(
+        () -> DatabaseSchema
+            .create()
+    );
 
     // ── Layout ────────────────────────────────────────────────────────────────
-    private final AppLayout layout = new AppLayout().sidebar(new Sidebar()
-            .item(new SidebarItem("Exercicio 1", () -> navigateTo(new ExercicioUm(this))))
-            .item(new SidebarItem("Exercicio 2", () -> navigateTo(new ExercicioDois(this))))
-            .item(new SidebarItem("Exercicio 3", () -> navigateTo(new ExercicioTres(this))))
-            .item(new SidebarItem("Exercicio 4", () -> navigateTo(new ExercicioQuatro(this))))
-            .item(new SidebarItem("Exercicio 5", () -> navigateTo(new ExercicioCinco(this))))
-            .item(new SidebarItem("Exercicio 6", () -> navigateTo(new ExercicioSeis(this))))
-            .item(new SidebarItem("Exercicio 7", () -> navigateTo(new ExercicioSete(this))))
-            .item(new SidebarItem("Exercicio 8", () -> navigateTo(new ExercicioOito(this)))));
+
+    private final AppLayout layout = new AppLayout()
+        .sidebar(
+            new Sidebar()
+                .item(new SidebarItem("Exercicio 1", () -> navigateTo(new ExercicioUm(this))))
+                .item(new SidebarItem("Exercicio 2", () -> navigateTo(new ExercicioDois(this))))
+                .item(new SidebarItem("Exercicio 3", () -> navigateTo(new ExercicioTres(this))))
+                .item(new SidebarItem("Exercicio 4", () -> navigateTo(new ExercicioQuatro(this))))
+                .item(new SidebarItem("Exercicio 5", () -> navigateTo(new ExercicioCinco(this))))
+                .item(new SidebarItem("Exercicio 6", () -> navigateTo(new ExercicioSeis(this))))
+                .item(new SidebarItem("Exercicio 7", () -> navigateTo(new ExercicioSete(this))))
+                .item(new SidebarItem("Exercicio 8", () -> navigateTo(new ExercicioOito(this))))
+        );
 
     // ── root() ────────────────────────────────────────────────────────────────
+
     @Override
     public Component root() {
-        return layout.content(
-                currentScene() != null ? currentScene().render() : new Text("A carregar..."));
+        return layout
+            .content(
+                currentScene() != null ? currentScene()
+                    .render() : new Text("A carregar...")
+            );
     }
 
     /**
      * Ponto de entrada da aplicação.
      *
      * @param args
-     *            argumentos da linha de comandos
+     *             argumentos da linha de comandos
      */
     public static void main(String[] args) {
         launch(args);

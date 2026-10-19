@@ -1,7 +1,5 @@
 package com.mycompany.app;
 
-import com.mycompany.app.scenes.SceneCalc;
-import com.mycompany.app.scenes.SceneCalcCientifica;
 import fabiorodrigues.bricks.components.Button;
 import fabiorodrigues.bricks.components.Column;
 import fabiorodrigues.bricks.components.Row;
@@ -13,27 +11,43 @@ import fabiorodrigues.bricks.core.State;
 import fabiorodrigues.bricks.style.BricksTheme;
 import fabiorodrigues.bricks.style.Modifier;
 
-// prompt: passa pelo projeto e adiciona o javadoc
 /**
- * Ponto de entrada da aplicação de calculadora.
- * Gere a troca entre a cena normal ({@link SceneCalc}) e a científica ({@link SceneCalcCientifica}).
+ * Classe principal da aplicação de calculadoras.
+ * <p>
+ * Estende {@link BricksApplication} e define a interface gráfica raiz.
+ * Permite alternar entre a calculadora básica ({@link SceneCalc}) e a
+ * calculadora científica ({@link SceneCalcCientifica}) através de um botão
+ * presente na barra de título.
+ * </p>
  */
 public class App extends BricksApplication {
 
+    /** Valor atualmente visível no ecrã da calculadora. */
     private final State<String> display = state("");
+
+    /** Valor do operando anterior, guardado antes de selecionar um operador. */
     private final State<String> prevDisplay = state("");
+
+    /** Operador aritmético selecionado pelo utilizador ({@code +}, {@code -}, etc.). */
     private final State<String> operator = state("");
 
+    /** Cena da calculadora básica. */
     private final SceneCalc sceneCalc = new SceneCalc(display, prevDisplay, operator);
+
+    /** Cena da calculadora científica. */
     private final SceneCalcCientifica sceneCalcCientifica = new SceneCalcCientifica(
         display,
         prevDisplay,
         operator
     );
 
+    /** Indica se a calculadora científica está ativa ({@code true}) ou a básica ({@code false}). */
     private final State<Boolean> mostrarCientifica = state(false);
+
+    /** Componente de cena atualmente apresentado ao utilizador. */
     private final State<Component> scenes = state(sceneCalc.scene());
 
+    // Inicializador de instância: configura o título, tema e dimensões da janela.
     {
         setTitle("Projeto 6");
         setTheme(BricksTheme.dark());
@@ -41,8 +55,12 @@ public class App extends BricksApplication {
     }
 
     /**
-     * Constrói a interface raiz com o cabeçalho e a cena activa.
-     * O botão de alternância redimensiona a janela conforme o modo seleccionado.
+     * Constrói e devolve a árvore de componentes raiz da interface gráfica.
+     * <p>
+     * Apresenta um cabeçalho com o título "Calculadora" e um botão que alterna
+     * entre a vista normal e científica, ajustando também o tamanho da janela.
+     * Abaixo do cabeçalho é renderizada a cena de calculadora ativa.
+     * </p>
      *
      * @return componente raiz da aplicação
      */
@@ -59,13 +77,13 @@ public class App extends BricksApplication {
                     mostrarCientifica.get()
                         ? new Button("Normal").onClick(() -> {
                               scenes.set(sceneCalc.scene());
-                              mostrarCientifica.set(false); // volta à normal
+                              mostrarCientifica.set(false);
                               getStage().setWidth(390);
                               getStage().setHeight(340);
                           })
                         : new Button("Cientifica").onClick(() -> {
                               scenes.set(sceneCalcCientifica.scene());
-                              mostrarCientifica.set(true); // vai para científica
+                              mostrarCientifica.set(true);
                               getStage().setWidth(600);
                               getStage().setHeight(400);
                           })
@@ -75,9 +93,9 @@ public class App extends BricksApplication {
     }
 
     /**
-     * Inicia a aplicação JavaFX.
+     * Ponto de entrada da aplicação.
      *
-     * @param args argumentos da linha de comandos
+     * @param args argumentos da linha de comandos (não utilizados)
      */
     public static void main(String[] args) {
         launch(args);

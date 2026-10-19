@@ -10,7 +10,8 @@ public class DatabaseConfig {
 
     static {
         // SQLite (padrão) — sem configuração necessária
-        DB.configure(new SQLiteConfig());
+        DB
+            .configure(new SQLiteConfig());
 
         // MySQL — descomentar e preencher credenciais
         // DB.configure(new MySQLConfig()

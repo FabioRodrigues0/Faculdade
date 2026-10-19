@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "estudantes.schema.json",
+  "title": "Lista de estudantes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "number",
+        "minLength": 1
+      },
+      "nome": {
+        "type": "string",
+        "minLength": 1
+      },
+      "media": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 20
+      },
+      "disciplinas": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "required": ["id", "nome", "media", "disciplinas"],
+    "additionalProperties": false
+  }
+}
+
+
+
+

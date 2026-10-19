@@ -1,0 +1,26 @@
+[{
+"id":1,
+"nome":"Rute Faria",
+"media":25,
+"disciplinas":
+["Informatica","ingles"
+]
+},
+
+{
+"id":"AAA",
+"nome":"Joao Carlos",
+"media":25,
+"disciplinas":
+["Informatica","ingles"
+]
+},
+{
+"id":"",
+"nome":"Rute Faria",
+"media":25,
+"disciplinas":
+["Informatica","ingles"
+]
+}
+]

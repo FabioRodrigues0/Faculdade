@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <title>Notícia Exemplo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Página de notícia com estatísticas e newsletter">
+</head>
+<body>
+    <header>
+        <h1>Título da Notícia Principal</h1>
+        <p>Subtítulo explicativo da notícia</p>
+        <p>Por <strong>Autor Exemplo</strong> a <time datetime="2026-10-14">14 de outubro de 2026</time></p>
+        <nav>
+            <ul>
+                <li><a href="#noticias">Notícia</a></li>
+                <li><a href="#estatisticas">Estatísticas</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="noticia">
+        <article>
+            <h2>corpo da Notícia</h2>
+            <p>primeiro paragrafo</p>
+            <p>segundo paragrafo</p>
+        </article>
+
+        <aside>
+            <h2>Artigos Relacionados</h2>
+            <ul>
+                <li><a href="#artigo1">Primeiro artigo</a></li>
+                <li><a href="#artigo2">Segundo artigo</a></li>
+            </ul>
+        </aside>
+
+        <section id="estatisticas" aria-labelledby="cap-estatisticas">
+            <h2 id="cap-estatisticas">Estatísticas da Notícia</h2>
+            <table>
+                <caption>tabela estatisticas</caption>
+                <thead>
+                    <tr><th>visualizações</th><th>comentários</th><th>partilhas</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1500</td><td>20</td><td>50</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="newsletter">
+            <h2>Subscrição de Newsletter</h2>
+            <form action="/submeter" method="post">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" required>
+                
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" required>
+                
+                <button type="submit">Subscrever</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <address>Redação, Portal de Notícias, Lisboa</address>
+    </footer>
+</body>
+</html>
