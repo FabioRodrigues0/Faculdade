@@ -24,12 +24,6 @@ public class ExercicioDois extends BricksScene {
     private final State<Integer> trocasList3 = state(0);
     private final State<Integer> comparacoesList3 = state(0);
 
-    // ERRO: check e checkTrocas so servem de controlo dentro do onClick, nao
-    // precisam de ser State (cada set/update pode redesenhar o ecra). Usar
-    // variaveis locais dentro do onClick: boolean houveTroca
-    private final State<Boolean> check = state(true);
-    private final State<Integer> checkTrocas = state(0);
-
     // listas originais (nunca mudam, cada ordenacao parte daqui)
     private final List<Integer> original1 = List.of(5, 2, 8, 1, 4);
     private final List<Integer> original2 = List.of(1, 2, 3, 4, 5);
@@ -40,9 +34,9 @@ public class ExercicioDois extends BricksScene {
     private final StateList<Integer> list2 = stateList(new ArrayList<>());
     private final StateList<Integer> list3 = stateList(new ArrayList<>());
 
-    ExercicioDois(BricksApplication app) {
-        super(app);
-        this.app = app;
+    ExercicioDois(BricksApplication _app) {
+        super(_app);
+        this.app = _app;
     }
 
     private void bubbleSort(
@@ -51,29 +45,11 @@ public class ExercicioDois extends BricksScene {
         State<Integer> _comparacoes,
         State<Integer> _trocas
     ) {
-        // recomeca sempre da lista original, senao o 2.o clique ordenava uma
-        // lista ja ordenada e so contava 4 comparacoes
+        Ordenacao.Resultado resultado = Ordenacao.bubbleSort(_original);
         _lista.clear();
-        _lista.addAll(_original);
-        _comparacoes.set(0);
-        _trocas.set(0);
-        check.set(true);
-        while (check.get()) {
-            checkTrocas.set(0);
-            for (int i = 0; i < _lista.size() - 1; i++) {
-                _comparacoes.update(c -> c + 1);
-                if (_lista.get(i) > _lista.get(i + 1)) {
-                    int numTemp = _lista.get(i);
-                    _lista.set(i, _lista.get(i + 1));
-                    _lista.set(i + 1, numTemp);
-                    checkTrocas.update(c -> c + 1);
-                    _trocas.update(c -> c + 1);
-                }
-            }
-            if (checkTrocas.get() == 0) {
-                check.set(false);
-            }
-        }
+        _lista.addAll(resultado.lista());
+        _comparacoes.set(resultado.comparacoes());
+        _trocas.set(resultado.trocas());
         // state() nao redesenha o ecra sozinho (so o stateList o faz), por isso
         // uma lista ja ordenada (sem set) nao mostrava os contadores novos
         rerender();

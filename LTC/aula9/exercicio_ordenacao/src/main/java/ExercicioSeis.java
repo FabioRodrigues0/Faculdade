@@ -47,25 +47,13 @@ public class ExercicioSeis extends BricksScene {
         State<Integer> _comparacoes,
         State<Integer> _deslocamentos
     ) {
+        Ordenacao.Resultado resultado = Ordenacao.insertionSort(_original);
         _lista.clear();
-        _lista.addAll(_original);
-        _comparacoes.set(0);
-        _deslocamentos.set(0);
-        for (int i = 1; i < _lista.size(); i++) {
-            int temp = _lista.get(i);
-            int j = i - 1;
-            while (j >= 0) {
-                _comparacoes.update(c -> c + 1);
-                if (_lista.get(j) > temp) {
-                    _lista.set(j + 1, _lista.get(j));
-                    _deslocamentos.update(c -> c + 1);
-                    j = j - 1;
-                } else {
-                    break;
-                }
-            }
-            _lista.set(j + 1, temp);
-        }
+        _lista.addAll(resultado.lista());
+        _comparacoes.set(resultado.comparacoes());
+        _deslocamentos.set(resultado.trocas());
+        // state() nao redesenha o ecra sozinho (so o stateList o faz), por isso
+        // uma lista ja ordenada (sem set) nao mostrava os contadores novos
         rerender();
     }
 
