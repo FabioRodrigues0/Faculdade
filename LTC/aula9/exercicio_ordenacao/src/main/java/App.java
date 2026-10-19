@@ -42,9 +42,7 @@ public class App extends BricksApplication {
     @Override
     public Component root() {
         return layout
-            .content(
-                currentScene() != null ? currentScene().render() : new Text("A carregar...")
-            );
+            .content(currentScene() != null ? currentScene().render() : new Text("A carregar..."));
     }
 
     /**

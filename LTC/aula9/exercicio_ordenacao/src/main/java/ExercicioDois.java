@@ -92,21 +92,9 @@ public class ExercicioDois extends BricksScene {
 
         return new Column()
             .modifier(new Modifier().padding(20))
-            .gap(
-                10
-            )
+            .gap(10)
             .children(
-                new Text("Exercicio 2")
-                    .fontSize(16)
-                    .modifier(
-                        new Modifier()
-                            .margin(
-                                0,
-                                0,
-                                10,
-                                0
-                            )
-                    ),
+                new Text("Exercicio 2").fontSize(16).modifier(new Modifier().margin(0, 0, 10, 0)),
                 new Card()
                     .padding(16)
                     .children(
@@ -116,239 +104,103 @@ public class ExercicioDois extends BricksScene {
                                     .modifier(cabecalho)
                                     .children(
                                         new Box()
-                                            .modifier(
-                                                celula(
-                                                    140,
-                                                    false
-                                                )
-                                            )
-                                            .children(
-                                                new Text("Lista")
-                                                    .bold()
-                                            ),
+                                            .modifier(celula(140, false))
+                                            .children(new Text("Lista").bold()),
                                         new Box()
-                                            .modifier(
-                                                celula(
-                                                    150,
-                                                    false
-                                                )
-                                            )
-                                            .children(
-                                                new Text("")
-                                                    .bold()
-                                            ),
+                                            .modifier(celula(150, false))
+                                            .children(new Text("").bold()),
                                         new Box()
-                                            .modifier(
-                                                celula(140, false)
-                                            )
-                                            .children(
-                                                new Text("Ordenada")
-                                                    .bold()
-                                            ),
+                                            .modifier(celula(140, false))
+                                            .children(new Text("Ordenada").bold()),
                                         new Box()
-                                            .modifier(
-                                                celula(120, false)
-                                            )
-                                            .children(
-                                                new Text(
-                                                    "Comparações"
-                                                )
-                                                    .bold()
-                                            ),
+                                            .modifier(celula(120, false))
+                                            .children(new Text("Comparações").bold()),
                                         new Box()
                                             .modifier(celula(80, true))
-                                            .children(
-                                                new Text("Trocas")
-                                                    .bold()
-                                            )
+                                            .children(new Text("Trocas").bold())
                                     ),
                                 new Row()
                                     .children(
                                         new Box()
                                             .modifier(celula(140, false))
-                                            .children(
-                                                new Text(
-                                                    original1.toString()
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .children(new Text(original1.toString()).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(150, false)
-                                            )
-                                            .children(
-                                                new Button(
-                                                    "ordenar"
-                                                )
-                                                    .onClick(() -> {
-                                                        bubbleSort(
-                                                            original1,
-                                                            list1,
-                                                            comparacoesList1,
-                                                            trocasList1
-                                                        );
-                                                    })
-                                            ),
+                                            .modifier(celula(150, false))
+                                            .children(new Button("ordenar").onClick(() -> {
+                                                bubbleSort(
+                                                    original1,
+                                                    list1,
+                                                    comparacoesList1,
+                                                    trocasList1
+                                                );
+                                            })),
                                         new Box()
-                                            .modifier(
-                                                celula(140, false)
-                                            )
-                                            .children(
-                                                new Text(
-                                                    mostrar(list1)
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .modifier(celula(140, false))
+                                            .children(new Text(mostrar(list1)).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(120, false)
-                                            )
+                                            .modifier(celula(120, false))
                                             .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            comparacoesList1
-                                                                .get()
-                                                        )
-                                                )
+                                                new Text(String.valueOf(comparacoesList1.get()))
                                             ),
                                         new Box()
                                             .modifier(celula(80, true))
-                                            .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            trocasList1
-                                                                .get()
-                                                        )
-                                                )
-                                            )
+                                            .children(new Text(String.valueOf(trocasList1.get())))
 
                                     ),
                                 new Row()
                                     .children(
                                         new Box()
                                             .modifier(celula(140, false))
-                                            .children(
-                                                new Text(
-                                                    original2.toString()
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .children(new Text(original2.toString()).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(150, false)
-                                            )
-                                            .children(
-                                                new Button(
-                                                    "ordenar"
-                                                )
-                                                    .onClick(() -> {
-                                                        bubbleSort(
-                                                            original2,
-                                                            list2,
-                                                            comparacoesList2,
-                                                            trocasList2
-                                                        );
-                                                    })
-                                            ),
+                                            .modifier(celula(150, false))
+                                            .children(new Button("ordenar").onClick(() -> {
+                                                bubbleSort(
+                                                    original2,
+                                                    list2,
+                                                    comparacoesList2,
+                                                    trocasList2
+                                                );
+                                            })),
                                         new Box()
-                                            .modifier(
-                                                celula(140, false)
-                                            )
-                                            .children(
-                                                new Text(
-                                                    mostrar(list2)
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .modifier(celula(140, false))
+                                            .children(new Text(mostrar(list2)).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(120, false)
-                                            )
+                                            .modifier(celula(120, false))
                                             .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            comparacoesList2
-                                                                .get()
-                                                        )
-                                                )
+                                                new Text(String.valueOf(comparacoesList2.get()))
                                             ),
                                         new Box()
                                             .modifier(celula(80, true))
-                                            .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            trocasList2
-                                                                .get()
-                                                        )
-                                                )
-                                            )
+                                            .children(new Text(String.valueOf(trocasList2.get())))
 
                                     ),
                                 new Row()
                                     .children(
                                         new Box()
                                             .modifier(celula(140, false))
-                                            .children(
-                                                new Text(
-                                                    original3.toString()
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .children(new Text(original3.toString()).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(150, false)
-                                            )
-                                            .children(
-                                                new Button(
-                                                    "ordenar"
-                                                )
-                                                    .onClick(() -> {
-                                                        bubbleSort(
-                                                            original3,
-                                                            list3,
-                                                            comparacoesList3,
-                                                            trocasList3
-                                                        );
-                                                    })
-                                            ),
+                                            .modifier(celula(150, false))
+                                            .children(new Button("ordenar").onClick(() -> {
+                                                bubbleSort(
+                                                    original3,
+                                                    list3,
+                                                    comparacoesList3,
+                                                    trocasList3
+                                                );
+                                            })),
                                         new Box()
-                                            .modifier(
-                                                celula(140, false)
-                                            )
-                                            .children(
-                                                new Text(
-                                                    mostrar(list3)
-                                                )
-                                                    .fontSize(16)
-                                            ),
+                                            .modifier(celula(140, false))
+                                            .children(new Text(mostrar(list3)).fontSize(16)),
                                         new Box()
-                                            .modifier(
-                                                celula(120, false)
-                                            )
+                                            .modifier(celula(120, false))
                                             .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            comparacoesList3
-                                                                .get()
-                                                        )
-                                                )
+                                                new Text(String.valueOf(comparacoesList3.get()))
                                             ),
                                         new Box()
                                             .modifier(celula(80, true))
-                                            .children(
-                                                new Text(
-                                                    String
-                                                        .valueOf(
-                                                            trocasList3
-                                                                .get()
-                                                        )
-                                                )
-                                            )
+                                            .children(new Text(String.valueOf(trocasList3.get())))
 
                                     )
                             )
