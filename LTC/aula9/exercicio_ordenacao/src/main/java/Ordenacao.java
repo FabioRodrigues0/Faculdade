@@ -18,15 +18,19 @@ public final class Ordenacao {
     private Ordenacao() {
     }
 
-    /** Bubble sort: repete passagens ate uma passagem nao fazer trocas. */
+    /**
+     * Bubble sort otimizado: para quando uma passagem nao faz trocas, e cada
+     * passagem compara menos um elemento (o maior ja ficou no fim).
+     */
     public static Resultado bubbleSort(List<Integer> _original) {
         List<Integer> lista = new ArrayList<>(_original);
         int comparacoes = 0;
         int trocas = 0;
+        int fim = lista.size() - 1;
         boolean houveTroca = true;
         while (houveTroca) {
             houveTroca = false;
-            for (int i = 0; i < lista.size() - 1; i++) {
+            for (int i = 0; i < fim; i++) {
                 comparacoes++;
                 if (lista.get(i) > lista.get(i + 1)) {
                     int temp = lista.get(i);
@@ -36,6 +40,7 @@ public final class Ordenacao {
                     houveTroca = true;
                 }
             }
+            fim--;
         }
         return new Resultado(lista, comparacoes, trocas);
     }
