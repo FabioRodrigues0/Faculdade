@@ -1,11 +1,25 @@
+import fabiorodrigues.bricks.components.Button;
 import fabiorodrigues.bricks.components.Column;
+import fabiorodrigues.bricks.components.Row;
 import fabiorodrigues.bricks.components.Text;
+import fabiorodrigues.bricks.components.TextField;
 import fabiorodrigues.bricks.core.BricksApplication;
 import fabiorodrigues.bricks.core.BricksScene;
 import fabiorodrigues.bricks.core.Component;
+import fabiorodrigues.bricks.core.State;
+import fabiorodrigues.bricks.style.Modifier;
+import java.util.List;
 
 public class ExercicioSete extends BricksScene {
     private final BricksApplication app;
+    private final State<String> numero = state("");
+    private final State<String> resultado = state("");
+
+    // Numeros de aluno guardados pela aplicacao
+    private final List<Integer> alunos = List
+        .of(
+            1023, 1045, 1051, 1078, 1102, 1120, 1156, 1191, 1204, 1250
+        );
 
     ExercicioSete(BricksApplication app) {
         super(app);
@@ -15,6 +29,20 @@ public class ExercicioSete extends BricksScene {
     @Override
     public Component render() {
         return new Column()
-            .children(new Text("Exercicio 7"));
+            .gap(12)
+            .modifier(new Modifier().padding(15, 20, 15, 20))
+            .children(
+                new Text("Exercicio 7"),
+                new Text(alunos.toString()),
+                new Row()
+                    .gap(8)
+                    .children(
+                        new TextField()
+                            .placeholder("Número de aluno")
+                            .bindTo(numero),
+                        new Button("Procurar")
+                    ),
+                new Text(resultado.get())
+            );
     }
 }

@@ -17,6 +17,13 @@ import javafx.scene.paint.Color;
 public class ExercicioUm extends BricksScene {
     private final BricksApplication app;
     private final State<String> valor = state("");
+    private final State<String> valor1Encontrado = state("");
+    private final State<String> valor2Encontrado = state("");
+    private final State<String> valor3Encontrado = state("");
+
+    private final State<String> valor1Posicao = state("");
+    private final State<String> valor2Posicao = state("");
+    private final State<String> valor3Posicao = state("");
 
     // Lista onde os valores da tabela vao ser procurados
     private final StateList<Integer> lista = stateList(new ArrayList<>());
@@ -68,6 +75,7 @@ public class ExercicioUm extends BricksScene {
                                         new Box()
                                             .modifier(cabecalho)
                                             .children(new Text("Valor procurado").bold()),
+                                        new Box().modifier(cabecalho).children(new Text("")),
                                         new Box()
                                             .modifier(cabecalho)
                                             .children(new Text("Encontrado?").bold()),
@@ -82,10 +90,24 @@ public class ExercicioUm extends BricksScene {
                                             .children(new Text("14")),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Button("Procurar")),
+                                            .children(new Button("Procurar").onClick(() -> {
+                                                int posicao = Pesquisar.sequencial(lista.get(), 14);
+
+                                                if (posicao != -1) {
+                                                    valor1Encontrado.set("Sim");
+                                                    valor1Posicao.set(String.valueOf(posicao));
+                                                } else {
+                                                    valor1Encontrado.set("Não");
+                                                    valor1Posicao.set("Não Encontrado");
+                                                }
+                                                rerender();
+                                            })),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Text(""))
+                                            .children(new Text(valor1Encontrado.get())),
+                                        new Box()
+                                            .modifier(celula)
+                                            .children(new Text(valor1Posicao.get()))
                                     ),
                                 new Row()
                                     .children(
@@ -94,10 +116,24 @@ public class ExercicioUm extends BricksScene {
                                             .children(new Text("31")),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Button("Procurar")),
+                                            .children(new Button("Procurar").onClick(() -> {
+                                                int posicao = Pesquisar.sequencial(lista.get(), 31);
+
+                                                if (posicao != -1) {
+                                                    valor2Encontrado.set("Sim");
+                                                    valor2Posicao.set(String.valueOf(posicao));
+                                                } else {
+                                                    valor2Encontrado.set("Não");
+                                                    valor2Posicao.set("Não Encontrado");
+                                                }
+                                                rerender();
+                                            })),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Text(""))
+                                            .children(new Text(valor2Encontrado.get())),
+                                        new Box()
+                                            .modifier(celula)
+                                            .children(new Text(valor2Posicao.get()))
                                     ),
                                 new Row()
                                     .children(
@@ -106,10 +142,24 @@ public class ExercicioUm extends BricksScene {
                                             .children(new Text("20")),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Button("Procurar")),
+                                            .children(new Button("Procurar").onClick(() -> {
+                                                int posicao = Pesquisar.sequencial(lista.get(), 20);
+
+                                                if (posicao != -1) {
+                                                    valor3Encontrado.set("Sim");
+                                                    valor3Posicao.set(String.valueOf(posicao));
+                                                } else {
+                                                    valor3Encontrado.set("Não");
+                                                    valor3Posicao.set("Não Encontrado");
+                                                }
+                                                rerender();
+                                            })),
                                         new Box()
                                             .modifier(celula)
-                                            .children(new Text(""))
+                                            .children(new Text(valor3Encontrado.get())),
+                                        new Box()
+                                            .modifier(celula)
+                                            .children(new Text(valor3Posicao.get()))
                                     )
                             )
                     )
