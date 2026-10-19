@@ -17,7 +17,7 @@ public class App extends BricksApplication {
     {
         setTitle("App");
         setInitialScene(new ExercicioDois(this));
-        setSize(850, 600);
+        setSize(1050, 600);
         // setTheme(BricksTheme.dark()); // descomenta para dark mode
     }
 
