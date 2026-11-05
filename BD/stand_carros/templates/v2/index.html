@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motorvia Automóveis · StandBD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v2/motorvia.css') }}">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="logo"><div class="logo-mark" aria-hidden="true">M</div><div>Motorvia<small>Automóveis · Usados</small></div></div>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Vista">
+      <button id="mode-cliente" type="button">Cliente</button>
+      <button id="mode-vendedor" type="button">Gestão</button>
+    </div>
+    <label class="who" id="who"><span>Cliente</span><select id="who-select"></select></label>
+    {% include "_versao.html" %}
+  </div>
+  <nav class="wrap tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="sql" id="sql">
+  <button class="sql-bar" id="sql-toggle" type="button" aria-expanded="false"><b>SQL ▸</b><span class="last" id="sql-last">Cada ação mostra aqui a consulta que correu no SQL Server.</span><span id="sql-hint">ver histórico</span></button>
+  <div class="sql-log" id="sql-log" hidden></div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+{# Dados iniciais vindos do Flask; o resto é pedido à API /v2/api/... #}
+<script id="arranque" type="application/json">{{ arranque|tojson }}</script>
+<script>const API = "{{ url_for('v2.index') }}api";</script>
+<script src="{{ url_for('static', filename='v2/motorvia.js') }}"></script>
+</body>
+</html>

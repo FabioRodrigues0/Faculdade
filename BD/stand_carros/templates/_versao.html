@@ -1,0 +1,9 @@
+{# Seletor de versão da interface — incluído na V1 (base.html) e na V2 (v2/index.html) #}
+<label class="who versao" style="display:flex;align-items:center;gap:8px;font-size:13px">
+  <span>Versão</span>
+  <select onchange="location.href = this.value" aria-label="Versão da interface"
+          style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 8px;color:inherit">
+    <option value="{{ url_for('index') }}" style="color:#13212a" {{ 'selected' if request.blueprint != 'v2' }}>Versão 1</option>
+    <option value="{{ url_for('v2.index') }}" style="color:#13212a" {{ 'selected' if request.blueprint == 'v2' }}>Versão 2</option>
+  </select>
+</label>
