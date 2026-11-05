@@ -22,6 +22,7 @@
            class="hover:text-amber-400 {{ 'text-amber-400' if request.endpoint == 'index' }}">Veículos</a>
         <a href="{{ url_for('admin') }}"
            class="hover:text-amber-400 {{ 'text-amber-400' if request.endpoint == 'admin' }}">Administração</a>
+        {% include "_versao.html" %}
       </div>
     </nav>
   </header>

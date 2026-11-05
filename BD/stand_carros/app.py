@@ -15,6 +15,8 @@ Rotas de administração (CRUD):
     POST /admin/vendas              Registar venda (transação)
     POST /admin/vendas/<id>/anular  Anular venda (transação)
     POST /admin/testdrives/<id>/estado
+
+Versão 2 (interface Motorvia): ver motorvia.py, montada em /v2.
 """
 
 import os
@@ -29,9 +31,13 @@ from flask import Flask, abort, flash, redirect, render_template, request, url_f
 load_dotenv()  # carrega variáveis do ficheiro .env antes de importar a camada de dados
 
 import database as db  # noqa: E402
+from motorvia import bp as motorvia_bp  # noqa: E402
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "dev-only-secret")
+
+# Versão 2 da interface (Motorvia) em /v2 — usa as mesmas tabelas
+app.register_blueprint(motorvia_bp)
 
 
 # ---------------------------------------------------------------------------
