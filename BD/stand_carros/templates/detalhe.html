@@ -46,9 +46,9 @@
     </div>
   </section>
 
-  {# ---------------------- Agendar test drive ---------------------- #}
-  <aside>
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 lg:sticky lg:top-6">
+  {# ---------------------- Lateral: test drive + financiamento ---------------------- #}
+  <aside class="space-y-6 lg:sticky lg:top-6 lg:self-start">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
       <h2 class="font-semibold text-lg mb-4">Agendar test drive</h2>
 
       {% if veiculo.disponivel %}
@@ -85,6 +85,73 @@
         <p class="text-sm text-slate-500">Este veículo já foi vendido e não está disponível para test drive.</p>
       {% endif %}
     </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="font-semibold text-lg">Simular financiamento</h2>
+
+      {% if veiculo.disponivel %}
+        <p class="text-sm text-slate-500 mb-4">TAN 8,5%</p>
+        <form id="form-financiamento" class="space-y-3" data-preco="{{ veiculo.preco }}">
+          <label class="block">
+            <span class="label">Entrada (€)</span>
+            <input name="entrada" type="number" min="0" step="500" required class="input"
+                   value="{{ (((veiculo.preco | float * 0.2) / 500) | round(0, 'common') | int) * 500 }}">
+          </label>
+          <label class="block">
+            <span class="label">Prazo</span>
+            <select name="prazo" class="input">
+              {% for meses in [36, 48, 60, 72, 84] %}
+                <option value="{{ meses }}" {{ 'selected' if meses == 72 }}>{{ meses }} meses</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button type="submit" class="btn-primary w-full">Calcular</button>
+          <div id="sim-out" class="pt-2 border-t border-slate-100"></div>
+        </form>
+      {% else %}
+        <p class="text-sm text-slate-500 mt-2">Este veículo já foi vendido e não está disponível para financiamento.</p>
+      {% endif %}
+    </div>
   </aside>
 </div>
+
+{% if veiculo.disponivel %}
+<script>
+(function () {
+  const form = document.getElementById('form-financiamento');
+  const out = document.getElementById('sim-out');
+  const preco = Number(form.dataset.preco);
+
+  function prestacao(capital, meses, tan) {
+    const i = (tan || 8.5) / 100 / 12;
+    return capital <= 0 ? 0 : capital * i / (1 - Math.pow(1 + i, -meses));
+  }
+
+  function eur(n) {
+    return Number(n).toLocaleString('pt-PT', { maximumFractionDigits: 0 }) + ' €';
+  }
+
+  function calcular() {
+    const entrada = Number(form.entrada.value) || 0;
+    const prazo = Number(form.prazo.value);
+    const financiado = Math.max(0, preco - entrada);
+    const p = prestacao(financiado, prazo);
+    out.innerHTML =
+      '<p class="text-2xl font-bold text-amber-600">' +
+        p.toLocaleString('pt-PT', { maximumFractionDigits: 0 }) + ' €' +
+        '<span class="block text-sm font-normal text-slate-500 mt-1">/mês · ' +
+        prazo + ' prestações · financiado ' + eur(financiado) +
+      '</span></p>';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    calcular();
+  });
+  form.entrada.addEventListener('input', calcular);
+  form.prazo.addEventListener('change', calcular);
+  calcular();
+})();
+</script>
+{% endif %}
 {% endblock %}
