@@ -4,3 +4,6 @@
 [submodule "PC/projeto_final"]
 	path = PC/projeto_final
 	url = https://github.com/FabioRodrigues0/projecto_final.git
+[submodule "LTC/projeto_final"]
+	path = "LTC/projeto_final"
+	url = https://github.com/FabioRodrigues0/projecto-final.git
