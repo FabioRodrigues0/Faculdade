@@ -6,7 +6,11 @@
 	url = https://github.com/FabioRodrigues0/projecto_final.git
 [submodule "LTC/projeto_final"]
 	path = "LTC/projeto_final"
-	url = https://github.com/FabioRodrigues0/projecto-final.git
+	url = https://github.com/FabioRodrigues0/life_binders.git
 [submodule "PDI/PdI_GrupoX"]
 	path = "PDI/PdI_GrupoX"
 	url = https://github.com/FabioRodrigues0/pdi_grupo1.git
+[submodule "BD/stand_carros"]
+	path = "BD/stand_carros"
+	url = https://github.com/FabioRodrigues0/stand_carros.git
+
