@@ -7,3 +7,6 @@
 [submodule "LTC/projeto_final"]
 	path = "LTC/projeto_final"
 	url = https://github.com/FabioRodrigues0/projecto-final.git
+[submodule "PDI/PdI_GrupoX"]
+	path = "PDI/PdI_GrupoX"
+	url = https://github.com/FabioRodrigues0/pdi_grupo1.git
