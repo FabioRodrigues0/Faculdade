@@ -4,8 +4,8 @@
 [submodule "PC/projeto_final"]
 	path = PC/projeto_final
 	url = https://github.com/FabioRodrigues0/projecto_final.git
-[submodule "LTC/projeto_final"]
-	path = "LTC/projeto_final"
+[submodule "PC/life-binders"]
+	path = "PC/life-binders"
 	url = https://github.com/FabioRodrigues0/life_binders.git
 [submodule "PDI/PdI_GrupoX"]
 	path = "PDI/PdI_GrupoX"
